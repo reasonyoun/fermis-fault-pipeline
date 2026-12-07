@@ -46,6 +46,21 @@ discovery:
     - "how fast"
     - "how heavy"
     - "how far"
+    # thing-first seeds (kid curiosity, 2026-12-07) -> fewer junk fragments
+    - "what happens if you"
+    - "why do cats"
+    - "why do dogs"
+    - "why is the sky"
+    - "why is the ocean"
+    - "how big is the"
+    - "how deep is the"
+    - "why does ice"
+    - "what if the sun"
+    - "what if the moon"
+    - "why do we"
+    - "how do animals"
+    - "why do birds"
+    - "what is inside"
   min_score: 0.0
   dedup_jaccard: 0.5
 

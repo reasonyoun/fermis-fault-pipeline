@@ -218,6 +218,37 @@ ADULT = re.compile(r"\b(alcohol|beer|wine|drunk|drug|weed|cigarette|vape|gambl|c
                    r"dating|pregnan|period|kill|death|die|dead|murder|gore)\b", re.I)
 
 
+# Quality gate: autocomplete is full of fragments, tutorials, song/game titles.
+THINGS = re.compile(r"\b(dog|cat|animal|dinosaur|shark|whale|bird|bug|ant|spider|snake|bee|fish|octopus|elephant|giraffe|"
+                    r"pizza|candy|chocolate|ice cream|popcorn|food|poop|pee|fart|burp|sneeze|hiccup|yawn|sleep|dream|"
+                    r"body|eye|brain|bone|blood|teeth|tooth|hair|skin|heart|stomach|nose|ear|"
+                    r"toy|lego|balloon|paper|bubble|rainbow|sky|cloud|moon|sun|star|planet|earth|space|astronaut|"
+                    r"rocket|ocean|sea|volcano|lightning|thunder|snow|rain|ice|fire|water|wind|tornado|"
+                    r"car|plane|train|bike|elevator|magnet|battery|electricity|energy|light|sound|gravity|"
+                    r"air|metal|glass|salt|sugar|soap|mirror|microwave|fridge|tree|plant|flower|leaf|"
+                    r"atom|black hole|galaxy|mountain|desert|cave|river|human|people|baby|kid)(?:s|es)?\b", re.I)
+NOT_QUESTION = re.compile(r"(?i)(^how to\b|\b(i|i'm|i'll|me|my)\b|\byou are\b|\bare you\b|\b(hood|token|raid)\b|\b(filter|song|lyrics|remix|"
+                          r"episode|season|game|granny|roblox|minecraft|fortnite|anime|one piece|meme|tiktok|"
+                          r"prank|asmr|movie|trailer|recipe|review|unboxing|vs\b))")
+DANGLING = {"it", "is", "are", "the", "a", "an", "of", "with", "to", "and", "or", "for", "in", "on", "be", "can"}
+STOP = {"how", "why", "what", "is", "are", "the", "a", "an", "of", "do", "does", "to", "in", "it"}
+
+
+def quality_ok(q: str) -> tuple[bool, str]:
+    """Reject queries that are not a real, complete curiosity question about a concrete thing."""
+    w = re.findall(r"[a-z']+", q.lower())
+    content = [x for x in w if x not in STOP]
+    if len(content) != len(set(content)):
+        return False, "repeated word (autocomplete fragment)"
+    if w and w[-1] in DANGLING:
+        return False, "dangling ending"
+    if NOT_QUESTION.search(q):
+        return False, "tutorial / personal / entertainment title"
+    if not THINGS.search(q):
+        return False, "no concrete thing a kid can picture"
+    return True, ""
+
+
 def kid_fit(q: str) -> float:
     """+ for everyday/kid-world words and short plain questions, − for jargon. Range about −4..+3."""
     words = re.findall(r"[A-Za-z']+", q)
@@ -265,7 +296,7 @@ def main():
     pool: dict[str, dict] = {}
     for src in (source_autocomplete(), source_reddit(), source_trends()):
         for q, d in src.items():
-            if REJECT.search(q) or ADULT.search(q):
+            if REJECT.search(q) or ADULT.search(q) or not quality_ok(q)[0]:
                 continue
             key = q.lower().strip(" ?")
             if key in pool:
