@@ -1,0 +1,298 @@
+[
+ {
+  "date": "2026-12-08",
+  "shorts": [
+   {
+    "q": "how hot how hot",
+    "sources": [
+     "yt_autocomplete"
+    ],
+    "ac_hits": 6,
+    "ac_best_rank": 1,
+    "field": "thermodynamics",
+    "format": "number",
+    "kid_fit": 2.1,
+    "demand": 9.6,
+    "competition": 3.0,
+    "score": 9.75,
+    "comp": {
+     "ok": true,
+     "median_views": 23885492,
+     "max_views": 54019585,
+     "recent_100k_hits": 0,
+     "on_topic_results": 0,
+     "top": [
+      {
+       "title": "How Hot Can It Get?",
+       "views": 23885492,
+       "age_y": 5.0
+      },
+      {
+       "title": "4EVE - Hot 2 Hot | Official MV ( Dance Version )",
+       "views": 54019585,
+       "age_y": 5.0
+      },
+      {
+       "title": "Dj Dibaj & 2pac - усиление басов “ Hot Looks “ | лучшая музыка в машине 2024 - Top Remix",
+       "views": 236376,
+       "age_y": 5.0
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "date": "2026-12-09",
+  "shorts": [
+   {
+    "q": "how long would it take to eat every wikipedia video",
+    "sources": [
+     "yt_autocomplete"
+    ],
+    "ac_hits": 3,
+    "ac_best_rank": 2,
+    "field": "biology",
+    "format": "how_long",
+    "kid_fit": 1.3,
+    "demand": 7.12,
+    "competition": 0.6,
+    "score": 8.47,
+    "comp": {
+     "ok": true,
+     "median_views": 82457,
+     "max_views": 674778,
+     "recent_100k_hits": 0,
+     "on_topic_results": 1,
+     "top": [
+      {
+       "title": "how long would it take to eat evry Wikipedia video?",
+       "views": 1508,
+       "age_y": 5.0
+      },
+      {
+       "title": "Hypothetical Wikipedia Articles if Fictional Characters Existed in Real Life",
+       "views": 162594,
+       "age_y": 5.0
+      },
+      {
+       "title": "I Turned Wikipedia Into a City You Can Drive Through",
+       "views": 106061,
+       "age_y": 5.0
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "date": "2026-12-10",
+  "shorts": [
+   {
+    "q": "how hot is hot",
+    "sources": [
+     "yt_autocomplete"
+    ],
+    "ac_hits": 2,
+    "ac_best_rank": 0,
+    "field": "thermodynamics",
+    "format": "number",
+    "kid_fit": 2.1,
+    "demand": 8.0,
+    "competition": 3.0,
+    "score": 8.15,
+    "comp": {
+     "ok": true,
+     "median_views": 1249780,
+     "max_views": 23885492,
+     "recent_100k_hits": 0,
+     "on_topic_results": 0,
+     "top": [
+      {
+       "title": "How Hot Can It Get?",
+       "views": 23885492,
+       "age_y": 5.0
+      },
+      {
+       "title": "Casually Explained: Absolute Hot",
+       "views": 7274146,
+       "age_y": 5.0
+      },
+      {
+       "title": "Temperature from Absolute Zero to Absolute Hot !!! (In Degrees Celsius)",
+       "views": 420968,
+       "age_y": 5.0
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "date": "2026-12-11",
+  "shorts": [
+   {
+    "q": "why does the sun go on shining",
+    "sources": [
+     "yt_autocomplete"
+    ],
+    "ac_hits": 2,
+    "ac_best_rank": 0,
+    "field": "astronomy",
+    "format": "why",
+    "kid_fit": 1.3,
+    "demand": 8.0,
+    "competition": 3.0,
+    "score": 6.95,
+    "comp": {
+     "ok": true,
+     "median_views": 2663597,
+     "max_views": 10992988,
+     "recent_100k_hits": 0,
+     "on_topic_results": 0,
+     "top": [
+      {
+       "title": "Skeeter Davis - The End Of The World (Lyrics) Marvel: Eternals Trailer Music",
+       "views": 7857261,
+       "age_y": 5.0
+      },
+      {
+       "title": "Skeeter Davis - The End Of The World / HQ 1963",
+       "views": 4023079,
+       "age_y": 5.0
+      },
+      {
+       "title": "Skeeter Davis - The End Of The World (Lyrics)",
+       "views": 2535540,
+       "age_y": 5.0
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "date": "2026-12-12",
+  "shorts": [
+   {
+    "q": "how much energy does ai use",
+    "sources": [
+     "yt_autocomplete"
+    ],
+    "ac_hits": 4,
+    "ac_best_rank": 0,
+    "field": "energy",
+    "format": "number",
+    "kid_fit": 0.5,
+    "demand": 8.55,
+    "competition": 1.2,
+    "score": 8.1,
+    "comp": {
+     "ok": true,
+     "median_views": 35752,
+     "max_views": 670731,
+     "recent_100k_hits": 0,
+     "on_topic_results": 2,
+     "top": [
+      {
+       "title": "We did the math on AI’s energy footprint. Here’s the story you haven’t heard.",
+       "views": 15602,
+       "age_y": 5.0
+      },
+      {
+       "title": "How much electricity does AI actually use?",
+       "views": 55902,
+       "age_y": 5.0
+      },
+      {
+       "title": "Why are AI data centers using so much electricity? - Sajan Saini",
+       "views": 670731,
+       "age_y": 5.0
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "date": "2026-12-13",
+  "shorts": [
+   {
+    "q": "how to get heavy voice",
+    "sources": [
+     "yt_autocomplete"
+    ],
+    "ac_hits": 2,
+    "ac_best_rank": 1,
+    "field": "thermodynamics",
+    "format": "explain",
+    "kid_fit": 1.3,
+    "demand": 7.6,
+    "competition": 1.5,
+    "score": 8.05,
+    "comp": {
+     "ok": true,
+     "median_views": 1788378,
+     "max_views": 9774103,
+     "recent_100k_hits": 0,
+     "on_topic_results": 0,
+     "top": [
+      {
+       "title": "How To Make VOICE DEEPER Permanently (3 science-based secrets)",
+       "views": 274027,
+       "age_y": 5.0
+      },
+      {
+       "title": "How to Get a Way Deeper Voice in Only 1 Day",
+       "views": 2092125,
+       "age_y": 5.0
+      },
+      {
+       "title": "How to Get a DEEP Voice (Permanently)",
+       "views": 683234,
+       "age_y": 5.0
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "date": "2026-12-14",
+  "shorts": [
+   {
+    "q": "how fast it can end",
+    "sources": [
+     "yt_autocomplete"
+    ],
+    "ac_hits": 5,
+    "ac_best_rank": 0,
+    "field": "mechanics",
+    "format": "number",
+    "kid_fit": 1.3,
+    "demand": 7.0,
+    "competition": 1.2,
+    "score": 7.75,
+    "comp": {
+     "ok": true,
+     "median_views": 640,
+     "max_views": 1247,
+     "recent_100k_hits": 0,
+     "on_topic_results": 2,
+     "top": [
+      {
+       "title": "pov how fast it can end...",
+       "views": 33,
+       "age_y": 5.0
+      },
+      {
+       "title": "How fast life can end",
+       "views": 1247,
+       "age_y": 5.0
+      }
+     ]
+    }
+   }
+  ]
+ }
+]
