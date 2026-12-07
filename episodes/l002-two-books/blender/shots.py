@@ -18,8 +18,9 @@ SHOT = extra[0] if extra else "hook"
 _man = json.load(open(os.environ["FF_MANIFEST"])) if os.environ.get("FF_MANIFEST") else PLAN.build("estimate")
 _me = next(s_ for s_ in _man["shots"] if s_["name"] == SHOT)
 MARKS = _me["marks"]; N = _me["frames"]
-import yaml
-SAY = {b["id"]: b["say"].lower() for b in yaml.safe_load(open(os.path.join(EP, "episode.yaml"), encoding="utf-8"))["beats"]}
+import re
+_txt = open(os.path.join(EP, "episode.yaml"), encoding="utf-8").read()
+SAY = {m.group(1): m.group(2).lower() for m in re.finditer(r'\{id: (\w+), say: "(.*?)"(?:, |\})', _txt)}
 sc = K.setup(out, w, h, N, samples=int(os.environ.get("FF_SAMPLES", "12")))
 sc.render.fps = 15
 sc.render.use_overwrite = False; sc.render.use_placeholder = True
