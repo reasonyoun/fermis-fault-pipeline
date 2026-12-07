@@ -42,7 +42,7 @@ def group(words: list[dict], max_words: int) -> list[dict]:
             cur = []
     if cur:
         lines.append(cur)
-    return [{"text": " ".join(x["w"] for x in l), "s": l[0]["s"], "e": l[-1]["e"]} for l in lines]
+    return [{"text": " ".join(x["w"] for x in l), "s": l[0]["s"], "e": l[-1]["e"], "words": l} for l in lines]
 
 
 def _ts_ass(t: float) -> str:
@@ -59,7 +59,7 @@ def _ts_srt(t: float) -> str:
 
 def write_ass(lines: list[dict], path: Path, w: int, h: int) -> None:
     vertical = h > w
-    size = 96 if vertical else 58
+    size = 76 if vertical else 58
     margin_v = int(h * (0.22 if vertical else 0.06))  # Shorts: above the UI overlay zone
     head = f"""[Script Info]
 ScriptType: v4.00+
@@ -69,16 +69,23 @@ WrapStyle: 0
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,Inter,{size},&H00FFFFFF,&H0000E6FF,&H00101010,&H64000000,-1,0,0,0,100,100,0,0,1,6,0,2,60,60,{margin_v},1
+Style: Cap,Inter Black,{size},&H00FFFFFF,&H0000E6FF,&H00101010,&H64000000,-1,0,0,0,100,100,0,0,1,7,2,2,60,60,{margin_v},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     ev = []
+    hi = "{\\c&H0020B0FF&\\fscx112\\fscy112}"   # amber, slightly larger = the word being spoken
+    lo = "{\\c&H00FFFFFF&\\fscx100\\fscy100}"
     for i, l in enumerate(lines):
         end = lines[i + 1]["s"] if i + 1 < len(lines) and lines[i + 1]["s"] - l["e"] < 0.35 else l["e"] + 0.15
-        txt = l["text"].replace("{", "(").replace("}", ")")
-        ev.append(f"Dialogue: 0,{_ts_ass(l['s'])},{_ts_ass(end)},Cap,,0,0,0,,{{\\fad(40,40)}}{txt}")
+        ws = [w["w"].replace("{", "(").replace("}", ")").upper() for w in l["words"]]
+        for j, w in enumerate(l["words"]):
+            s0 = l["s"] if j == 0 else w["s"]
+            e0 = l["words"][j + 1]["s"] if j + 1 < len(l["words"]) else end
+            txt = " ".join((hi + x + lo) if k == j else x for k, x in enumerate(ws))
+            pop = "{\\fscx90\\fscy90\\t(0,80,\\fscx100\\fscy100)}" if j == 0 else ""
+            ev.append(f"Dialogue: 0,{_ts_ass(s0)},{_ts_ass(e0)},Cap,,0,0,0,,{pop}{txt}")
     path.write_text(head + "\n".join(ev) + "\n", encoding="utf-8")
 
 

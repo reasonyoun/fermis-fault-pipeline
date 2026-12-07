@@ -22,7 +22,7 @@ from pathlib import Path
 
 import yaml
 
-from . import captions, tts
+from . import captions, policy, tts
 
 ROOT = Path(__file__).resolve().parent.parent
 CFG = yaml.safe_load((ROOT / "config" / "channel.yaml").read_text(encoding="utf-8"))
@@ -39,10 +39,15 @@ def main():
     ap.add_argument("--tts", default=None, help="override provider (e.g. espeak for a quick local test)")
     ap.add_argument("--draft", action="store_true", help="low-res fast render")
     ap.add_argument("--no-whisper", action="store_true")
+    ap.add_argument("--skip-policy", action="store_true", help="never use for anything that will be uploaded")
     args = ap.parse_args()
 
     ep = Path(args.episode).resolve()
     spec = yaml.safe_load((ep / "episode.yaml").read_text(encoding="utf-8"))
+    if not args.skip_policy:
+        errs = policy.check(ep)
+        if errs:
+            raise SystemExit("policy gate failed:\n  - " + "\n  - ".join(errs))
     fmt = CFG["formats"][spec["format"]]
     W, H, FPS = fmt["width"], fmt["height"], fmt["fps"]
     if args.draft:
@@ -74,12 +79,48 @@ def main():
     narration = out / "narration.wav"
     run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", narration])
 
-    # 3. Manim
+    # 3a. Blender hero shots for beats that ask for one (beat.blender: script name in blender/)
+    starts, t = {}, 0.0
+    for b in beats:
+        starts[b["id"]] = t
+        t += b["dur"]
+    hero_clips = []
+    durs = {x["id"]: x["dur"] for x in beats}
+    runs, prev = [], None   # consecutive beats with the same blender script share one continuous shot
+    for b in spec["beats"]:
+        scr = b.get("blender")
+        if scr and prev == scr:
+            runs[-1][1].append(b["id"])
+        elif scr:
+            runs.append((scr, [b["id"]]))
+        prev = scr
+    for scr, ids in runs:
+        n = max(2, round(sum(durs[i] for i in ids) * FPS))
+        frames = out / f"blender_{ids[0]}"
+        shutil.rmtree(frames, ignore_errors=True)
+        bs = CFG.get("blender", {}).get("render_scale", 1.0)  # render smaller, upscale: ~2x faster on CPU
+        bw, bh = int(W * bs) // 2 * 2, int(H * bs) // 2 * 2
+        cmd = ["blender", "-b", "-P", ROOT / "blender" / scr, "--", frames, str(bw), str(bh), str(n), "BLENDER_EEVEE"]
+        if shutil.which("xvfb-run") and not os.environ.get("DISPLAY"):
+            cmd = ["xvfb-run", "-a"] + cmd
+        run(cmd, stdout=subprocess.DEVNULL)
+        clip = out / f"blender_{ids[0]}.mp4"
+        run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", frames / "f_%04d.png",
+             "-vf", f"scale={W}:{H}:flags=lanczos", "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", clip])
+        hero_clips.append((starts[ids[0]], clip))
+
+    # 3b. Moving background (slow drifting gradient + grain) under everything
+    bg = out / "bg.mp4"
+    run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
+         f"gradients=s={W}x{H}:r={FPS}:d={total + 0.5}:c0=0x0A0F1E:c1=0x131A36:nb_colors=2:speed=0.01:type=linear",
+         "-vf", "noise=alls=6:allf=t,format=yuv420p", "-c:v", "libx264", "-crf", "20", bg])
+
+    # 3c. Manim overlay, transparent, picture locked to the narration timing
     media = out / "manim"
     env = dict(os.environ, FF_TIMING=str(timing), PYTHONPATH=str(ROOT))
-    run(["manim", "render", "--disable_caching", "-r", f"{W},{H}", "--fps", str(FPS), "--media_dir", media,
+    run(["manim", "render", "--disable_caching", "-t", "-r", f"{W},{H}", "--fps", str(FPS), "--media_dir", media,
          "-o", "picture", ep / "scene.py", "Episode"], env=env)
-    picture = next(media.rglob("picture.mp4"))
+    picture = next(media.rglob("picture.mov"))
 
     # 4. captions
     words = None
@@ -95,22 +136,49 @@ def main():
     captions.write_ass(lines, ass, W, H)
     captions.write_srt(lines, srt)
 
-    # 5. mux (+ optional BGM from YouTube Audio Library placed at episode/bgm.mp3)
+    # 5. compose: bg -> hero clips -> manim overlay -> captions ; audio: narration + whooshes (+ BGM)
     final = out / f"{spec['id']}.mp4"
-    bgm = ep / "bgm.mp3"
-    vf = f"ass={ass.as_posix()}:fontsdir=/usr/share/fonts"
-    if bgm.exists():
-        af = ("[2:a]volume=0.12,aloop=loop=-1:size=2e9[m];[m][1:a]sidechaincompress=threshold=0.03:ratio=8[d];"
-              "[1:a][d]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5[a]")
-        run(["ffmpeg", "-y", "-loglevel", "error", "-i", picture, "-i", narration, "-i", bgm,
-             "-filter_complex", af, "-vf", vf, "-map", "0:v", "-map", "[a]",
-             "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
-             "-c:a", "aac", "-b:a", "192k", "-shortest", final])
+    inputs = ["-i", bg]
+    fc, last = [], "0:v"
+    for k, (st, clip) in enumerate(hero_clips, start=1):
+        inputs += ["-itsoffset", f"{st:.3f}", "-i", clip]
+        fc.append(f"[{last}][{k}:v]overlay=eof_action=pass[h{k}]")
+        last = f"h{k}"
+    mi = len(hero_clips) + 1
+    inputs += ["-i", picture, "-i", narration]
+    fc.append(f"[{last}][{mi}:v]overlay=format=auto[ov]")
+    fc.append(f"[ov]ass={ass.as_posix()}:fontsdir=/usr/share/fonts,format=yuv420p[v]")
+    # whoosh at every beat change (synthesised, no licensing issues)
+    whoosh = out / "whoosh.wav"
+    run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anoisesrc=color=pink:d=0.45:a=0.5",
+         "-af", "highpass=f=400,lowpass=f=4000,afade=t=in:d=0.18,afade=t=out:st=0.18:d=0.27,volume=0.35,aresample=24000", whoosh])
+    bl = {b["id"]: b.get("blender") for b in spec["beats"]}
+    cuts = [starts[beats[i]["id"]] for i in range(1, len(beats))
+            if not (bl[beats[i]["id"]] and bl[beats[i]["id"]] == bl[beats[i - 1]["id"]])]
+    ni = mi + 1
+    inputs += ["-i", whoosh]
+    wi = ni + 1
+    if cuts:
+        fc.append(f"[{wi}:a]asplit={len(cuts)}" + "".join(f"[w{i}]" for i in range(len(cuts))))
+        for i, c in enumerate(cuts):
+            fc.append(f"[w{i}]adelay={int(max(0, c - 0.2) * 1000)}:all=1[wd{i}]")
+        fc.append(f"[{ni}:a]" + "".join(f"[wd{i}]" for i in range(len(cuts))) +
+                  f"amix=inputs={len(cuts) + 1}:duration=first:normalize=0[mixa]")
+        amain = "mixa"
     else:
-        run(["ffmpeg", "-y", "-loglevel", "error", "-i", picture, "-i", narration,
-             "-vf", vf, "-af", "loudnorm=I=-14:TP=-1.5", "-map", "0:v", "-map", "1:a",
-             "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
-             "-c:a", "aac", "-b:a", "192k", "-shortest", final])
+        amain = f"{ni}:a"
+    bgm = ep / "bgm.mp3"
+    if bgm.exists():
+        inputs += ["-i", bgm]
+        bi = wi + 1
+        fc.append(f"[{bi}:a]volume=0.12,aloop=loop=-1:size=2e9[m];[m][{amain}]sidechaincompress=threshold=0.03:ratio=8[d];"
+                  f"[{amain}][d]amix=inputs=2:duration=first:normalize=0[am]")
+        amain = "am"
+    fc.append(f"[{amain}]loudnorm=I=-14:TP=-1.5[a]")
+    run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join(fc),
+         "-map", "[v]", "-map", "[a]", "-t", f"{total:.3f}",
+         "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+         "-c:a", "aac", "-b:a", "192k", "-ar", "48000", final])
 
     # 6. description for review
     src = "\n".join(f"- {s['title']}: {s['url']}" for s in spec.get("sources", []))

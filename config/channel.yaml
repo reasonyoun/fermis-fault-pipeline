@@ -5,7 +5,10 @@ language: en
 # Swap the narrator by changing `provider` only. Everything downstream
 # (timing, captions, render) reads the produced WAV files, not the provider.
 tts:
-  provider: piper            # piper (free, placeholder) | google_chirp | elevenlabs | espeak (local test only)
+  provider: kokoro           # kokoro (free, placeholder) | piper | google_chirp | elevenlabs | espeak (test only)
+  kokoro:
+    voice: am_michael
+    speed: 1.1
   piper:
     voice: en_US-ryan-high   # downloaded from rhasspy/piper-voices on first run
     length_scale: 0.95       # <1 = faster speech
@@ -20,9 +23,12 @@ formats:
   short: {width: 1080, height: 1920, fps: 30, max_seconds: 59}
   long:  {width: 1920, height: 1080, fps: 30, max_seconds: 900}
 
+blender:
+  render_scale: 0.667   # 720x1280 for Shorts, upscaled; full res is ~7.5 s/frame on 4 CPU cores
+
 captions:
   whisper_model: base.en
-  max_words_per_line: 3
+  max_words_per_line: 2
 
 # --- Topic discovery ---------------------------------------------------
 discovery:
@@ -44,7 +50,7 @@ discovery:
 
 # Same-day rules for Shorts (user rule 2026-12-07)
 schedule:
-  shorts_per_day: 3
+  shorts_per_day: 1   # user 2026-12-07: one per day for now (policy first)
   max_what_if_per_day: 1
   distinct_field_per_day: true
   distinct_format_per_day: true

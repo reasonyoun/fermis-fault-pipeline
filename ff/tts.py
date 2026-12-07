@@ -3,7 +3,8 @@
 Every provider takes plain text and writes a mono 24 kHz WAV. Change the
 narrator by editing config/channel.yaml -> tts.provider; nothing else changes.
 
-  piper        free, local, placeholder voice (default until the cloned voice is ready)
+  kokoro       free, local, natural placeholder voice (default until the cloned voice is ready)
+  piper        free, local, lighter fallback
   google_chirp Google Cloud TTS Chirp 3 HD (GOOGLE_TTS_API_KEY)
   elevenlabs   user's cloned voice (ELEVENLABS_API_KEY + tts.elevenlabs.voice_id)
   espeak       robotic, offline; only for testing the pipeline
@@ -45,6 +46,32 @@ def _piper(text: str, out: Path, cfg: dict) -> None:
         _to_wav24k(raw, out)
 
 
+KOKORO_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
+_kokoro = None
+
+
+def _kokoro_tts(text: str, out: Path, cfg: dict) -> None:
+    global _kokoro
+    import soundfile as sf
+    from kokoro_onnx import Kokoro
+    kdir = CACHE / "kokoro"
+    kdir.mkdir(parents=True, exist_ok=True)
+    for name in ("kokoro-v1.0.onnx", "voices-v1.0.bin"):
+        if not (kdir / name).exists():
+            with requests.get(KOKORO_URL + name, stream=True, timeout=600) as r:
+                r.raise_for_status()
+                with open(kdir / name, "wb") as f:
+                    for chunk in r.iter_content(1 << 20):
+                        f.write(chunk)
+    if _kokoro is None:
+        _kokoro = Kokoro(str(kdir / "kokoro-v1.0.onnx"), str(kdir / "voices-v1.0.bin"))
+    samples, sr = _kokoro.create(text, voice=cfg.get("voice", "am_michael"), speed=cfg.get("speed", 1.05), lang="en-us")
+    with tempfile.TemporaryDirectory() as td:
+        raw = Path(td) / "raw.wav"
+        sf.write(raw, samples, sr)
+        _to_wav24k(raw, out)
+
+
 def _google(text: str, out: Path, cfg: dict) -> None:
     key = os.environ["GOOGLE_TTS_API_KEY"]
     voice = cfg["voice"]
@@ -80,7 +107,7 @@ def _espeak(text: str, out: Path, cfg: dict) -> None:
         _to_wav24k(raw, out)
 
 
-PROVIDERS = {"piper": _piper, "google_chirp": _google, "elevenlabs": _elevenlabs, "espeak": _espeak}
+PROVIDERS = {"kokoro": _kokoro_tts, "piper": _piper, "google_chirp": _google, "elevenlabs": _elevenlabs, "espeak": _espeak}
 
 
 def synth(text: str, out: Path, tts_cfg: dict, provider: str | None = None) -> None:

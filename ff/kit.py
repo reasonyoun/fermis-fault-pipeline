@@ -20,7 +20,7 @@ from __future__ import annotations
 import json
 import os
 
-from manim import (always_redraw, ORIGIN, DOWN, LEFT, RIGHT, UP, UL, UR, Create, DecimalNumber, FadeIn, FadeOut, Line,
+from manim import (MovingCameraScene, always_redraw, ORIGIN, DOWN, LEFT, RIGHT, UP, UL, UR, Create, DecimalNumber, FadeIn, FadeOut, Line,
                    Rectangle, Scene, Text, VGroup, ValueTracker, Write, config, rate_functions)
 
 BG = "#0E1116"
@@ -33,6 +33,7 @@ GREEN = "#5BE49B"
 FONT = "Inter"
 
 config.background_color = BG
+config.background_opacity = 0.0 if config.transparent else 1.0
 if config.pixel_height > config.pixel_width:
     # Shorts: 8 units wide x 14.22 tall. Keep visuals in y ∈ [-2.5, 6.4];
     # the lower band is for captions and the Shorts UI overlay.
@@ -40,12 +41,17 @@ if config.pixel_height > config.pixel_width:
     config.frame_height = 8.0 * config.pixel_height / config.pixel_width
 
 
-def T(s: str, size: float = 48, color: str = INK, weight: str = "BOLD", **kw) -> Text:
-    return Text(s, font=FONT, font_size=size, color=color, weight=weight, **kw)
+def T(s: str, size: float = 48, color: str = INK, weight: str = "BOLD", shadow: bool = True, **kw):
+    """Text with a soft dark outline so it reads over any background (3D shots included)."""
+    t = Text(s, font=FONT, font_size=size, color=color, weight=weight, **kw)
+    if shadow:
+        t.set_stroke(color="#05070C", width=max(2, size / 9), background=True)
+    return t
 
 
-class FFScene(Scene):
+class FFScene(MovingCameraScene):
     def setup(self):
+        super().setup()
         with open(os.environ["FF_TIMING"], encoding="utf-8") as f:
             self.timing = json.load(f)
         self.vertical = config.pixel_height > config.pixel_width

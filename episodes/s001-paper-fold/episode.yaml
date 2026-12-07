@@ -31,16 +31,24 @@ sources:
   - title: "NASA Science — How big is our galaxy?"
     url: https://science.nasa.gov/universe/stories/quick-reads/how-big-is-our-galaxy-the-milky-way/
 beats:
+  # format notes: guess-first hook (viewer commits to an answer), scale ladder, "but" pivot,
+  # human story, our own calculation, twist, and a last line that loops back to the first.
   - id: hook
-    say: "Fold paper forty-two times and the stack reaches the Moon. That part is true. The problem is the paper."
+    blender: earth_moon_tower.py
+    say: "Guess. How many times would you fold a sheet of paper to reach the Moon?"
+    pad: 0.5
+  - id: reveal
+    blender: earth_moon_tower.py
+    say: "Forty-two. That's it."
   - id: doubling
-    say: "A sheet is a tenth of a millimeter, and each fold doubles it. Ten folds: ten centimeters. Twenty: a hundred meters. Thirty: a hundred kilometers. Forty-two: four hundred forty thousand. The Moon is three eighty-four."
+    say: "Every fold doubles it. Ten folds, a hand. Twenty, a skyscraper. Thirty, the edge of space. Forty-two, past the Moon."
   - id: curve
-    say: "So why do you get stuck at seven? Every fold wraps around a curve, and the curve eats paper."
+    say: "But try it. You'll get stuck around seven, because every fold has to wrap around all the others, and that curve eats paper."
   - id: formula
-    say: "In 2001, a student named Britney Gallivan worked out how much. Each fold needs about four times more paper. Seven folds need almost a meter. Twelve need nearly a kilometer."
+    say: "In 2001, a high schooler named Britney Gallivan worked out the math. Each fold needs about four times more paper. Seven folds, almost a meter. Twelve, nearly a kilometer. She did twelve."
   - id: calc
-    say: "I ran her formula for forty-two folds. You need a strip about a hundred seven thousand light-years long."
+    say: "So I ran her formula for forty-two. You'd need a strip a hundred and seven thousand light-years long."
   - id: twist
-    say: "Our galaxy is about a hundred thousand across. The stack reaches the Moon. The paper doesn't fit in the Milky Way."
-    pad: 0.8
+    blender: galaxy_strip.py
+    say: "Our galaxy is about a hundred thousand across. The stack reaches the Moon. The paper doesn't fit in the Milky Way. So, what was your guess?"
+    pad: 0.6

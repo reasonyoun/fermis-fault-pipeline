@@ -4,3 +4,5 @@ piper-tts>=1.2
 pyyaml>=6
 requests>=2.31
 anthropic>=0.70
+kokoro-onnx>=0.4
+soundfile>=0.12

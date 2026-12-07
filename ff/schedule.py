@@ -39,11 +39,14 @@ def plan(cands: list[dict], days: int, start: dt.date) -> list[dict]:
     used = [h["q"] for h in topics.load_history()]
     pool = [c for c in cands if c["score"] >= CFG["discovery"]["min_score"]]
     out = []
+    prev_fields, prev_formats = set(), set()
     for d in range(days):
         day, fields, formats, whatifs = [], set(), set(), 0
         for c in list(pool):
             if len(day) == per_day:
                 break
+            if c["field"] in prev_fields or c["format"] in prev_formats:  # never same field/format two days running
+                continue
             if rules["distinct_field_per_day"] and c["field"] in fields:
                 continue
             if rules["distinct_format_per_day"] and c["format"] in formats:
@@ -59,6 +62,7 @@ def plan(cands: list[dict], days: int, start: dt.date) -> list[dict]:
             whatifs += c["format"] == "what_if"
             used.append(c["q"])
             pool.remove(c)
+        prev_fields, prev_formats = fields, formats
         out.append({"date": (start + dt.timedelta(days=d)).isoformat(), "shorts": day})
     return out
 

@@ -5,7 +5,7 @@ Runs on GitHub Actions. Nothing here uploads to YouTube; every video waits for h
 | Stage | Code | Runs |
 |---|---|---|
 | Topic discovery (YouTube autocomplete, Reddit, Google Trends → demand − competition score, dedup) | `ff/discover.py` | daily 06:00 KST (`discover.yml`) |
-| 7-day Shorts draft (3/day, different field + format, ≤1 "what if"/day) | `ff/schedule.py` → `topics/schedule.md` | after discovery |
+| 7-day Shorts draft (1/day for now; consecutive days differ in field + format) | `ff/schedule.py` → `topics/schedule.md` | after discovery |
 | Script + fact-check | `episodes/<id>/episode.yaml` (beats, sources ≥3, facts list) | written in the Claude thread; API mode later if approved |
 | Narration (swappable voice) | `ff/tts.py` — `config/channel.yaml → tts.provider` | on render |
 | Animated diagrams | `episodes/<id>/scene.py` (Manim, one-off per episode) + `ff/kit.py` | on render |

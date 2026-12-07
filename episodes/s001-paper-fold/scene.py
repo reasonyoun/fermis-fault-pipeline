@@ -1,114 +1,187 @@
-from manim import *  # noqa: F403
+"""s001 — 42 folds reach the Moon; the paper doesn't fit in the galaxy.
+
+Beat 'hook' plays over the Blender shot (earth_moon_tower.py), so it only
+draws a HUD. Every other beat has its own moving visual; the camera never
+sits still for more than a moment.
+"""
+import math
+
 import numpy as np
+from manim import *  # noqa: F403
 
 from ff.kit import AMBER, CYAN, DIM, GREEN, INK, RED, FFScene, T
 
+PAPER = "#F4EBD9"
+
+
+def fmt_len(m: float) -> str:
+    if m < 0.01:
+        return f"{m * 1000:.1f} mm"
+    if m < 1:
+        return f"{m * 100:.0f} cm"
+    if m < 1000:
+        return f"{m:,.0f} m"
+    return f"{m / 1000:,.0f} km"
+
 
 class Episode(FFScene):
-    # 1. Hook: a sheet folds a few times, then the claim
+    # 1. Guess-first hook over the 3D shot (the stack has started rising)
     def beat_hook(self):
-        sheet = Rectangle(width=4.2, height=5.6, stroke_color=INK, fill_color=INK, fill_opacity=0.08).move_to(UP * 4.2)
-        self.play(FadeIn(sheet, shift=UP * 0.3), run_time=0.5)
-        w, h = 4.2, 5.6
-        for i in range(3):
-            if i % 2 == 0:
-                h /= 2
-            else:
-                w /= 2
-            self.play(sheet.animate.stretch_to_fit_height(h).stretch_to_fit_width(w).set_fill(opacity=0.08 + 0.12 * (i + 1)),
-                      run_time=0.35)
-        claim = T("42 folds", 120, AMBER).move_to(UP * 0.9)
-        arrow = T("→  the Moon?", 64, INK).next_to(claim, DOWN, buff=0.4)
-        self.play(FadeIn(claim, scale=1.4), run_time=0.4)
-        self.play(FadeIn(arrow, shift=RIGHT * 0.3), run_time=0.4)
-        self.wait(self.left(0.6))
-        self.play(FadeOut(VGroup(sheet, claim, arrow)), run_time=0.5)
+        q = T("? folds", 150, AMBER).move_to(UP * 4.6)
+        sub = T("to reach the Moon", 54, INK).next_to(q, DOWN, buff=0.25)
+        self.play(FadeIn(q, scale=1.6), run_time=0.35)
+        self.play(FadeIn(sub, shift=UP * 0.2), run_time=0.35)
+        self.play(Wiggle(q, scale_value=1.08, rotation_angle=0.03 * TAU), run_time=min(1.2, self.left(0.4)))
+        self.wait(self.left(0.3))
+        self.play(FadeOut(VGroup(q, sub)), run_time=0.3)
 
-    # 2. Doubling ladder with live counter
+    # 1b. Answer: fold counter + height, synced to the rising stack
+    def beat_reveal(self):
+        n = ValueTracker(0)
+        hud = always_redraw(lambda: VGroup(
+            T(f"FOLD {int(n.get_value()):d}", 72, AMBER),
+            T(fmt_len(1e-4 * 2 ** n.get_value()), 56, INK),
+        ).arrange(DOWN, buff=0.2).move_to(UP * 5.2))
+        self.add(hud)
+        self.play(n.animate.set_value(42), run_time=self.left() * 0.7, rate_func=rate_functions.ease_in_out_sine)
+        hud.clear_updaters()
+        tag = T("reaches the Moon ✓", 50, GREEN).next_to(hud, DOWN, buff=0.35)
+        self.play(FadeIn(tag, shift=UP * 0.2), run_time=0.3)
+        self.wait(self.left(0.35))
+        self.play(FadeOut(VGroup(hud, tag)), run_time=0.3)
+
+    # 2. Climb a log-scale ladder with the camera: sheet → hand → tower → space → Moon
     def beat_doubling(self):
-        head = T("0.1 mm × 2ⁿ", 64, DIM, weight="NORMAL").move_to(UP * 6)
-        self.play(Write(head), run_time=0.6)
-        rows = [("10 folds", "10 cm"), ("20 folds", "105 m"), ("30 folds", "107 km"), ("42 folds", "439,805 km")]
-        group = VGroup()
-        slot = self.left(3.2) / len(rows)
-        y = 4.6
-        for i, (a, b) in enumerate(rows):
-            left = T(a, 52, INK, weight="NORMAL")
-            right = T(b, 60, AMBER if i == 3 else CYAN)
-            row = self.fit(VGroup(left, right).arrange(RIGHT, buff=0.6), 0.95).move_to(UP * y)
-            y -= 1.3
-            group.add(row)
-            self.play(FadeIn(row, shift=UP * 0.2), run_time=min(0.5, slot * 0.4))
-            self.wait(max(0.05, slot * 0.6))
-        moon = T("Moon: 384,400 km", 56, GREEN).next_to(group, DOWN, buff=0.9)
-        check = T("✓ past it", 48, GREEN, weight="NORMAL").next_to(moon, DOWN, buff=0.3)
-        self.play(FadeIn(moon), run_time=0.5)
-        self.play(FadeIn(check), run_time=0.4)
-        self.wait(self.left(0.5))
-        self.play(FadeOut(VGroup(head, group, moon, check)), run_time=0.5)
+        dec = 1.15  # screen units per factor of 10
+        y0 = -2.0   # 0.1 mm sits here
 
-    # 3. Why it stalls: nested curved edges eat length
+        def y(m):
+            return y0 + dec * math.log10(m / 1e-4)
+
+        axis = Line([-2.6, y(1e-4), 0], [-2.6, y(5e8), 0], color=DIM, stroke_width=3)
+        bar = Rectangle(width=0.7, height=0.01, fill_color=PAPER, fill_opacity=1, stroke_width=0)
+        bar.move_to([-1.6, y0, 0], aligned_edge=DOWN)
+        marks = [(1e-4, "1 sheet", "0.1 mm", None), (0.1024, "10 folds", "10 cm", "a hand"),
+                 (104.9, "20 folds", "105 m", "a skyscraper"), (107374, "30 folds", "107 km", "edge of space"),
+                 (4.398e8, "42 folds", "439,805 km", "past the Moon")]
+        landmarks = VGroup()
+        for m, a, b, c in marks:
+            yy = y(m)
+            tick = Line([-2.8, yy, 0], [-2.4, yy, 0], color=DIM)
+            lab = VGroup(T(a, 36, INK, weight="NORMAL"), T(b, 46, CYAN if m < 1e8 else AMBER))
+            lab.arrange(DOWN, aligned_edge=LEFT, buff=0.08).move_to([0.4, yy, 0], aligned_edge=LEFT)
+            grp = VGroup(tick, lab)
+            if c:
+                grp.add(T(c, 30, DIM, weight="NORMAL").next_to(lab, DOWN, aligned_edge=LEFT, buff=0.08))
+            landmarks.add(grp)
+        moon = Circle(radius=0.55, color=INK, fill_color="#B9BCC4", fill_opacity=1).move_to([-1.25, y(3.844e8), 0])
+        moon_lab = T("Moon 384,400 km", 34, GREEN).next_to(moon, RIGHT, buff=0.2).shift(UP * 0.45)
+        moon_line = DashedLine([-2.8, y(3.844e8), 0], [0.6, y(3.844e8), 0], color=GREEN)
+        frame = self.camera.frame
+        frame.move_to([0, y0 + 2.5, 0])
+        self.add(frame)
+        self.add(axis, bar, landmarks[0])
+        run = self.left(1.4)
+        top = ValueTracker(1e-4)
+        bar.add_updater(lambda r: r.stretch_to_fit_height(max(0.01, y(top.get_value()) - y0)).move_to([-1.6, y0, 0], aligned_edge=DOWN))
+        frame.add_updater(lambda f: f.move_to([0, max(y0 + 2.5, y(top.get_value()) - 2.0), 0]))
+        shown = [False] * len(marks)
+
+        def reveal(_):
+            for i, (m, *_r) in enumerate(marks):
+                if not shown[i] and top.get_value() >= m * 0.6:
+                    shown[i] = True
+                    self.add(landmarks[i])
+        bar.add_updater(reveal)
+        self.add(moon, moon_line, moon_lab)
+        # exponential tracker so the bar climbs one decade at a steady pace
+        lt = ValueTracker(math.log10(1e-4))
+        top.add_updater(lambda v: v.set_value(10 ** lt.get_value()))
+        self.add(top)
+        self.play(lt.animate.set_value(math.log10(4.398e8)), run_time=run, rate_func=linear)
+        top.clear_updaters()
+        bar.clear_updaters()
+        frame.clear_updaters()
+        self.add(*landmarks)
+        self.play(frame.animate.scale(1.15).shift(DOWN * 0.6), run_time=0.8)
+        self.wait(self.left(0.5))
+        self.play(FadeOut(VGroup(axis, bar, landmarks, moon, moon_lab, moon_line)), run_time=0.5)
+        frame.scale(1 / 1.15).move_to(ORIGIN)
+
+    # 3. Why it stalls: each new fold wraps around all the others
     def beat_curve(self):
         layers = VGroup()
-        for k in range(1, 7):
-            r = 0.25 * k
-            arc = Arc(radius=r, start_angle=-PI / 2, angle=PI, color=INK, stroke_width=4)
-            top = Line(arc.get_end(), arc.get_end() + LEFT * 3.2, color=INK, stroke_width=4)
-            bot = Line(arc.get_start(), arc.get_start() + LEFT * 3.2, color=INK, stroke_width=4)
+        for k in range(1, 8):
+            r = 0.22 * k
+            arc = Arc(radius=r, start_angle=-PI / 2, angle=PI, color=PAPER, stroke_width=5)
+            top = Line(arc.get_end(), arc.get_end() + LEFT * 3.4, color=PAPER, stroke_width=5)
+            bot = Line(arc.get_start(), arc.get_start() + LEFT * 3.4, color=PAPER, stroke_width=5)
             layers.add(VGroup(top, arc, bot))
-        layers.scale(1.3).move_to(UP * 3.6)
-        self.play(LaggedStart(*[Create(l) for l in layers], lag_ratio=0.25), run_time=min(2.5, self.left(2.5)))
-        outer = layers[-1][1].copy().set_color(RED).set_stroke(width=10)
-        label = T("the curve eats paper", 56, RED).next_to(layers, DOWN, buff=0.9)
-        self.play(Create(outer), FadeIn(label), run_time=0.8)
+        layers.move_to(UP * 3.0)
+        self.camera.frame.move_to(UP * 3.0).scale(0.75)
+        self.play(LaggedStart(*[Create(l) for l in layers], lag_ratio=0.35), run_time=min(2.6, self.left(2.4)))
+        outer = layers[-1][1].copy().set_color(RED).set_stroke(width=12)
+        label = T("the curve eats paper", 50, RED).next_to(layers, DOWN, buff=0.7)
+        self.play(Create(outer), FadeIn(label, shift=UP * 0.2),
+                  self.camera.frame.animate.scale(1 / 0.75).move_to(UP * 2.2), run_time=1.0)
         self.wait(self.left(0.5))
         self.play(FadeOut(VGroup(layers, outer, label)), run_time=0.5)
+        self.camera.frame.move_to(ORIGIN)
 
-    # 4. Gallivan's formula and the ×4 rule
+    # 4. Gallivan: each fold costs ~4x more paper — bars explode upward
     def beat_formula(self):
-        name = T("Britney Gallivan, 2001", 50, DIM, weight="NORMAL").move_to(UP * 6)
-        f = T("L = πt⁄6 · (2ⁿ + 4)(2ⁿ − 1)", 80, INK)
-        self.fit(f).next_to(name, DOWN, buff=0.6)
-        self.play(FadeIn(name), Write(f), run_time=1.2)
-        x4 = T("each fold ≈ ×4 paper", 56, AMBER).next_to(f, DOWN, buff=0.8)
-        self.play(FadeIn(x4, scale=1.2), run_time=0.5)
-        r1 = VGroup(T("7 folds", 52, INK, weight="NORMAL"), T("0.88 m", 60, CYAN)).arrange(RIGHT, buff=0.8)
-        r2 = VGroup(T("12 folds", 52, INK, weight="NORMAL"), T("879 m", 60, CYAN)).arrange(RIGHT, buff=0.8)
-        rows = VGroup(r1, r2).arrange(DOWN, buff=0.6).next_to(x4, DOWN, buff=1.0)
-        self.wait(max(0.05, self.left(3.0) * 0.4))
-        self.play(FadeIn(r1, shift=UP * 0.2), run_time=0.5)
-        self.wait(max(0.05, self.left(1.6) * 0.5))
-        self.play(FadeIn(r2, shift=UP * 0.2), run_time=0.5)
+        name = T("Britney Gallivan · 2001", 44, DIM, weight="NORMAL").move_to(UP * 6.1)
+        f = self.fit(T("L = πt⁄6 · (2ⁿ+4)(2ⁿ−1)", 64, INK)).move_to(UP * 5.2)
+        self.play(FadeIn(name), Write(f), run_time=1.0)
+        need = [math.pi * 1e-4 / 6 * (2 ** n + 4) * (2 ** n - 1) for n in range(1, 13)]
+        base_y, maxh = -1.0, 3.6
+        bars = VGroup()
+        for i, L in enumerate(need):
+            h = min(maxh * L / need[6], maxh + 0.4)  # 7 folds = full height; 8+ are off the chart
+            bar = Rectangle(width=0.42, height=max(0.02, h), fill_color=CYAN if i < 7 else AMBER, fill_opacity=0.9,
+                            stroke_width=0)
+            bar.move_to([-2.9 + i * 0.53, base_y, 0], aligned_edge=DOWN)
+            bars.add(bar)
+        nums = VGroup(*[T(str(i + 1), 26, DIM, weight="NORMAL").next_to(b, DOWN, buff=0.1) for i, b in enumerate(bars)])
+        x4 = T("×4 every fold", 52, AMBER).move_to(UP * 4.3)
+        offc = VGroup(*[Triangle(color=AMBER, fill_opacity=1).scale(0.12).next_to(b, UP, buff=0.08) for b in bars[7:]])
+        self.play(LaggedStart(*[GrowFromEdge(b, DOWN) for b in bars[:7]], lag_ratio=0.25), FadeIn(nums[:7]),
+                  run_time=min(2.2, self.left(4)))
+        self.play(FadeIn(x4, scale=1.3), run_time=0.4)
+        l7 = T("7 folds: 0.88 m", 36, CYAN).move_to([-2.0, 3.55, 0])
+        self.play(FadeIn(l7), Indicate(bars[6], color=WHITE), run_time=0.6)
+        self.wait(max(0.05, self.left(2.2) * 0.5))
+        self.play(LaggedStart(*[GrowFromEdge(b, DOWN) for b in bars[7:]], lag_ratio=0.2), FadeIn(nums[7:]), FadeIn(offc),
+                  run_time=1.0)
+        l12 = T("12 folds: 879 m", 36, AMBER).move_to([2.05, 3.55, 0])
+        self.play(FadeIn(l12, shift=DOWN * 0.2), run_time=0.4)
         self.wait(self.left(0.5))
-        self.play(FadeOut(VGroup(name, f, x4, rows)), run_time=0.5)
+        self.play(FadeOut(VGroup(name, f, bars, nums, x4, l7, l12, offc)), run_time=0.5)
 
-    # 5. Our calculation for n = 42
+    # 5. Our number for n = 42
     def beat_calc(self):
-        q = T("n = 42,  t = 0.1 mm", 56, DIM, weight="NORMAL").move_to(UP * 5.6)
-        self.play(FadeIn(q), run_time=0.5)
-        num = self.counter(0, 107052, run_time=self.left(1.6), unit="light-years", size=130, at=UP * 2.8)
-        meters = T("≈ 1.0 × 10²¹ m", 50, DIM, weight="NORMAL").next_to(num, DOWN, buff=0.6)
-        self.play(FadeIn(meters), run_time=0.5)
+        q = T("n = 42   t = 0.1 mm", 52, DIM, weight="NORMAL").move_to(UP * 5.4)
+        self.play(FadeIn(q), run_time=0.4)
+        num = self.counter(0, 107052, run_time=self.left(1.4), unit="LIGHT-YEARS of paper", size=140, at=UP * 2.6)
+        meters = T("≈ 1.0 × 10²¹ m", 46, DIM, weight="NORMAL").next_to(num, DOWN, buff=0.5)
+        self.play(FadeIn(meters), self.camera.frame.animate.scale(0.92), run_time=0.5)
         self.wait(self.left(0.5))
-        self.play(FadeOut(VGroup(q, num, meters)), run_time=0.5)
+        self.play(FadeOut(VGroup(q, num, meters)), self.camera.frame.animate.scale(1 / 0.92), run_time=0.5)
 
-    # 6. Twist: strip vs galaxy
+    # 6. Twist over the 3D galaxy shot: labels only, the strip is in Blender
     def beat_twist(self):
-        rng = np.random.default_rng(42)
-        width = 5.6  # galaxy diameter on screen = 100,000 ly
-        stars = VGroup(*[Dot(radius=0.025, color=INK).set_opacity(0.4 + 0.6 * rng.random())
-                         .move_to([np.clip(rng.normal(0, width / 5), -width / 2, width / 2), rng.normal(0, 0.3), 0]) for _ in range(500)])
-        core = Ellipse(width=1.4, height=0.5, color=AMBER, fill_opacity=0.5, stroke_width=0)
-        galaxy = VGroup(stars, core).move_to(UP * 4.0)
-        self.play(FadeIn(galaxy, scale=0.8), run_time=0.8)
-        gl = T("Milky Way ≈ 100,000 ly", 46, INK, weight="NORMAL").next_to(galaxy, UP, buff=0.5)
-        self.play(FadeIn(gl), run_time=0.4)
-        start = galaxy.get_center() + LEFT * width / 2 + DOWN * 1.8
-        strip = Line(start, start + RIGHT * width * 1.0705, color=RED, stroke_width=14)
-        sl = T("paper strip ≈ 107,000 ly", 46, RED).next_to(strip, DOWN, buff=0.4)
-        self.play(Create(strip), run_time=1.6)
-        self.play(FadeIn(sl), run_time=0.4)
-        end = VGroup(T("The stack fits.", 72, INK), T("The paper doesn't.", 72, AMBER)).arrange(DOWN, buff=0.3)
-        self.fit(end).move_to(UP * 0.0)
-        self.play(FadeIn(end, shift=UP * 0.2), run_time=0.6)
+        gl = T("Milky Way", 60, INK).move_to(UP * 5.7)
+        gl2 = T("≈ 100,000 light-years", 46, DIM, weight="NORMAL").next_to(gl, DOWN, buff=0.15)
+        self.play(FadeIn(gl, shift=DOWN * 0.2), FadeIn(gl2), run_time=0.6)
+        self.wait(max(0.05, self.left() * 0.22))
+        yp = VGroup(T("your paper", 60, AMBER), T("107,000 light-years", 46, AMBER, weight="NORMAL")).arrange(DOWN, buff=0.15)
+        yp.move_to(UP * 5.4)
+        self.play(FadeOut(VGroup(gl, gl2), shift=UP * 0.3), FadeIn(yp, shift=UP * 0.3), run_time=0.6)
+        self.wait(max(0.05, self.left() * 0.35))
+        end = VGroup(T("The stack fits.", 66, INK), T("The paper doesn't.", 66, AMBER)).arrange(DOWN, buff=0.2)
+        self.fit(end).move_to(UP * 5.3)
+        self.play(FadeOut(yp, shift=UP * 0.3), FadeIn(end, shift=UP * 0.3), run_time=0.6)
+        self.wait(max(0.05, self.left(1.2)))
+        loop = T("your guess?", 80, AMBER).move_to(UP * 5.3)
+        self.play(FadeOut(end), FadeIn(loop, scale=1.4), run_time=0.4)
         self.wait(self.left())
