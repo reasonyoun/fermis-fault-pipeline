@@ -364,11 +364,18 @@ def face_AN(cx, hz, R, who, L, mood="smile"):
     ey = hz - R * 0.12
     iris = "#B5652B" if who == "mia" else "#2E5E9E"
     for x in (-0.38, 0.38):
-        anime_eye(cx + x * R, ey, R, iris, L, 3.6)
+        if mood == "happy":
+            cut(circ(cx + x * R, ey - R * 0.05, R * 0.17, n=16, a0=0.2, a1=math.pi - 0.2, rz=R * 0.14) +
+                circ(cx + x * R, ey - R * 0.05, R * 0.12, n=16, a0=math.pi - 0.2, a1=0.2, rz=R * 0.09), L(3.6), "#1A1420", thick=0.004)
+        else:
+            anime_eye(cx + x * R, ey, R, iris, L, 3.6)
         cut(oval(cx + x * R * 1.45, ey - R * 0.33, R * 0.15, R * 0.06), L(3.3), CHEEK, thick=0.002)
-        cut(limb((cx + x * R - R * 0.13, ey + R * 0.36), (cx + x * R + R * 0.13, ey + R * 0.38), R * 0.035), L(4.9), "#2A2030", thick=0.002)
+        by = R * (0.46 if mood == "o" else 0.36)
+        cut(limb((cx + x * R - R * 0.13, ey + by), (cx + x * R + R * 0.13, ey + by + R * 0.02), R * 0.035), L(4.9), "#2A2030", thick=0.002)
     cut(limb((cx + R * 0.01, ey - R * 0.27), (cx - R * 0.02, ey - R * 0.32), R * 0.025), L(3.4), "#E3A88A", thick=0.002)   # tiny nose
-    if mood == "grin":
+    if mood == "o":
+        cut(circ(cx, ey - R * 0.47, R * 0.08, rz=R * 0.1, n=20), L(3.6), MOUTH, thick=0.004)
+    elif mood in ("grin", "happy"):
         cut(circ(cx, ey - R * 0.44, R * 0.17, n=24, a0=math.pi, a1=2 * math.pi, rz=R * 0.15), L(3.6), MOUTH, thick=0.004)
         cut(circ(cx, ey - R * 0.53, R * 0.08, n=16, a0=math.pi * 1.1, a1=math.pi * 1.9, rz=R * 0.04), L(3.9), "#E8707A", thick=0.002)
     else:
@@ -419,7 +426,7 @@ def hair_AN(cx, hz, R, who, L, style):
     cut(circ(cx - R * 0.05, hz + R * 0.95, R * 0.5, rz=R * 0.09, n=24), L(3.75), HI, thick=0.002)
 
 
-def kid_J(cx, s, who, variant):
+def kid_J(cx, s, who, variant, mood=None):
     d = 0.014 * s
     L = lambda k: 0.0 - k * d
     main, dark = (YEL, YEL_D) if who == "mia" else (BLU, BLU_D)
@@ -499,7 +506,7 @@ def kid_J(cx, s, who, variant):
         cut(limb((cx + 0.09 * s, 0.6 * s), (cx + 0.0 * s, 0.47 * s), 0.03 * s), L(2.1), WHITE, thick=0.004)
     # ---- head
     hair_AN(cx, hz, R, who, L, "bun" if (variant == "festival") else "tails")
-    face_AN(cx, hz, R, who, L, "grin" if who == "leo" else "smile")
+    face_AN(cx, hz, R, who, L, mood or ("grin" if who == "leo" else "smile"))
     if variant == "adventure" and who == "leo":     # goggles pushed up on the forehead
         cut(rrect(cx, hz + R * 0.72, R * 2.2, R * 0.1, R * 0.04), L(5.5), "#3A3A44")
         for x in (-0.35, 0.35):
@@ -580,7 +587,9 @@ def kid_K(cx, s, who):
         cut(circ(cx, ey - R * 0.48, R * 0.18, n=24, a0=math.pi, a1=2 * math.pi, rz=R * 0.18), L(3.8), MOUTH, thick=0.004)
 
 
-build = {"A": kid_A, "B": kid_B, "C": kid_C,
+MOOD = extra[1] if len(extra) > 1 else None
+build = {"F": lambda cx, s, who: kid_J(cx, s, who, "school" if who == "mia" else "adventure", MOOD),
+         "A": kid_A, "B": kid_B, "C": kid_C,
          "J1": lambda cx, s, who: kid_J(cx, s, who, "school"),
          "J2": lambda cx, s, who: kid_J(cx, s, who, "festival"),
          "J3": kid_K,
@@ -595,5 +604,5 @@ except Exception:
     pass
 K.area("Fill", (2.8, -3.2, 1.6), (0, 0.5, 0.8), 160, 5.0, K.hexc("#C4D2FF"))
 K.camera((0.0, -3.9, 1.0), (0.0, 0.3, 1.05), lens=36)
-sc.render.filepath = f"{out}/char_{OPT}.png"
+sc.render.filepath = f"{out}/char_{OPT}{'_' + MOOD if MOOD else ''}.png"
 bpy.ops.render.render(write_still=True)
