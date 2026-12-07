@@ -109,7 +109,7 @@ def main():
         if tpl:
             T = ROOT / "blender" / "templates"
             props = json.loads(spath.read_text()).get("props")
-            kit += b"".join(f.read_bytes() for f in (T / "shot.py", T / "paper_stage.blend", ROOT / "blender" / "paper3d.py")
+            kit += b"".join(f.read_bytes() for f in (T / "shot.py", T / "paper_stage.blend", ROOT / "blender" / "paper3d.py", ROOT / "blender" / "anime_kid.py")
                             + ((spath.parent / props,) if props else ()))
         stamp = hashlib.sha1(spath.read_bytes() + kit + (f"{n}|{bw}x{bh}|{W}x{H}" + (f"|{scr}" if bargs else "")).encode()).hexdigest()
         stamp_f = out / f"blender_{ids[0]}.stamp"

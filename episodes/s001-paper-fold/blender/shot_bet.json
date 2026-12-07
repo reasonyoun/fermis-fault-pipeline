@@ -1,0 +1,39 @@
+{
+ "camera": "CAM_wide",
+ "world": [
+  "#3A3046",
+  0.35
+ ],
+ "wall": "#F0D2A8",
+ "floor": "#C68F5C",
+ "kids": [
+  {
+   "look": "mia",
+   "x": -0.48,
+   "y": 0.75,
+   "s": 1.6,
+   "pose": {
+    "arm_l": 20,
+    "arm_r": 125,
+    "mood": "smile"
+   }
+  },
+  {
+   "look": "leo",
+   "x": 0.55,
+   "y": 0.8,
+   "s": 1.8,
+   "pose": {
+    "arm_l": 25,
+    "arm_r": 25,
+    "mood": "happy"
+   }
+  }
+ ],
+ "sheet": true,
+ "props": "props_kitchen.py",
+ "move": {
+  "type": "push",
+  "amount": 0.4
+ }
+}

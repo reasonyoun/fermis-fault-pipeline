@@ -4,7 +4,7 @@ SPEC (JSON, every key optional):
   {"wall": "#F0D2A8", "floor": "#C98B57", "world": ["#3A3046", 0.35],
    "camera": "CAM_mid", "move": {"type": "push|pull|pan|rise|static", "amount": 0.6},
    "sign": {"text": "Got it!", "card": "#FFFDF7", "ink": "#1C1A22", "at": [0, 0.2, 2.0], "in": 10, "out": 80, "size": 0.2},
-   "kids": [{"look": "mia", "x": -0.5, "y": 0.75, "s": 1.32, "pose": {"arm_r": 150, "mouth": "smile"}}],
+   "kids": [{"look": "mia", "x": -0.5, "y": 0.75, "s": 1.32, "pose": {"arm_r": 150, "mood": "smile|grin|o|happy"}}],
    "props": "props_kitchen.py",          # this episode's own set pieces (path relative to SPEC)
    "samples": 48}
 Preview: env FF_PREVIEW="1,45,90" renders only those frames (check a few stills before the full render)."""
@@ -73,11 +73,21 @@ if sg:
 
 # kids + episode props go into PROPS
 bpy.context.view_layer.active_layer_collection = bpy.context.view_layer.layer_collection.children["PROPS"]
+HANDS = {}
+import anime_kid as AK   # final character design (2026-12-07); "style": "paperkid" keeps the old look
 for k in S.get("kids", []):
-    P.PaperKid(k.get("x", 0), k.get("y", 0.75), k.get("s", 1.4), LOOKS[k.get("look", "mia")]).build(**k.get("pose", {}))
+    pose = dict(k.get("pose", {}))
+    if k.get("style") == "paperkid":
+        P.PaperKid(k.get("x", 0), k.get("y", 0.75), k.get("s", 1.4), LOOKS[k.get("look", "mia")]).build(**pose)
+        continue
+    mood = pose.get("mood") or {"laugh": "grin", "o": "o"}.get(pose.get("mouth"), None)
+    if pose.get("eyes") == "happy":
+        mood = "happy"
+    HANDS[k.get("look", "mia")] = AK.build(k.get("look", "mia"), k.get("x", 0), k.get("y", 0.75), k.get("s", 1.4), mood=mood,
+             arm_l=pose.get("arm_l", 25), arm_r=pose.get("arm_r"))
 if S.get("props"):
     pf = os.path.join(os.path.dirname(spec_path), S["props"])
-    g = {"bpy": bpy, "K": K, "P": P, "S": S, "N": N, "sc": sc, "__file__": pf}
+    g = {"bpy": bpy, "K": K, "P": P, "S": S, "N": N, "sc": sc, "HANDS": HANDS, "__file__": pf}
     exec(compile(open(pf).read(), pf, "exec"), g)
 
 pv = os.environ.get("FF_PREVIEW")
