@@ -1,0 +1,68 @@
+name: post-long
+on:
+  workflow_dispatch:
+    inputs:
+      render_run: {description: "finished render-long run id", required: true}
+      narration_run: {description: "narrate-long run of the long-form", required: true}
+      shorts_narration_run: {description: "narrate-long run of episodes/l001-shorts (blank = skip shorts)", required: false, default: ""}
+      redo_long: {description: "re-assemble the long video (e.g. caption timing fix)", required: false, default: "yes"}
+env:
+  EP: episodes/l001-phantom-traffic
+jobs:
+  post:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-inter
+          pip install pyyaml numpy soundfile requests faster-whisper
+          pip install -U av
+      - uses: actions/download-artifact@v4
+        with: {name: prep, path: prep, run-id: "${{ github.event.inputs.render_run }}", github-token: "${{ github.token }}"}
+      - uses: actions/download-artifact@v4
+        with: {name: final, path: final, run-id: "${{ github.event.inputs.render_run }}", github-token: "${{ github.token }}"}
+      - name: Long-form re-assemble (captions timing)
+        if: ${{ github.event.inputs.redo_long == 'yes' }}
+        run: |
+          mkdir -p clips ovl
+        # clips/overlays come from the same run
+      - uses: actions/download-artifact@v4
+        if: ${{ github.event.inputs.redo_long == 'yes' }}
+        with: {pattern: "clip-*", merge-multiple: true, path: clips, run-id: "${{ github.event.inputs.render_run }}", github-token: "${{ github.token }}"}
+      - uses: actions/download-artifact@v4
+        if: ${{ github.event.inputs.redo_long == 'yes' }}
+        with: {pattern: "ovl-*", path: ovl, run-id: "${{ github.event.inputs.render_run }}", github-token: "${{ github.token }}"}
+      - name: Assemble long
+        if: ${{ github.event.inputs.redo_long == 'yes' }}
+        run: python3 $EP/assemble.py prep clips ovl out
+      - name: Shorts narration
+        if: ${{ github.event.inputs.shorts_narration_run != '' }}
+        uses: actions/download-artifact@v4
+        with: {pattern: "narration-*", merge-multiple: true, path: snarr, run-id: "${{ github.event.inputs.shorts_narration_run }}", github-token: "${{ github.token }}"}
+      - name: Shorts
+        if: ${{ github.event.inputs.shorts_narration_run != '' }}
+        run: |
+          python3 episodes/l001-shorts/shorts.py prep final/base.mp4 snarr sh
+          for k in a b; do ffmpeg -y -loglevel error -i sh/l001-short-$k.mp4 -vf "fps=1/4,scale=270:-1,tile=5x3" -frames:v 1 sh/sheet_$k.jpg; done
+      - name: Push outputs
+        run: |
+          git config user.name "render-bot"; git config user.email "render-bot@users.noreply.github.com"
+          git checkout --orphan outputs-l001-v2
+          git rm -rf . -q
+          mkdir -p o
+          if [ -f out/l001-phantom-traffic.mp4 ]; then
+            mkdir -p o/prev; cp out/prev/* o/prev/ 2>/dev/null || true
+            ffmpeg -y -loglevel error -i out/l001-phantom-traffic.mp4 -vf "fps=1/20,scale=640:-1" o/prev/p_%03d.jpg
+            cp out/*.srt out/description.txt o/
+            split -b 90M -d out/l001-phantom-traffic.mp4 o/l001-phantom-traffic.mp4.part
+          fi
+          [ -d sh ] && cp -r sh o/shorts && rm -f o/shorts/*/*.wav o/shorts/*/*.mp4 || true
+          [ -d sh ] && cp sh/l001-short-*.mp4 o/ || true
+          git add o && git commit -qm "L001 post outputs" && git push -f origin outputs-l001-v2
