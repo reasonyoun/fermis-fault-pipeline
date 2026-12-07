@@ -23,6 +23,8 @@ jobs:
       - name: Python deps (CPU torch for Chatterbox)
         run: |
           pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install numpy cython wheel setuptools
+          pip install pkuseg --no-build-isolation
           pip install -r requirements.txt
       - name: Cloned-voice reference clip
         env:
