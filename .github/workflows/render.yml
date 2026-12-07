@@ -5,6 +5,10 @@ on:
       episode:
         description: "episode folder, e.g. episodes/s001-paper-fold"
         required: true
+      tts:
+        description: "optional TTS override (kokoro = stand-in voice when the cloned-voice clip is unavailable)"
+        required: false
+        default: ""
   push:
     paths: ["episodes/**/episode.yaml", "episodes/**/scene.py"]
 jobs:
@@ -55,7 +59,7 @@ jobs:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: |
           for ep in ${{ steps.eps.outputs.list }}; do
-            [ -f "$ep/episode.yaml" ] && python -m ff.produce "$ep"
+            [ -f "$ep/episode.yaml" ] && python -m ff.produce "$ep" ${{ github.event.inputs.tts && format('--tts {0}', github.event.inputs.tts) || '' }}
           done
       - uses: actions/upload-artifact@v4
         with:
