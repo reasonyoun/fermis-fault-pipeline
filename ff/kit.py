@@ -103,3 +103,61 @@ class FFScene(MovingCameraScene):
         self.play(tr.animate.set_value(end), run_time=run_time, rate_func=rate)
         grp.clear_updaters()
         return grp
+
+
+# ---------------------------------------------------------------- characters
+# Our own simple cartoon cast (no real people). Built from shapes so they
+# animate cleanly: blink(), talk bubble, bounce, lean.
+from manim import (Arc, Circle, Dot, Ellipse, Polygon, RoundedRectangle, Group, AnimationGroup, Succession,  # noqa: E402
+                   Indicate, Rotate, ApplyMethod)
+import numpy as _np  # noqa: E402
+
+SKIN = ["#F2C6A0", "#C98E62", "#8D5A3B"]
+
+
+class Kid(VGroup):
+    def __init__(self, shirt="#FF6B6B", hair="#2B1B12", skin=SKIN[0], height=3.0, hair_style="bob", **kw):
+        super().__init__(**kw)
+        s = height / 3.0
+        body = RoundedRectangle(width=1.3 * s, height=1.35 * s, corner_radius=0.5 * s, fill_color=shirt,
+                                fill_opacity=1, stroke_width=0).shift(DOWN * 0.75 * s)
+        head = Circle(radius=0.62 * s, fill_color=skin, fill_opacity=1, stroke_width=0).shift(UP * 0.45 * s)
+        if hair_style == "bob":
+            hr = Arc(radius=0.68 * s, start_angle=-0.15, angle=3.45, fill_color=hair, fill_opacity=1,
+                     stroke_width=0).shift(UP * 0.5 * s)
+        else:  # short spiky
+            hr = Polygon(*[[0.68 * s * _np.cos(a), 0.45 * s + 0.68 * s * _np.sin(a) + (0.12 * s if i % 2 else 0), 0]
+                           for i, a in enumerate(_np.linspace(0.05, 3.09, 11))],
+                         fill_color=hair, fill_opacity=1, stroke_width=0)
+        eyes = VGroup(*[VGroup(Ellipse(width=0.2 * s, height=0.26 * s, fill_color=WHITE_, fill_opacity=1, stroke_width=0),
+                               Dot(radius=0.06 * s, color="#1A1A1A")).shift([x * s, 0.5 * s, 0]) for x in (-0.22, 0.22)])
+        mouth = Arc(radius=0.18 * s, start_angle=PI_ * 1.15, angle=PI_ * 0.7, color="#5A2A1A", stroke_width=5 * s
+                    ).shift(UP * 0.2 * s)
+        legs = VGroup(*[RoundedRectangle(width=0.32 * s, height=0.6 * s, corner_radius=0.14 * s, fill_color="#2D3A5A",
+                                         fill_opacity=1, stroke_width=0).shift([x * s, -1.6 * s, 0]) for x in (-0.28, 0.28)])
+        self.add(legs, body, head, hr, eyes, mouth)
+        self.body_, self.head_, self.eyes_, self.mouth_, self.s = body, head, eyes, mouth, s
+
+    def blink(self):
+        return Succession(self.eyes_.animate(run_time=0.08).stretch(0.1, 1),
+                          self.eyes_.animate(run_time=0.08).stretch(10, 1))
+
+    def bounce(self, h=0.3):
+        return Succession(self.animate(run_time=0.15, rate_func=rate_functions.ease_out_quad).shift(UP * h * self.s),
+                          self.animate(run_time=0.2, rate_func=rate_functions.ease_in_quad).shift(DOWN * h * self.s))
+
+
+WHITE_ = "#FFFFFF"
+PI_ = 3.141592653589793
+
+
+def bubble(text: str, size=40, width_max=5.0, tail=DOWN + LEFT):
+    t = T(text, size, "#14161C", shadow=False)
+    if t.width > width_max:
+        t.scale_to_fit_width(width_max)
+    box = RoundedRectangle(width=t.width + 0.6, height=t.height + 0.5, corner_radius=0.3, fill_color=WHITE_,
+                           fill_opacity=1, stroke_width=0)
+    c = box.get_bottom() + (LEFT * box.width * 0.25 if tail[0] < 0 else RIGHT * box.width * 0.25)
+    tip = Polygon(c + LEFT * 0.18, c + RIGHT * 0.18, c + DOWN * 0.4 + (LEFT * 0.25 if tail[0] < 0 else RIGHT * 0.25),
+                  fill_color=WHITE_, fill_opacity=1, stroke_width=0)
+    return VGroup(box, tip, t.move_to(box))

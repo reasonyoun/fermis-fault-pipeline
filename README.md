@@ -12,6 +12,10 @@ Runs on GitHub Actions. Nothing here uploads to YouTube; every video waits for h
 | Captions | `ff/captions.py` (Whisper word timing → burned ASS + SRT track) | on render |
 | Mux / loudness / optional BGM | `ff/produce.py` (ffmpeg, −14 LUFS) | on render → Actions artifact |
 
+**Cost policy (HQ decision 2026-12-07):** Claude API key and Google TTS billing are on hold. The pipeline runs on free tools only: scripts written in the Claude thread, Kokoro/Piper narration, Manim/Blender/Whisper/ffmpeg on free Actions minutes.
+
+Script & screen rules: [docs/STYLE.md](docs/STYLE.md). Policy gate: `python -m ff.policy episodes/<id>` (runs automatically before every render).
+
 Local test: `python -m ff.produce episodes/s001-paper-fold --tts espeak --draft`
 
 Secrets (all optional, add only after approval): `YOUTUBE_API_KEY`, `GOOGLE_TTS_API_KEY`, `ELEVENLABS_API_KEY`, `ANTHROPIC_API_KEY`.

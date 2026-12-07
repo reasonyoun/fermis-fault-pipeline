@@ -28,6 +28,13 @@ SENSITIVE = re.compile(r"\b(trump|biden|election|democrat|republican|abortion|va
                        r"diet pill|weight loss|covid|try this at home|don'?t try|suicide|weapon|bomb|explosive)\b", re.I)
 
 
+_NW = (r"(?:\d[\d,.]*|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|"
+       r"sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|"
+       r"thousand|million|billion|trillion)")
+# a spoken number = one or more number words joined by spaces/hyphens/"and" ("a hundred and seven thousand" = 1)
+NUMBER = re.compile(rf"\b{_NW}(?:(?:[- ]|\s+and\s+){_NW})*\b", re.I)
+
+
 def _say(spec: dict) -> str:
     return " ".join(b["say"] for b in spec["beats"])
 
@@ -55,6 +62,16 @@ def check(ep: Path) -> list[str]:
         errs.append(f"sensitive topic word: {SENSITIVE.search(text).group(0)!r} — needs human review")
     if spec.get("synthetic_realistic") and "altered or synthetic" not in spec.get("description", "").lower():
         errs.append("realistic synthetic visuals: tick YouTube's altered/synthetic disclosure and note it")
+
+    # story-first rules (docs/STYLE.md)
+    if not spec.get("scenario"):
+        errs.append("no scenario: every episode opens with a situation (character + place + goal)")
+    if len(spec.get("everyday_comparisons", [])) < 2:
+        errs.append("needs ≥2 everyday_comparisons (bus, giraffe, football field…) instead of raw numbers")
+    if spec.get("format") == "short":
+        n_nums = len(NUMBER.findall(_say(spec)))
+        if n_nums > 8:
+            errs.append(f"too many spoken numbers ({n_nums} > 8) — turn numbers into comparisons")
 
     # sameness vs every other episode
     me_text, me_last = _say(spec), spec["beats"][-1]["say"].strip().lower()

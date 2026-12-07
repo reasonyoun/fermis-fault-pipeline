@@ -5,7 +5,8 @@ language: en
 # Swap the narrator by changing `provider` only. Everything downstream
 # (timing, captions, render) reads the produced WAV files, not the provider.
 tts:
-  provider: kokoro           # kokoro (free, placeholder) | piper | google_chirp | elevenlabs | espeak (test only)
+  # 2026-12-07 HQ decision: paid TTS/API on hold -> free providers only (kokoro, piper).
+  provider: kokoro           # kokoro (free, placeholder) | piper (free) | google_chirp (ON HOLD) | elevenlabs (ON HOLD) | espeak (test only)
   kokoro:
     voice: am_michael
     speed: 1.1
@@ -55,7 +56,8 @@ schedule:
   distinct_field_per_day: true
   distinct_format_per_day: true
 
-# Script generation (only when ANTHROPIC_API_KEY secret is set — paid, needs user approval)
+# Script generation: ON HOLD (2026-12-07 HQ decision, no paid API). Scripts are written
+# by Claude in the project thread as episodes/<id>/episode.yaml. Block below unused.
 script:
   model: claude-opus-5-5
   min_sources: 3

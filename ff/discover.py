@@ -204,6 +204,32 @@ def _walk(o, key):
             yield from _walk(v, key)
 
 
+# ------------------------------------------------------- kid-curiosity fit
+# User rule 2026-12-07: topics a curious 10-year-old would understand and want answered.
+KID_WORDS = re.compile(r"\b(dog|cat|animal|dinosaur|shark|whale|bird|bug|ant|spider|snake|pizza|candy|chocolate|ice cream|"
+                       r"food|eat|poop|pee|fart|burp|sneeze|sleep|dream|body|eye|brain|bone|blood|teeth|hair|school|"
+                       r"toy|lego|balloon|paper|bubble|rainbow|sky|moon|sun|star|planet|space|astronaut|rocket|"
+                       r"ocean|volcano|lightning|thunder|snow|rain|ice|fire|water|car|plane|train|bike|jump|fall|"
+                       r"fast|big|tiny|biggest|smallest|tallest|heavy|hot|cold|loud)(?:s|es)?\b", re.I)
+JARGON = re.compile(r"\b(quantum|entropy|thermodynamic|relativistic|eigen|tensor|lagrangian|hamiltonian|"
+                    r"spectroscopy|isotope|enzyme|polymer|derivative|integral|algorithm|semiconductor|"
+                    r"photon|neutrino|boson|fermion|mitochondria|catalyst)\b", re.I)
+ADULT = re.compile(r"\b(alcohol|beer|wine|drunk|drug|weed|cigarette|vape|gambl|casino|tax|mortgage|salary|"
+                   r"dating|pregnan|period|kill|death|die|dead|murder|gore)\b", re.I)
+
+
+def kid_fit(q: str) -> float:
+    """+ for everyday/kid-world words and short plain questions, − for jargon. Range about −4..+3."""
+    words = re.findall(r"[A-Za-z']+", q)
+    s = min(2.0, 0.8 * len(KID_WORDS.findall(q)))
+    s -= 2.0 * len(JARGON.findall(q))
+    if len(words) <= 12:
+        s += 0.5
+    if words and sum(len(w) > 11 for w in words) / len(words) > 0.15:
+        s -= 1.0
+    return s
+
+
 # ---------------------------------------------------------------- scoring
 def score(c: dict) -> dict:
     """demand (0-10) - competition (0-10) + bonuses. Transparent on purpose."""
@@ -223,9 +249,10 @@ def score(c: dict) -> dict:
         demand += min(2, comp["recent_100k_hits"])
         competition_pen += min(5, comp["on_topic_results"] * 0.6)
         competition_pen += 3 if comp["max_views"] > 10_000_000 else (1.5 if comp["max_views"] > 2_000_000 else 0)
+    c["kid_fit"] = round(kid_fit(c["q"]), 2)
     c["demand"] = round(demand, 2)
     c["competition"] = round(competition_pen, 2)
-    c["score"] = round(demand - competition_pen, 2)
+    c["score"] = round(demand - competition_pen + 1.5 * c["kid_fit"], 2)
     return c
 
 
@@ -238,7 +265,7 @@ def main():
     pool: dict[str, dict] = {}
     for src in (source_autocomplete(), source_reddit(), source_trends()):
         for q, d in src.items():
-            if REJECT.search(q):
+            if REJECT.search(q) or ADULT.search(q):
                 continue
             key = q.lower().strip(" ?")
             if key in pool:
