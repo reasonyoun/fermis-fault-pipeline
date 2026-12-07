@@ -174,7 +174,7 @@ def main():
         inputs += ["-i", bus]
         si = ni + 1
         fc.append(f"[{ni}:a]aresample=48000,asplit=2[nar][key];"
-                  f"[{si}:a]aresample=48000[fx];[fx][key]sidechaincompress=threshold=0.05:ratio=4:attack=5:release=250[fxd];"
+                  f"[{si}:a]aresample=48000[fx];[fx][key]sidechaincompress=threshold=0.05:ratio=2.5:attack=5:release=250[fxd];"
                   f"[nar][fxd]amix=inputs=2:duration=first:normalize=0[mixa]")
         amain = "mixa"
     bgm = ep / "bgm.mp3"

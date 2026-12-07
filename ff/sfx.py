@@ -48,9 +48,9 @@ FPS = 30
 
 KINDS = {   # search terms, max length (s), mix gain (linear), priority (higher wins a collision)
     "whoosh": {"q": ["whoosh", "swoosh", "swish transition"], "max": 1.2, "gain": 0.45, "prio": 2},
-    "pop": {"q": ["pop", "bubble pop", "cork pop"], "max": 0.5, "gain": 0.40, "prio": 3},
-    "click": {"q": ["click", "ui click", "tick"], "max": 0.3, "gain": 0.35, "prio": 1},
-    "appear": {"q": ["chime short", "sparkle", "ding"], "max": 1.0, "gain": 0.30, "prio": 2},
+    "pop": {"q": ["pop", "bubble pop", "cork pop"], "max": 0.5, "gain": 0.75, "prio": 3},
+    "click": {"q": ["click", "ui click", "tick"], "max": 0.3, "gain": 0.55, "prio": 1},
+    "appear": {"q": ["chime short", "sparkle", "ding"], "max": 1.0, "gain": 0.6, "prio": 2},
     "riser": {"q": ["riser", "rising tension", "build up sweep"], "max": 3.0, "gain": 0.35, "prio": 4},
     "impact": {"q": ["impact hit", "thud", "boom short"], "max": 1.0, "gain": 0.45, "prio": 5},
 }
