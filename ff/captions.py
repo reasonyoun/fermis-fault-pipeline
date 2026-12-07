@@ -75,8 +75,8 @@ Style: Cap,Inter Black,{size},&H00FFFFFF,&H0000E6FF,&H2A2A1A10,&H00000000,-1,0,0
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     ev = []
-    hi = "{\\c&H0020B0FF&\\fscx112\\fscy112}"   # amber, slightly larger = the word being spoken
-    lo = "{\\c&H00FFFFFF&\\fscx100\\fscy100}"
+    hi = "{\\c&H0020B0FF&}"   # amber, slightly larger = the word being spoken
+    lo = "{\\c&H00FFFFFF&}"
     for i, l in enumerate(lines):
         end = lines[i + 1]["s"] if i + 1 < len(lines) and lines[i + 1]["s"] - l["e"] < 0.35 else l["e"] + 0.15
         ws = [w["w"].replace("{", "(").replace("}", ")").upper() for w in l["words"]]

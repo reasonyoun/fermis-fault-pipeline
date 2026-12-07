@@ -32,7 +32,7 @@ def kitchen():
 def table():
     top = RoundedRectangle(width=7.6, height=0.35, corner_radius=0.12, fill_color=WOOD, fill_opacity=1, stroke_width=0)
     front = Rectangle(width=7.2, height=1.6, fill_color="#7E5534", fill_opacity=1, stroke_width=0).next_to(top, DOWN, buff=0)
-    return VGroup(front, top).move_to([0, -0.9, 0])
+    return VGroup(front, top).move_to([0, -0.9, 0]).set_z_index(2)  # in front of the kids' legs
 
 
 def sheet(w=1.1, h=1.45):
@@ -64,8 +64,8 @@ def plane(w=1.2):
 
 class Episode(FFScene):
     def make_cast(self):
-        mia = Kid(shirt="#FFB020", hair="#3A2418", hair_style="bob", height=3.0).move_to([-1.9, 0.9, 0])
-        leo = Kid(shirt="#4CC9F0", hair="#1A1410", skin=SKIN[1], hair_style="short", height=3.6).move_to([1.9, 1.2, 0])
+        mia = Kid(shirt="#FFB020", hair="#3A2418", hair_style="bob", height=3.0).move_to([-1.9, 0.2, 0])
+        leo = Kid(shirt="#4CC9F0", hair="#1A1410", skin=SKIN[1], hair_style="short", height=3.6).move_to([1.9, 0.45, 0])
         return mia, leo
 
     def clear_all(self, rt=0.3):
@@ -76,7 +76,7 @@ class Episode(FFScene):
     def beat_bet(self):
         room, tb = kitchen(), table()
         mia, leo = self.make_cast()
-        paper = sheet().move_to(mia.get_right() + [0.3, -0.6, 0]).rotate(-0.15)
+        paper = sheet().move_to([-0.6, -0.15, 0]).rotate(-0.15).set_z_index(3)
         self.add(room)
         self.play(FadeIn(mia, shift=UP * 0.3), FadeIn(leo, shift=UP * 0.3), FadeIn(tb), FadeIn(paper), run_time=0.5)
         b1 = bubble("I can fold this to the Moon!", 36).next_to(mia, UP, buff=0.25).shift(RIGHT * 0.9)
@@ -98,9 +98,9 @@ class Episode(FFScene):
         tb = table()
         nb = VGroup(RoundedRectangle(width=1.6, height=0.55, corner_radius=0.05, fill_color="#3D7BD9", fill_opacity=1, stroke_width=0),
                     *[Line([-0.7, -0.2 + 0.1 * i, 0], [0.7, -0.2 + 0.1 * i, 0], color="#FFFFFF", stroke_width=1).set_opacity(0.4)
-                      for i in range(4)]).move_to([-1.2, -0.45, 0])
+                      for i in range(4)]).move_to([-1.2, -0.45, 0]).set_z_index(3)
         stack = Rectangle(width=1.1, height=0.02, fill_color=PAPER, fill_opacity=1, stroke_color="#D9D0BC", stroke_width=2)
-        stack.move_to([1.2, -0.72, 0], aligned_edge=DOWN)
+        stack.move_to([1.2, -0.72, 0], aligned_edge=DOWN).set_z_index(3)
         lab = T("7 folds", 28, AMBER).move_to([0, 0.95, 0])
         self.add(kitchen(), tb, nb)
         self.camera.frame.set(width=FW * 0.5).move_to([0, 0.2, 0])
@@ -161,9 +161,9 @@ class Episode(FFScene):
     # 4. She tries: the sheet halves, gets thick, stalls at seven
     def beat_stuck(self):
         room, tb = kitchen(), table()
-        mia = Kid(shirt="#FFB020", hair="#3A2418", height=3.0).move_to([-2.2, 0.9, 0])
+        mia = Kid(shirt="#FFB020", hair="#3A2418", height=3.0).move_to([-2.2, 0.2, 0])
         self.add(room, tb, mia)
-        w, h, th = 2.6, 3.4, 0.03
+        w, h, th = 2.6, 3.4, 0.004
         p = Rectangle(width=w, height=h, fill_color=PAPER, fill_opacity=1, stroke_color="#CFC5AE", stroke_width=3)
         p.move_to([1.3, -0.72, 0], aligned_edge=DOWN).set_z_index(5)
         ctr = T("fold 0", 56, AMBER).move_to([1.3, 5.6, 0])
