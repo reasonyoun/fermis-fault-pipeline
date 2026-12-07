@@ -73,7 +73,18 @@ jobs:
       - name: System deps
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg blender xvfb libegl1 libegl-mesa0 libgl1-mesa-dri python3-numpy fonts-inter
+          sudo apt-get install -y -qq ffmpeg xvfb libegl1 libgl1 libgl1-mesa-dri libxi6 libxxf86vm1 libxfixes3 libxrender1 libsm6 libxkbcommon0 fonts-inter
+      - name: Blender 4.0.2 (same version the shots were developed on)
+        id: bl
+        uses: actions/cache@v4
+        with:
+          path: blender-4.0.2-linux-x64
+          key: blender-4.0.2
+      - name: Fetch Blender
+        if: steps.bl.outputs.cache-hit != 'true'
+        run: |
+          curl -sSL -o b.tar.xz https://download.blender.org/release/Blender4.0/blender-4.0.2-linux-x64.tar.xz
+          tar xf b.tar.xz
       - name: Render ${{ matrix.chunk.shot }} ${{ matrix.chunk.a }}-${{ matrix.chunk.b }}
         env:
           FF_MANIFEST: ${{ github.workspace }}/prep/manifest.json
@@ -82,7 +93,7 @@ jobs:
         run: |
           W=${{ github.event.inputs.width || '1280' }}; H=$((W*9/16))
           mkdir -p frames
-          xvfb-run -a blender -b -P $EP/blender/shots.py -- frames $W $H ${{ matrix.chunk.n }} BLENDER_EEVEE ${{ matrix.chunk.shot }} 2>&1 | grep -v -E "Syncing|^Fra:.*Updating|Rendering" | tail -40
+          xvfb-run -a $GITHUB_WORKSPACE/blender-4.0.2-linux-x64/blender -b -P $EP/blender/shots.py -- frames $W $H ${{ matrix.chunk.n }} BLENDER_EEVEE ${{ matrix.chunk.shot }} 2>&1 | grep -v -E "Syncing|^Fra:.*Updating|Rendering" | tail -40
           ls frames | head -3; ls frames | wc -l
           mkdir -p clips
           ffmpeg -y -loglevel error -framerate 15 -start_number ${{ matrix.chunk.a }} -i frames/f_%04d.png -frames:v $(( ${{ matrix.chunk.b }} - ${{ matrix.chunk.a }} + 1 )) -c:v libx264 -crf 12 -pix_fmt yuv420p clips/${{ matrix.chunk.shot }}__${{ matrix.chunk.a }}-${{ matrix.chunk.b }}.mp4
