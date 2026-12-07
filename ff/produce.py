@@ -97,7 +97,7 @@ def main():
             runs.append((scr, [b["id"]]))
         prev = scr
     for scr, ids in runs:
-        n = max(2, round(sum(durs[i] for i in ids) * FPS))
+        n = max(2, round(sum(durs[i] for i in ids) * FPS / 2))   # rendered at half the frame rate (paper stop-motion look), doubled on encode
         frames = out / f"blender_{ids[0]}"
         bs = CFG.get("blender", {}).get("render_scale", 1.0)  # render smaller, upscale: ~2x faster on CPU
         bw, bh = int(W * bs) // 2 * 2, int(H * bs) // 2 * 2
@@ -126,8 +126,8 @@ def main():
         if shutil.which("xvfb-run") and not os.environ.get("DISPLAY"):
             cmd = ["xvfb-run", "-a"] + cmd
         run(cmd, stdout=subprocess.DEVNULL)
-        run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", frames / "f_%04d.png",
-             "-vf", f"scale={W}:{H}:flags=lanczos", "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", clip])
+        run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS // 2), "-i", frames / "f_%04d.png",
+             "-vf", f"scale={W}:{H}:flags=lanczos,fps={FPS}", "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", clip])
         stamp_f.write_text(stamp)
         hero_clips.append((starts[ids[0]], clip))
 
