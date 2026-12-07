@@ -1,113 +1,179 @@
 [
  {
-  "q": "how hot how hot",
+  "q": "why isn't the ocean explored",
   "sources": [
    "yt_autocomplete"
   ],
-  "ac_hits": 6,
-  "ac_best_rank": 1,
-  "field": "thermodynamics",
-  "format": "number",
-  "kid_fit": 2.1,
-  "demand": 9.6,
-  "competition": 3.0,
-  "score": 9.75,
-  "comp": {
-   "ok": true,
-   "median_views": 23885492,
-   "max_views": 54019585,
-   "recent_100k_hits": 0,
-   "on_topic_results": 0,
-   "top": [
-    {
-     "title": "How Hot Can It Get?",
-     "views": 23885492,
-     "age_y": 5.0
-    },
-    {
-     "title": "4EVE - Hot 2 Hot | Official MV ( Dance Version )",
-     "views": 54019585,
-     "age_y": 5.0
-    },
-    {
-     "title": "Dj Dibaj & 2pac - усиление басов “ Hot Looks “ | лучшая музыка в машине 2024 - Top Remix",
-     "views": 236376,
-     "age_y": 5.0
-    }
-   ]
-  }
- },
- {
-  "q": "how long would it take to eat every wikipedia video",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 3,
-  "ac_best_rank": 2,
-  "field": "biology",
-  "format": "how_long",
+  "ac_hits": 12,
+  "ac_best_rank": 0,
+  "field": "earth_science",
+  "format": "why",
   "kid_fit": 1.3,
-  "demand": 7.12,
-  "competition": 0.6,
-  "score": 8.47,
+  "demand": 9.99,
+  "competition": 2.1,
+  "score": 9.84,
   "comp": {
    "ok": true,
-   "median_views": 82457,
-   "max_views": 674778,
+   "median_views": 977439,
+   "max_views": 3568776,
    "recent_100k_hits": 0,
    "on_topic_results": 1,
    "top": [
     {
-     "title": "how long would it take to eat evry Wikipedia video?",
-     "views": 1508,
+     "title": "Why We Can’t Truly Explore the Ocean",
+     "views": 336434,
      "age_y": 5.0
     },
     {
-     "title": "Hypothetical Wikipedia Articles if Fictional Characters Existed in Real Life",
-     "views": 162594,
+     "title": "The Real Reason Why We Don't Explore The Oceans | Unveiled",
+     "views": 806842,
      "age_y": 5.0
     },
     {
-     "title": "I Turned Wikipedia Into a City You Can Drive Through",
-     "views": 106061,
+     "title": "Why We Can't Truly Explore the Antarctic Ocean",
+     "views": 1274396,
      "age_y": 5.0
     }
    ]
   }
  },
  {
-  "q": "how hot is hot",
+  "q": "why is the sky smoky",
   "sources": [
    "yt_autocomplete"
   ],
-  "ac_hits": 2,
-  "ac_best_rank": 0,
-  "field": "thermodynamics",
-  "format": "number",
-  "kid_fit": 2.1,
-  "demand": 8.0,
-  "competition": 3.0,
-  "score": 8.15,
+  "ac_hits": 5,
+  "ac_best_rank": 1,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 8.35,
+  "competition": 0.6,
+  "score": 9.7,
   "comp": {
    "ok": true,
-   "median_views": 1249780,
-   "max_views": 23885492,
+   "median_views": 56354,
+   "max_views": 440516,
    "recent_100k_hits": 0,
-   "on_topic_results": 0,
+   "on_topic_results": 1,
    "top": [
     {
-     "title": "How Hot Can It Get?",
-     "views": 23885492,
+     "title": "Why the wildfire smoke is DANGEROUS for everyone | Doctor explains",
+     "views": 37716,
      "age_y": 5.0
     },
     {
-     "title": "Casually Explained: Absolute Hot",
-     "views": 7274146,
+     "title": "Why Is the Sky Smoky? 🌫️ | Wildfires, Smoke, PM2.5 & Air Quality for Kids | STEM Science Song",
+     "views": 134,
      "age_y": 5.0
     },
     {
-     "title": "Temperature from Absolute Zero to Absolute Hot !!! (In Degrees Celsius)",
-     "views": 420968,
+     "title": "Canada Wildfire Smoke Harms Air Quality for Millions in US",
+     "views": 440516,
+     "age_y": 5.0
+    }
+   ]
+  }
+ },
+ {
+  "q": "why does ice help swelling",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 3,
+  "ac_best_rank": 0,
+  "field": "thermodynamics",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 7.69,
+  "competition": 0.6,
+  "score": 9.04,
+  "comp": {
+   "ok": true,
+   "median_views": 48417,
+   "max_views": 542209,
+   "recent_100k_hits": 0,
+   "on_topic_results": 1,
+   "top": [
+    {
+     "title": "STOP Using Cold Therapy for Acute Injuries",
+     "views": 158933,
+     "age_y": 5.0
+    },
+    {
+     "title": "How Does Icing an Injury Help?",
+     "views": 542209,
+     "age_y": 5.0
+    },
+    {
+     "title": "Ice DOESN\"T Help Heal Joint Sprains Quicker (2026)",
+     "views": 132885,
+     "age_y": 5.0
+    }
+   ]
+  }
+ },
+ {
+  "q": "how big is the fire in canada",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "chemistry",
+  "format": "explain",
+  "kid_fit": 2.1,
+  "demand": 6.25,
+  "competition": 0.6,
+  "score": 8.8,
+  "comp": {
+   "ok": true,
+   "median_views": 176153,
+   "max_views": 1194998,
+   "recent_100k_hits": 0,
+   "on_topic_results": 1,
+   "top": [
+    {
+     "title": "Canada On Fire: Fighting the Largest Canadian Wildfire in Recorded History | Foreign Correspondent",
+     "views": 881328,
+     "age_y": 5.0
+    },
+    {
+     "title": "What is causing all the wildfires in Canada?",
+     "views": 168335,
+     "age_y": 5.0
+    },
+    {
+     "title": "Every Insane Wildfire Record in Canada Explained in 21 Minutes",
+     "views": 16,
+     "age_y": 5.0
+    }
+   ]
+  }
+ },
+ {
+  "q": "why do dogs hump u",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 3,
+  "ac_best_rank": 1,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 7.31,
+  "competition": 0.6,
+  "score": 8.66,
+  "comp": {
+   "ok": true,
+   "median_views": 50703,
+   "max_views": 50703,
+   "recent_100k_hits": 0,
+   "on_topic_results": 1,
+   "top": [
+    {
+     "title": "Our Hump Day 🐕🐕❤️",
+     "views": 50703,
      "age_y": 5.0
     }
    ]
@@ -123,235 +189,169 @@
   "field": "energy",
   "format": "number",
   "kid_fit": 0.5,
-  "demand": 8.55,
-  "competition": 1.2,
-  "score": 8.1,
+  "demand": 9.68,
+  "competition": 2.1,
+  "score": 8.33,
   "comp": {
    "ok": true,
-   "median_views": 35752,
-   "max_views": 670731,
+   "median_views": 474177,
+   "max_views": 6282059,
    "recent_100k_hits": 0,
-   "on_topic_results": 2,
+   "on_topic_results": 1,
    "top": [
+    {
+     "title": "No, your AI prompts aren’t causing an energy crisis",
+     "views": 144666,
+     "age_y": 5.0
+    },
     {
      "title": "We did the math on AI’s energy footprint. Here’s the story you haven’t heard.",
      "views": 15602,
      "age_y": 5.0
     },
     {
-     "title": "How much electricity does AI actually use?",
-     "views": 55902,
-     "age_y": 5.0
-    },
-    {
-     "title": "Why are AI data centers using so much electricity? - Sajan Saini",
-     "views": 670731,
+     "title": "How much energy AI really needs. And why that's not its main problem.",
+     "views": 277624,
      "age_y": 5.0
     }
    ]
   }
  },
  {
-  "q": "how to get heavy voice",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 1,
-  "field": "thermodynamics",
-  "format": "explain",
-  "kid_fit": 1.3,
-  "demand": 7.6,
-  "competition": 1.5,
-  "score": 8.05,
-  "comp": {
-   "ok": true,
-   "median_views": 1788378,
-   "max_views": 9774103,
-   "recent_100k_hits": 0,
-   "on_topic_results": 0,
-   "top": [
-    {
-     "title": "How To Make VOICE DEEPER Permanently (3 science-based secrets)",
-     "views": 274027,
-     "age_y": 5.0
-    },
-    {
-     "title": "How to Get a Way Deeper Voice in Only 1 Day",
-     "views": 2092125,
-     "age_y": 5.0
-    },
-    {
-     "title": "How to Get a DEEP Voice (Permanently)",
-     "views": 683234,
-     "age_y": 5.0
-    }
-   ]
-  }
- },
- {
-  "q": "how hot you are",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 1,
-  "field": "thermodynamics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 7.35,
-  "competition": 1.5,
-  "score": 7.8,
-  "comp": {
-   "ok": true,
-   "median_views": 565637,
-   "max_views": 7792468,
-   "recent_100k_hits": 0,
-   "on_topic_results": 0,
-   "top": [
-    {
-     "title": "How Attractive Are You Out of 10? A Breakdown of The 1-10 Scale In-Depth",
-     "views": 565637,
-     "age_y": 5.0
-    },
-    {
-     "title": "100 People Tell Us How Hot They Are | Keep it 100 | Cut",
-     "views": 7792468,
-     "age_y": 5.0
-    },
-    {
-     "title": "Comparison: How Hot Are You?",
-     "views": 1948,
-     "age_y": 5.0
-    }
-   ]
-  }
- },
- {
-  "q": "how fast it can end",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 5,
-  "ac_best_rank": 0,
-  "field": "mechanics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 7.0,
-  "competition": 1.2,
-  "score": 7.75,
-  "comp": {
-   "ok": true,
-   "median_views": 640,
-   "max_views": 1247,
-   "recent_100k_hits": 0,
-   "on_topic_results": 2,
-   "top": [
-    {
-     "title": "pov how fast it can end...",
-     "views": 33,
-     "age_y": 5.0
-    },
-    {
-     "title": "How fast life can end",
-     "views": 1247,
-     "age_y": 5.0
-    }
-   ]
-  }
- },
- {
-  "q": "how far i'll go",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 5,
-  "ac_best_rank": 0,
-  "field": "general",
-  "format": "number",
-  "kid_fit": 0.5,
-  "demand": 10.0,
-  "competition": 3.0,
-  "score": 7.75,
-  "comp": {
-   "ok": true,
-   "median_views": 6851600,
-   "max_views": 1544640319,
-   "recent_100k_hits": 0,
-   "on_topic_results": 0,
-   "top": [
-    {
-     "title": "Auli'i Cravalho - How Far I'll Go (from Moana/Official Video)",
-     "views": 1544640319,
-     "age_y": 5.0
-    },
-    {
-     "title": "Auli'i Cravalho - How Far I'll Go (Lyrics)",
-     "views": 4181924,
-     "age_y": 5.0
-    },
-    {
-     "title": "Disney's Moana - 04 - How Far I'll Go",
-     "views": 399530,
-     "age_y": 5.0
-    }
-   ]
-  }
- },
- {
-  "q": "how hot are you filter",
+  "q": "why does ice expand",
   "sources": [
    "yt_autocomplete"
   ],
   "ac_hits": 3,
   "ac_best_rank": 1,
   "field": "thermodynamics",
-  "format": "number",
+  "format": "why",
   "kid_fit": 1.3,
-  "demand": 5.6,
-  "competition": 0.0,
-  "score": 7.55,
-  "comp": {
-   "ok": false
-  }
- },
- {
-  "q": "how hot is it",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 2,
-  "field": "thermodynamics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 5.13,
-  "competition": 0.0,
-  "score": 7.08,
+  "demand": 7.87,
+  "competition": 2.1,
+  "score": 7.72,
   "comp": {
    "ok": true,
-   "median_views": 8571,
-   "max_views": 71735,
+   "median_views": 184498,
+   "max_views": 2517639,
    "recent_100k_hits": 0,
-   "on_topic_results": 0,
+   "on_topic_results": 1,
    "top": [
     {
-     "title": "How hot is Laevateinn? And what is it made of?",
-     "views": 71735,
+     "title": "Neil deGrasse Tyson Explains Freezing Water",
+     "views": 119474,
      "age_y": 5.0
     },
     {
-     "title": "(29) How Hot is it? Reading Temperature with an Arduino",
-     "views": 15,
+     "title": "What Happens When You Freeze Water in a Container So Strong It Can’t Expand?",
+     "views": 801397,
      "age_y": 5.0
     },
     {
-     "title": "American Finds Out How HOT Australia Actually Gets! 😳🥵",
-     "views": 16873,
+     "title": "Why does ice float in water? - George Zaidan and Charles Morton",
+     "views": 2055180,
      "age_y": 5.0
     }
    ]
   }
+ },
+ {
+  "q": "why does ice spice talk about poop",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "thermodynamics",
+  "format": "why",
+  "kid_fit": 2.1,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 7.15
+ },
+ {
+  "q": "what if the sun and moon switched places",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "astronomy",
+  "format": "what_if",
+  "kid_fit": 2.1,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 7.15
+ },
+ {
+  "q": "what if the sun farts",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "astronomy",
+  "format": "what_if",
+  "kid_fit": 2.1,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 7.15
+ },
+ {
+  "q": "what if a quasi star replaced the sun",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "astronomy",
+  "format": "what_if",
+  "kid_fit": 2.1,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 7.15
+ },
+ {
+  "q": "how do animals fart",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "biology",
+  "format": "explain",
+  "kid_fit": 2.1,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 7.15
+ },
+ {
+  "q": "how do animals poop",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "biology",
+  "format": "explain",
+  "kid_fit": 2.1,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 7.15
+ },
+ {
+  "q": "how do animals use their body parts to survive",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "biology",
+  "format": "explain",
+  "kid_fit": 2.1,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 7.15
  },
  {
   "q": "why does the sun go on shining",
@@ -363,88 +363,457 @@
   "field": "astronomy",
   "format": "why",
   "kid_fit": 1.3,
-  "demand": 8.0,
-  "competition": 3.0,
-  "score": 6.95,
-  "comp": {
-   "ok": true,
-   "median_views": 2663597,
-   "max_views": 10992988,
-   "recent_100k_hits": 0,
-   "on_topic_results": 0,
-   "top": [
-    {
-     "title": "Skeeter Davis - The End Of The World (Lyrics) Marvel: Eternals Trailer Music",
-     "views": 7857261,
-     "age_y": 5.0
-    },
-    {
-     "title": "Skeeter Davis - The End Of The World / HQ 1963",
-     "views": 4023079,
-     "age_y": 5.0
-    },
-    {
-     "title": "Skeeter Davis - The End Of The World (Lyrics)",
-     "views": 2535540,
-     "age_y": 5.0
-    }
-   ]
-  }
+  "demand": 5.0,
+  "competition": 0.0,
+  "score": 6.95
  },
  {
-  "q": "how heavy is queso",
+  "q": "is it possible to walk on water",
   "sources": [
    "yt_autocomplete"
   ],
   "ac_hits": 2,
   "ac_best_rank": 0,
   "field": "general",
-  "format": "number",
+  "format": "explain",
   "kid_fit": 1.3,
   "demand": 5.0,
   "competition": 0.0,
-  "score": 6.95,
-  "comp": {
-   "ok": false
-  }
+  "score": 6.95
  },
  {
-  "q": "how hot cheetos were invented",
+  "q": "how heavy how light",
   "sources": [
    "yt_autocomplete"
   ],
   "ac_hits": 2,
+  "ac_best_rank": 0,
+  "field": "electromagnetism",
+  "format": "number",
+  "kid_fit": 1.3,
+  "demand": 5.0,
+  "competition": 0.0,
+  "score": 6.95
+ },
+ {
+  "q": "why do cats attack owners",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 5.0,
+  "competition": 0.0,
+  "score": 6.95
+ },
+ {
+  "q": "why do cats get zoomies",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 5.0,
+  "competition": 0.0,
+  "score": 6.95
+ },
+ {
+  "q": "why do cats throw up",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 0,
+  "field": "mechanics",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 5.0,
+  "competition": 0.0,
+  "score": 6.95
+ },
+ {
+  "q": "why do dogs wag their tails",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 5.0,
+  "competition": 0.0,
+  "score": 6.95
+ },
+ {
+  "q": "why do dogs follow you around",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 5.0,
+  "competition": 0.0,
+  "score": 6.95
+ },
+ {
+  "q": "why do dogs huff",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 5.0,
+  "competition": 0.0,
+  "score": 6.95
+ },
+ {
+  "q": "why is the sky pink",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 5.0,
+  "competition": 0.0,
+  "score": 6.95
+ },
+ {
+  "q": "why is the sky yellow",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 5.0,
+  "competition": 0.0,
+  "score": 6.95
+ },
+ {
+  "q": "why is the sky green",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 5.0,
+  "competition": 0.0,
+  "score": 6.95
+ },
+ {
+  "q": "why is the sky dark at night",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 5.0,
+  "competition": 0.0,
+  "score": 6.95
+ },
+ {
+  "q": "why is the ocean draining terraria",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 0,
+  "field": "earth_science",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 5.0,
+  "competition": 0.0,
+  "score": 6.95
+ },
+ {
+  "q": "why is the water heater leaking",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 0,
+  "field": "thermodynamics",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 5.0,
+  "competition": 0.0,
+  "score": 6.95
+ },
+ {
+  "q": "how big is the baby now",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "explain",
+  "kid_fit": 1.3,
+  "demand": 5.0,
+  "competition": 0.0,
+  "score": 6.95
+ },
+ {
+  "q": "how big is the milky way galaxy",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 0,
+  "field": "astronomy",
+  "format": "explain",
+  "kid_fit": 1.3,
+  "demand": 5.0,
+  "competition": 0.0,
+  "score": 6.95
+ },
+ {
+  "q": "how big is the galaxy",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 0,
+  "field": "astronomy",
+  "format": "explain",
+  "kid_fit": 1.3,
+  "demand": 5.0,
+  "competition": 0.0,
+  "score": 6.95
+ },
+ {
+  "q": "why does ice melt",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 0,
+  "field": "thermodynamics",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 5.0,
+  "competition": 0.0,
+  "score": 6.95
+ },
+ {
+  "q": "why does ice build up in freezer",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 0,
+  "field": "thermodynamics",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 5.0,
+  "competition": 0.0,
+  "score": 6.95
+ },
+ {
+  "q": "why does ice wear masks",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 0,
+  "field": "thermodynamics",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 5.0,
+  "competition": 0.0,
+  "score": 6.95
+ },
+ {
+  "q": "what if the moon exploded",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 0,
+  "field": "astronomy",
+  "format": "what_if",
+  "kid_fit": 1.3,
+  "demand": 5.0,
+  "competition": 0.0,
+  "score": 6.95
+ },
+ {
+  "q": "what if the moon never existed",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 0,
+  "field": "astronomy",
+  "format": "what_if",
+  "kid_fit": 1.3,
+  "demand": 5.0,
+  "competition": 0.0,
+  "score": 6.95
+ },
+ {
+  "q": "what if the moon landing failed",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 0,
+  "field": "astronomy",
+  "format": "what_if",
+  "kid_fit": 1.3,
+  "demand": 5.0,
+  "competition": 0.0,
+  "score": 6.95
+ },
+ {
+  "q": "how do animals see the world",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 0,
+  "field": "biology",
+  "format": "explain",
+  "kid_fit": 1.3,
+  "demand": 5.0,
+  "competition": 0.0,
+  "score": 6.95
+ },
+ {
+  "q": "how do animals mate",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 0,
+  "field": "biology",
+  "format": "explain",
+  "kid_fit": 1.3,
+  "demand": 5.0,
+  "competition": 0.0,
+  "score": 6.95
+ },
+ {
+  "q": "how do animals communicate",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 0,
+  "field": "biology",
+  "format": "explain",
+  "kid_fit": 1.3,
+  "demand": 5.0,
+  "competition": 0.0,
+  "score": 6.95
+ },
+ {
+  "q": "how do animals get rabies",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 0,
+  "field": "biology",
+  "format": "explain",
+  "kid_fit": 1.3,
+  "demand": 5.0,
+  "competition": 0.0,
+  "score": 6.95
+ },
+ {
+  "q": "how do animals move jack hartmann",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 0,
+  "field": "biology",
+  "format": "explain",
+  "kid_fit": 1.3,
+  "demand": 5.0,
+  "competition": 0.0,
+  "score": 6.95
+ },
+ {
+  "q": "why do birds chirp in the morning",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 5.0,
+  "competition": 0.0,
+  "score": 6.95
+ },
+ {
+  "q": "why do birds fly",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 5.0,
+  "competition": 0.0,
+  "score": 6.95
+ },
+ {
+  "q": "why do zombies eat brains",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 1,
+  "field": "biology",
+  "format": "why",
+  "kid_fit": 2.1,
+  "demand": 3.6,
+  "competition": 0.0,
+  "score": 6.75
+ },
+ {
+  "q": "how hot dogs made",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
   "ac_best_rank": 1,
   "field": "thermodynamics",
   "format": "number",
-  "kid_fit": 1.3,
-  "demand": 7.02,
-  "competition": 2.1,
-  "score": 6.87,
-  "comp": {
-   "ok": true,
-   "median_views": 265886,
-   "max_views": 5610460,
-   "recent_100k_hits": 0,
-   "on_topic_results": 1,
-   "top": [
-    {
-     "title": "This janitor managed to save his company from bankruptcy by creating Flamin' Hot Cheetos",
-     "views": 1939400,
-     "age_y": 5.0
-    },
-    {
-     "title": "The cleaner's spicy Cheetos created a billion-dollar brand",
-     "views": 875840,
-     "age_y": 5.0
-    },
-    {
-     "title": "Did a Frito-Lay Janitor Really Invent Flamin' Hot Cheetos?",
-     "views": 270699,
-     "age_y": 5.0
-    }
-   ]
-  }
+  "kid_fit": 2.1,
+  "demand": 3.6,
+  "competition": 0.0,
+  "score": 6.75
  },
  {
   "q": "how fast fire spreads",
@@ -456,95 +825,337 @@
   "field": "mechanics",
   "format": "number",
   "kid_fit": 2.1,
-  "demand": 6.39,
-  "competition": 2.7,
-  "score": 6.84,
-  "comp": {
-   "ok": true,
-   "median_views": 614537,
-   "max_views": 2685031,
-   "recent_100k_hits": 0,
-   "on_topic_results": 2,
-   "top": [
-    {
-     "title": "Fire department shows how fast a house fire can spread",
-     "views": 25793,
-     "age_y": 5.0
-    },
-    {
-     "title": "Raw Video Shows How Fast Texas Wildfire Spread",
-     "views": 227853,
-     "age_y": 5.0
-    },
-    {
-     "title": "FSRI:  Fire Moves Fast. Plan Ahead to Save Lives.",
-     "views": 1027823,
-     "age_y": 5.0
-    }
-   ]
-  }
+  "demand": 3.6,
+  "competition": 0.0,
+  "score": 6.75
  },
  {
-  "q": "how fast the topic changes with bro",
+  "q": "what happens if you eat too much candy",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 1,
+  "field": "biology",
+  "format": "what_if",
+  "kid_fit": 2.1,
+  "demand": 3.6,
+  "competition": 0.0,
+  "score": 6.75
+ },
+ {
+  "q": "why do cats sleep so much",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 1,
+  "field": "biology",
+  "format": "why",
+  "kid_fit": 2.1,
+  "demand": 3.6,
+  "competition": 0.0,
+  "score": 6.75
+ },
+ {
+  "q": "why do dogs reverse sneeze",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 1,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 2.1,
+  "demand": 3.6,
+  "competition": 0.0,
+  "score": 6.75
+ },
+ {
+  "q": "does the sky exist",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 3,
+  "ac_best_rank": 3,
+  "field": "general",
+  "format": "explain",
+  "kid_fit": 1.3,
+  "demand": 4.8,
+  "competition": 0.0,
+  "score": 6.75
+ },
+ {
+  "q": "why the sky falls",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 1,
+  "field": "mechanics",
+  "format": "why",
+  "kid_fit": 2.1,
+  "demand": 3.6,
+  "competition": 0.0,
+  "score": 6.75
+ },
+ {
+  "q": "what if the sun and moon collide",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 1,
+  "field": "astronomy",
+  "format": "what_if",
+  "kid_fit": 2.1,
+  "demand": 3.6,
+  "competition": 0.0,
+  "score": 6.75
+ },
+ {
+  "q": "why do orcas eat ice",
   "sources": [
    "yt_autocomplete"
   ],
   "ac_hits": 2,
-  "ac_best_rank": 0,
-  "field": "mechanics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 5.09,
-  "competition": 0.6,
-  "score": 6.44,
-  "comp": {
-   "ok": true,
-   "median_views": 1235,
-   "max_views": 1235,
-   "recent_100k_hits": 0,
-   "on_topic_results": 1,
-   "top": [
-    {
-     "title": "How Fast The Topic Changes When Talking To Bro",
-     "views": 1235,
-     "age_y": 5.0
-    }
-   ]
-  }
+  "ac_best_rank": 4,
+  "field": "thermodynamics",
+  "format": "why",
+  "kid_fit": 2.1,
+  "demand": 3.4,
+  "competition": 0.0,
+  "score": 6.55
  },
  {
-  "q": "how long would it take to watch one piece",
+  "q": "how much energy does a wind turbine produce",
   "sources": [
    "yt_autocomplete"
   ],
   "ac_hits": 4,
-  "ac_best_rank": 0,
-  "field": "general",
-  "format": "how_long",
+  "ac_best_rank": 3,
+  "field": "earth_science",
+  "format": "number",
   "kid_fit": 0.5,
-  "demand": 9.8,
-  "competition": 4.2,
+  "demand": 5.8,
+  "competition": 0.0,
+  "score": 6.55
+ },
+ {
+  "q": "what happens if cats eat chocolate",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 3,
+  "field": "biology",
+  "format": "what_if",
+  "kid_fit": 2.5,
+  "demand": 2.8,
+  "competition": 0.0,
+  "score": 6.55
+ },
+ {
+  "q": "why do cats hiss",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 1,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.6,
+  "competition": 0.0,
+  "score": 6.55
+ },
+ {
+  "q": "why do cats follow you to the bathroom",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 1,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.6,
+  "competition": 0.0,
+  "score": 6.55
+ },
+ {
+  "q": "why do dogs throw up",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 1,
+  "field": "mechanics",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.6,
+  "competition": 0.0,
+  "score": 6.55
+ },
+ {
+  "q": "why is the water not draining from washing machine",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 1,
+  "field": "earth_science",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.6,
+  "competition": 0.0,
+  "score": 6.55
+ },
+ {
+  "q": "why is the water heater not working",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 1,
+  "field": "thermodynamics",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.6,
+  "competition": 0.0,
+  "score": 6.55
+ },
+ {
+  "q": "why is ice good for your face",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 1,
+  "field": "thermodynamics",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.6,
+  "competition": 0.0,
+  "score": 6.55
+ },
+ {
+  "q": "why do ice hockey players fight",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 1,
+  "field": "thermodynamics",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.6,
+  "competition": 0.0,
+  "score": 6.55
+ },
+ {
+  "q": "why did ice cube leave nwa",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 1,
+  "field": "thermodynamics",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.6,
+  "competition": 0.0,
+  "score": 6.55
+ },
+ {
+  "q": "what if the sun blew up",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 1,
+  "field": "astronomy",
+  "format": "what_if",
+  "kid_fit": 1.3,
+  "demand": 4.6,
+  "competition": 0.0,
+  "score": 6.55
+ },
+ {
+  "q": "what if the moon was habitable",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 1,
+  "field": "astronomy",
+  "format": "what_if",
+  "kid_fit": 1.3,
+  "demand": 4.6,
+  "competition": 0.0,
+  "score": 6.55
+ },
+ {
+  "q": "what is the moon phase today",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 1,
+  "field": "astronomy",
+  "format": "explain",
+  "kid_fit": 1.3,
+  "demand": 4.6,
+  "competition": 0.0,
+  "score": 6.55
+ },
+ {
+  "q": "why do birds build nests",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 1,
+  "field": "materials",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.6,
+  "competition": 0.0,
+  "score": 6.55
+ },
+ {
+  "q": "what happens if you don't sleep",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 4,
+  "ac_best_rank": 2,
+  "field": "biology",
+  "format": "what_if",
+  "kid_fit": 1.3,
+  "demand": 9.2,
+  "competition": 4.8,
   "score": 6.35,
   "comp": {
    "ok": true,
-   "median_views": 628084,
-   "max_views": 1698716,
+   "median_views": 2048869,
+   "max_views": 15072911,
    "recent_100k_hits": 0,
-   "on_topic_results": 7,
+   "on_topic_results": 3,
    "top": [
     {
-     "title": "How Long It Takes to Watch Every One Piece Arc",
-     "views": 677338,
+     "title": "What would happen if you didn’t sleep? - Claudia Aguirre",
+     "views": 15072911,
      "age_y": 5.0
     },
     {
-     "title": "How Long to Watch EVERY One Piece Arc? (2026 Edition)",
-     "views": 800314,
+     "title": "What Happens To Your Body And Brain If You Don't Get Sleep | The Human Body",
+     "views": 7123356,
      "age_y": 5.0
     },
     {
-     "title": "How Long It Takes To Watch Every Arc in One Piece Anime? ",
-     "views": 1598,
+     "title": "Timeline: What If You Stopped Sleeping",
+     "views": 316585,
      "age_y": 5.0
     }
    ]
@@ -562,90 +1173,609 @@
   "kid_fit": 2.1,
   "demand": 3.2,
   "competition": 0.0,
-  "score": 6.35,
-  "comp": {
-   "ok": false
-  }
+  "score": 6.35
  },
  {
-  "q": "how fast nascar cars go",
+  "q": "why do birds sing so gay",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 3,
+  "ac_best_rank": 4,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.4,
+  "competition": 0.0,
+  "score": 6.35
+ },
+ {
+  "q": "why do lightning bugs light up",
   "sources": [
    "yt_autocomplete"
   ],
   "ac_hits": 1,
+  "ac_best_rank": 2,
+  "field": "electromagnetism",
+  "format": "why",
+  "kid_fit": 2.1,
+  "demand": 3.2,
+  "competition": 0.0,
+  "score": 6.35
+ },
+ {
+  "q": "how much energy is 1 joule",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 3,
   "ac_best_rank": 1,
+  "field": "energy",
+  "format": "number",
+  "kid_fit": 0.5,
+  "demand": 5.6,
+  "competition": 0.0,
+  "score": 6.35
+ },
+ {
+  "q": "how long does it take each planet to orbit the sun",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 2,
+  "field": "astronomy",
+  "format": "how_long",
+  "kid_fit": 2.1,
+  "demand": 3.2,
+  "competition": 0.0,
+  "score": 6.35
+ },
+ {
+  "q": "how hot wheels cars are made",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 2,
+  "field": "thermodynamics",
+  "format": "number",
+  "kid_fit": 2.1,
+  "demand": 3.2,
+  "competition": 0.0,
+  "score": 6.35
+ },
+ {
+  "q": "how fast are dirt bikes",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 2,
   "field": "mechanics",
   "format": "number",
   "kid_fit": 2.1,
-  "demand": 5.85,
-  "competition": 2.7,
-  "score": 6.3,
+  "demand": 3.2,
+  "competition": 0.0,
+  "score": 6.35
+ },
+ {
+  "q": "why do cats beg for food",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 2,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 2.1,
+  "demand": 3.2,
+  "competition": 0.0,
+  "score": 6.35
+ },
+ {
+  "q": "why do cats sneeze",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 2,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 2.1,
+  "demand": 3.2,
+  "competition": 0.0,
+  "score": 6.35
+ },
+ {
+  "q": "why do dogs age so fast",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 2,
+  "field": "mechanics",
+  "format": "why",
+  "kid_fit": 2.1,
+  "demand": 3.2,
+  "competition": 0.0,
+  "score": 6.35
+ },
+ {
+  "q": "why do dogs move in their sleep",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 2,
+  "field": "biology",
+  "format": "why",
+  "kid_fit": 2.1,
+  "demand": 3.2,
+  "competition": 0.0,
+  "score": 6.35
+ },
+ {
+  "q": "why do dogs roll in poop",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 2,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 2.1,
+  "demand": 3.2,
+  "competition": 0.0,
+  "score": 6.35
+ },
+ {
+  "q": "how big is the japanese spider crab",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 2,
+  "field": "general",
+  "format": "explain",
+  "kid_fit": 2.1,
+  "demand": 3.2,
+  "competition": 0.0,
+  "score": 6.35
+ },
+ {
+  "q": "how deep is the ocean backing track",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 3,
+  "ac_best_rank": 4,
+  "field": "earth_science",
+  "format": "explain",
+  "kid_fit": 1.3,
+  "demand": 4.4,
+  "competition": 0.0,
+  "score": 6.35
+ },
+ {
+  "q": "why do dogs like ice",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 2,
+  "field": "thermodynamics",
+  "format": "why",
+  "kid_fit": 2.1,
+  "demand": 3.2,
+  "competition": 0.0,
+  "score": 6.35
+ },
+ {
+  "q": "how animals would jump over a fence",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 2,
+  "field": "mechanics",
+  "format": "explain",
+  "kid_fit": 2.1,
+  "demand": 3.2,
+  "competition": 0.0,
+  "score": 6.35
+ },
+ {
+  "q": "why is the sky red",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 11,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 7.98,
+  "competition": 3.6,
+  "score": 6.33,
   "comp": {
    "ok": true,
-   "median_views": 178370,
-   "max_views": 4316509,
+   "median_views": 9565,
+   "max_views": 561988,
    "recent_100k_hits": 0,
-   "on_topic_results": 2,
+   "on_topic_results": 6,
    "top": [
     {
-     "title": "How Fast Can A NASCAR Car Go?",
-     "views": 16784,
+     "title": "Why Is the Sky Blue? (And Why Sunsets Are Red)",
+     "views": 3,
      "age_y": 5.0
     },
     {
-     "title": "это Nascar speed of 320 km h / Nascar 320 kmh Podmuch",
-     "views": 1724262,
+     "title": "Why are sunsets red? | #aumsum #kids #science #education #children",
+     "views": 561988,
      "age_y": 5.0
     },
     {
-     "title": "Nascar's Fastest Moments",
-     "views": 255554,
+     "title": "Why Is The Sunset Red?",
+     "views": 200847,
      "age_y": 5.0
     }
    ]
   }
  },
  {
-  "q": "why do cats purr",
+  "q": "why do dogs jump off bridge",
   "sources": [
    "yt_autocomplete"
   ],
   "ac_hits": 1,
   "ac_best_rank": 0,
-  "field": "general",
-  "format": "why",
-  "kid_fit": 1.3,
-  "demand": 4.0,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
-  "q": "why do cats hate water",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 3,
-  "field": "general",
+  "field": "mechanics",
   "format": "why",
   "kid_fit": 2.1,
-  "demand": 2.8,
-  "competition": 0.0,
-  "score": 5.95
+  "demand": 6.47,
+  "competition": 3.3,
+  "score": 6.32,
+  "comp": {
+   "ok": true,
+   "median_views": 294183,
+   "max_views": 6320015,
+   "recent_100k_hits": 0,
+   "on_topic_results": 3,
+   "top": [
+    {
+     "title": "Dogs Keep Jumping Off This Bridge to Their Death...",
+     "views": 6320015,
+     "age_y": 5.0
+    },
+    {
+     "title": "Why Are So Many Dogs Jumping Off This Bridge? | Mystery Girl",
+     "views": 516448,
+     "age_y": 5.0
+    },
+    {
+     "title": "Scotland Bridge Leads Dogs to Their Death",
+     "views": 885843,
+     "age_y": 5.0
+    }
+   ]
+  }
  },
  {
-  "q": "why do eyes turn red",
+  "q": "why do cats make biscuits",
   "sources": [
    "yt_autocomplete"
   ],
-  "ac_hits": 1,
+  "ac_hits": 3,
   "ac_best_rank": 0,
   "field": "general",
   "format": "why",
   "kid_fit": 1.3,
-  "demand": 4.0,
+  "demand": 8.22,
+  "competition": 3.9,
+  "score": 6.27,
+  "comp": {
+   "ok": true,
+   "median_views": 164742,
+   "max_views": 3024038,
+   "recent_100k_hits": 0,
+   "on_topic_results": 4,
+   "top": [
+    {
+     "title": "Why Do Cats Knead?",
+     "views": 1401002,
+     "age_y": 5.0
+    },
+    {
+     "title": "Why Do Cats Knead? | Understanding This Adorable Cat Behavior",
+     "views": 28178,
+     "age_y": 5.0
+    },
+    {
+     "title": "5 Signs Your CAT DOESN'T LOVE You (Even If You Think They Do)",
+     "views": 2261633,
+     "age_y": 5.0
+    }
+   ]
+  }
+ },
+ {
+  "q": "why do birds tuck paper",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 1,
+  "field": "materials",
+  "format": "why",
+  "kid_fit": 2.1,
+  "demand": 4.62,
+  "competition": 1.5,
+  "score": 6.27,
+  "comp": {
+   "ok": true,
+   "median_views": 1051,
+   "max_views": 2966706,
+   "recent_100k_hits": 0,
+   "on_topic_results": 0,
+   "top": [
+    {
+     "title": "Lovebird Makes Pretty Paper Tail || ViralHog",
+     "views": 102930,
+     "age_y": 5.0
+    },
+    {
+     "title": "Lovebirds Shred Paper for Tail Feathers - 1867559",
+     "views": 495,
+     "age_y": 5.0
+    },
+    {
+     "title": "Why do Lovebirds cut paper and put it in their tails? |Parrots|Budgies|Cockatiels",
+     "views": 3057,
+     "age_y": 5.0
+    }
+   ]
+  }
+ },
+ {
+  "q": "why do birds bite you",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 3,
+  "ac_best_rank": 1,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 7.32,
+  "competition": 3.0,
+  "score": 6.27,
+  "comp": {
+   "ok": true,
+   "median_views": 51967,
+   "max_views": 1481422,
+   "recent_100k_hits": 0,
+   "on_topic_results": 5,
+   "top": [
+    {
+     "title": "5 Reasons Your Bird Bites You",
+     "views": 79577,
+     "age_y": 5.0
+    },
+    {
+     "title": "7 TIPS ON HOW TO STOP YOUR BIRD FROM BITING | Why Your Bird Bites You and How to Avoid Getting Bit",
+     "views": 1384101,
+     "age_y": 5.0
+    },
+    {
+     "title": "Understanding Bird Biting: Why Birds Bite",
+     "views": 24357,
+     "age_y": 5.0
+    }
+   ]
+  }
+ },
+ {
+  "q": "what if the sun become a red giant",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 4,
+  "ac_best_rank": 1,
+  "field": "astronomy",
+  "format": "what_if",
+  "kid_fit": 1.3,
+  "demand": 9.02,
+  "competition": 4.8,
+  "score": 6.17,
+  "comp": {
+   "ok": true,
+   "median_views": 261063,
+   "max_views": 628493,
+   "recent_100k_hits": 0,
+   "on_topic_results": 8,
+   "top": [
+    {
+     "title": "What If the Sun Got Bigger and Couldn't Stop?",
+     "views": 137073,
+     "age_y": 5.0
+    },
+    {
+     "title": "What If Sun Become Red Giant | View From Different Planets",
+     "views": 431231,
+     "age_y": 5.0
+    },
+    {
+     "title": "Sun becomes red giant",
+     "views": 385054,
+     "age_y": 5.0
+    }
+   ]
+  }
+ },
+ {
+  "q": "what happens if you drink too much water",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 4,
+  "ac_best_rank": 1,
+  "field": "general",
+  "format": "what_if",
+  "kid_fit": 1.3,
+  "demand": 8.71,
+  "competition": 4.5,
+  "score": 6.16,
+  "comp": {
+   "ok": true,
+   "median_views": 129091,
+   "max_views": 9532557,
+   "recent_100k_hits": 0,
+   "on_topic_results": 5,
+   "top": [
+    {
+     "title": "Timeline: What If You Stopped Drinking Water?",
+     "views": 740569,
+     "age_y": 5.0
+    },
+    {
+     "title": "💧 What Drinking Too Much Water Does to Your Body! 😲",
+     "views": 129091,
+     "age_y": 5.0
+    },
+    {
+     "title": "What If You Drink Too Much Water? | Water Intoxication | Overhydration Side Effects | Dr. Binocs",
+     "views": 9532557,
+     "age_y": 5.0
+    }
+   ]
+  }
+ },
+ {
+  "q": "why does the sky isabel davis",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 2,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.2,
   "competition": 0.0,
-  "score": 5.95
+  "score": 6.15
+ },
+ {
+  "q": "why there is no star in the sky",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 5,
+  "field": "astronomy",
+  "format": "why",
+  "kid_fit": 2.1,
+  "demand": 3.0,
+  "competition": 0.0,
+  "score": 6.15
+ },
+ {
+  "q": "how big is the ocean ice age",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 4,
+  "field": "thermodynamics",
+  "format": "explain",
+  "kid_fit": 2.5,
+  "demand": 2.4,
+  "competition": 0.0,
+  "score": 6.15
+ },
+ {
+  "q": "why is ice in puerto rico",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 2,
+  "field": "thermodynamics",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.2,
+  "competition": 0.0,
+  "score": 6.15
+ },
+ {
+  "q": "what if the sun gets bigger",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 2,
+  "field": "astronomy",
+  "format": "what_if",
+  "kid_fit": 1.3,
+  "demand": 4.2,
+  "competition": 0.0,
+  "score": 6.15
+ },
+ {
+  "q": "what if the sun is destroyed",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 2,
+  "field": "astronomy",
+  "format": "what_if",
+  "kid_fit": 1.3,
+  "demand": 4.2,
+  "competition": 0.0,
+  "score": 6.15
+ },
+ {
+  "q": "what if the moon were made of electrons",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 2,
+  "field": "astronomy",
+  "format": "what_if",
+  "kid_fit": 1.3,
+  "demand": 4.2,
+  "competition": 0.0,
+  "score": 6.15
+ },
+ {
+  "q": "what if the moon blew up",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 2,
+  "field": "astronomy",
+  "format": "what_if",
+  "kid_fit": 1.3,
+  "demand": 4.2,
+  "competition": 0.0,
+  "score": 6.15
+ },
+ {
+  "q": "why do birds find us attractive",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 2,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.2,
+  "competition": 0.0,
+  "score": 6.15
  },
  {
   "q": "why do kids hate school",
@@ -746,20 +1876,6 @@
   "score": 5.95
  },
  {
-  "q": "is it possible to jump higher",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "mechanics",
-  "format": "explain",
-  "kid_fit": 1.3,
-  "demand": 4.0,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
   "q": "is it possible to vomit poop",
   "sources": [
    "yt_autocomplete"
@@ -768,20 +1884,6 @@
   "ac_best_rank": 0,
   "field": "general",
   "format": "explain",
-  "kid_fit": 1.3,
-  "demand": 4.0,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
-  "q": "how hot by young thug was made",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "thermodynamics",
-  "format": "number",
   "kid_fit": 1.3,
   "demand": 4.0,
   "competition": 0.0,
@@ -802,170 +1904,16 @@
   "score": 5.95
  },
  {
-  "q": "how to escape hot air balloon in granny",
+  "q": "how hot tamales candy are made",
   "sources": [
    "yt_autocomplete"
   ],
   "ac_hits": 1,
   "ac_best_rank": 3,
   "field": "thermodynamics",
-  "format": "explain",
+  "format": "number",
   "kid_fit": 2.1,
   "demand": 2.8,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
-  "q": "how hot fries are made",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "thermodynamics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 4.0,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
-  "q": "how hot gas bypass works",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "thermodynamics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 4.0,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
-  "q": "how hot hands work",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "thermodynamics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 4.0,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
-  "q": "how hot links are made",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "thermodynamics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 4.0,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
-  "q": "how hot ones make their wings",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "thermodynamics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 4.0,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
-  "q": "how to hot oil treatment natural hair",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 3,
-  "field": "thermodynamics",
-  "format": "explain",
-  "kid_fit": 2.1,
-  "demand": 2.8,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
-  "q": "how hot pockets are made",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "thermodynamics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 4.0,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
-  "q": "how hot rivets work",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "thermodynamics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 4.0,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
-  "q": "how hot tamales are made",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "thermodynamics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 4.0,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
-  "q": "how to be very hot",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "thermodynamics",
-  "format": "explain",
-  "kid_fit": 1.3,
-  "demand": 4.0,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
-  "q": "how to get hot zones 2k27",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "thermodynamics",
-  "format": "explain",
-  "kid_fit": 1.3,
-  "demand": 4.0,
   "competition": 0.0,
   "score": 5.95
  },
@@ -984,35 +1932,7 @@
   "score": 5.95
  },
  {
-  "q": "how fast bro runs to lunch",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "mechanics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 4.0,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
   "q": "how fast does the earth spin",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "mechanics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 4.0,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
-  "q": "how fast each character runs",
   "sources": [
    "yt_autocomplete"
   ],
@@ -1040,34 +1960,6 @@
   "score": 5.95
  },
  {
-  "q": "how fast food workers be",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 3,
-  "field": "mechanics",
-  "format": "number",
-  "kid_fit": 2.1,
-  "demand": 2.8,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
-  "q": "how fast high school goes by",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 3,
-  "field": "mechanics",
-  "format": "number",
-  "kid_fit": 2.1,
-  "demand": 2.8,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
   "q": "how fast joplin tornado formed",
   "sources": [
    "yt_autocomplete"
@@ -1082,125 +1974,13 @@
   "score": 5.95
  },
  {
-  "q": "how fast kaufmo folded",
+  "q": "how heavy metal was actually invented",
   "sources": [
    "yt_autocomplete"
   ],
   "ac_hits": 1,
   "ac_best_rank": 0,
-  "field": "mechanics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 4.0,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
-  "q": "how fast leon thomas",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "mechanics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 4.0,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
-  "q": "how fast my mood changes",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "mechanics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 4.0,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
-  "q": "how fast ostrich can run",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "mechanics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 4.0,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
-  "q": "how fast people become friends in the hood",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "mechanics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 4.0,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
-  "q": "how fast summer goes by",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "mechanics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 4.0,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
-  "q": "how fast usain bolt can run",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "mechanics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 4.0,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
-  "q": "how fast we would run if these were chasing us",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "mechanics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 4.0,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
-  "q": "how fast you can really go",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "mechanics",
+  "field": "general",
   "format": "myth",
   "kid_fit": 1.3,
   "demand": 4.0,
@@ -1208,2213 +1988,1189 @@
   "score": 5.95
  },
  {
-  "q": "how to fast zoom in capcut",
+  "q": "what happens if you jump out of a moving car",
   "sources": [
    "yt_autocomplete"
   ],
   "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "mechanics",
-  "format": "explain",
-  "kid_fit": 1.3,
-  "demand": 4.0,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
-  "q": "how heavy bowling ball",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "general",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 4.0,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
-  "q": "how heavy elements are formed",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "general",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 4.0,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
-  "q": "how to heavy juggle castle crashers",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "mechanics",
-  "format": "explain",
-  "kid_fit": 1.3,
-  "demand": 4.0,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
-  "q": "how heavy kettlebell swing",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "general",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 4.0,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
-  "q": "how heavy lift vessel works",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "general",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 4.0,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
-  "q": "how heavy read aloud",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "general",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 4.0,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
-  "q": "how hot and cold water dispenser works",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "thermodynamics",
-  "format": "number",
-  "kid_fit": 2.5,
-  "demand": 5.14,
-  "competition": 3.0,
-  "score": 5.89,
-  "comp": {
-   "ok": true,
-   "median_views": 13796,
-   "max_views": 285629,
-   "recent_100k_hits": 0,
-   "on_topic_results": 5,
-   "top": [
-    {
-     "title": "How a Water Dispenser Works: Hot, Cold & Normal Water | 3D Animation",
-     "views": 42,
-     "age_y": 5.0
-    },
-    {
-     "title": "What's Inside a Primo hot & cold water dispenser",
-     "views": 238650,
-     "age_y": 5.0
-    },
-    {
-     "title": "How Water Dispensers ACTUALLY Work! (Inside Explained)",
-     "views": 1230,
-     "age_y": 5.0
-    }
-   ]
-  }
- },
- {
-  "q": "how heavy is data",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 1,
-  "field": "general",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 5.34,
-  "competition": 1.5,
-  "score": 5.79,
-  "comp": {
-   "ok": true,
-   "median_views": 5448,
-   "max_views": 5935553,
-   "recent_100k_hits": 0,
-   "on_topic_results": 0,
-   "top": [
-    {
-     "title": "Does Information Have Mass? Jason Jorjani’s Shocking Simulation Theory Explained",
-     "views": 4497,
-     "age_y": 5.0
-    },
-    {
-     "title": "How Much Does The Internet Weigh?",
-     "views": 5935553,
-     "age_y": 5.0
-    },
-    {
-     "title": "True Scale of Data Storage",
-     "views": 4782236,
-     "age_y": 5.0
-    }
-   ]
-  }
- },
- {
-  "q": "why does it hurt to love you",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 0,
-  "field": "general",
-  "format": "why",
-  "kid_fit": 0.5,
-  "demand": 5.0,
-  "competition": 0.0,
-  "score": 5.75
- },
- {
-  "q": "why does he call you darling",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 0,
-  "field": "general",
-  "format": "why",
-  "kid_fit": 0.5,
-  "demand": 5.0,
-  "competition": 0.0,
-  "score": 5.75
- },
- {
-  "q": "why does my heart cry",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 0,
-  "field": "biology",
-  "format": "why",
-  "kid_fit": 0.5,
-  "demand": 5.0,
-  "competition": 0.0,
-  "score": 5.75
- },
- {
-  "q": "why does august have no holidays",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 0,
-  "field": "general",
-  "format": "why",
-  "kid_fit": 0.5,
-  "demand": 5.0,
-  "competition": 0.0,
-  "score": 5.75
- },
- {
-  "q": "why do you keep remembering",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 0,
-  "field": "general",
-  "format": "why",
-  "kid_fit": 0.5,
-  "demand": 5.0,
-  "competition": 0.0,
-  "score": 5.75
- },
- {
-  "q": "how much fusion energy per raid kyurem",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 0,
-  "field": "energy",
-  "format": "number",
-  "kid_fit": 0.5,
-  "demand": 5.0,
-  "competition": 0.0,
-  "score": 5.75
- },
- {
-  "q": "how much mega energy for mega mewtwo",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 0,
-  "field": "energy",
-  "format": "number",
-  "kid_fit": 0.5,
-  "demand": 5.0,
-  "competition": 0.0,
-  "score": 5.75
- },
- {
-  "q": "how much electricity required for a house",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 0,
-  "field": "electromagnetism",
-  "format": "number",
-  "kid_fit": 0.5,
-  "demand": 5.0,
-  "competition": 0.0,
-  "score": 5.75
- },
- {
-  "q": "how long would it take patrick jane to catch dexter",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 0,
-  "field": "general",
-  "format": "how_long",
-  "kid_fit": 0.5,
-  "demand": 5.0,
-  "competition": 0.0,
-  "score": 5.75
- },
- {
-  "q": "how long would it take mozart to finish a geek bar",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 0,
-  "field": "general",
-  "format": "how_long",
-  "kid_fit": 0.5,
-  "demand": 5.0,
-  "competition": 0.0,
-  "score": 5.75
- },
- {
-  "q": "how long would it take for minecraft to beat itself",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 0,
-  "field": "biology",
-  "format": "how_long",
-  "kid_fit": 0.5,
-  "demand": 5.0,
-  "competition": 0.0,
-  "score": 5.75
- },
- {
-  "q": "how long would it take to drain the ocean",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
   "ac_best_rank": 3,
-  "field": "earth_science",
-  "format": "how_long",
-  "kid_fit": 1.3,
-  "demand": 3.8,
+  "field": "mechanics",
+  "format": "what_if",
+  "kid_fit": 2.1,
+  "demand": 2.8,
   "competition": 0.0,
-  "score": 5.75
+  "score": 5.95
  },
  {
-  "q": "how many people got the pirate token",
+  "q": "what happens if you never cut your hair",
   "sources": [
    "yt_autocomplete"
   ],
-  "ac_hits": 2,
-  "ac_best_rank": 0,
-  "field": "general",
-  "format": "how_many",
-  "kid_fit": 0.5,
-  "demand": 5.0,
-  "competition": 0.0,
-  "score": 5.75
- },
- {
-  "q": "how many people use youtube",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 0,
-  "field": "general",
-  "format": "how_many",
-  "kid_fit": 0.5,
-  "demand": 5.0,
-  "competition": 0.0,
-  "score": 5.75
- },
- {
-  "q": "how many people own xrp",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 0,
-  "field": "general",
-  "format": "how_many",
-  "kid_fit": 0.5,
-  "demand": 5.0,
-  "competition": 0.0,
-  "score": 5.75
- },
- {
-  "q": "what happens if you participate in safe word gta 6",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
+  "ac_hits": 1,
   "ac_best_rank": 0,
   "field": "general",
   "format": "what_if",
-  "kid_fit": 0.5,
-  "demand": 5.0,
-  "competition": 0.0,
-  "score": 5.75
- },
- {
-  "q": "is it possible to crack a ghost",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 0,
-  "field": "general",
-  "format": "explain",
-  "kid_fit": 0.5,
-  "demand": 5.0,
-  "competition": 0.0,
-  "score": 5.75
- },
- {
-  "q": "is it possible to learn this power",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 0,
-  "field": "energy",
-  "format": "explain",
-  "kid_fit": 0.5,
-  "demand": 5.0,
-  "competition": 0.0,
-  "score": 5.75
- },
- {
-  "q": "is it possible to go undrafted in madden 25",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 0,
-  "field": "general",
-  "format": "explain",
-  "kid_fit": 0.5,
-  "demand": 5.0,
-  "competition": 0.0,
-  "score": 5.75
- },
- {
-  "q": "is it possible to escape hyrule",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 0,
-  "field": "general",
-  "format": "explain",
-  "kid_fit": 0.5,
-  "demand": 5.0,
-  "competition": 0.0,
-  "score": 5.75
- },
- {
-  "q": "how fast can you read",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 3,
-  "field": "mechanics",
-  "format": "number",
   "kid_fit": 1.3,
-  "demand": 3.8,
+  "demand": 4.0,
   "competition": 0.0,
-  "score": 5.75
+  "score": 5.95
  },
  {
-  "q": "how fast can i eat a hot pocket and drink a yahoo",
+  "q": "why do cats bite",
   "sources": [
    "yt_autocomplete"
   ],
   "ac_hits": 1,
-  "ac_best_rank": 5,
-  "field": "thermodynamics",
-  "format": "number",
-  "kid_fit": 2.5,
-  "demand": 2.0,
-  "competition": 0.0,
-  "score": 5.75
- },
- {
-  "q": "how far we've come",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
   "ac_best_rank": 0,
   "field": "general",
-  "format": "number",
-  "kid_fit": 0.5,
-  "demand": 5.0,
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
   "competition": 0.0,
-  "score": 5.75
+  "score": 5.95
  },
  {
-  "q": "how much energy is 1 joule",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 3,
-  "ac_best_rank": 1,
-  "field": "energy",
-  "format": "number",
-  "kid_fit": 0.5,
-  "demand": 7.22,
-  "competition": 2.4,
-  "score": 5.57,
-  "comp": {
-   "ok": true,
-   "median_views": 41391,
-   "max_views": 306593,
-   "recent_100k_hits": 0,
-   "on_topic_results": 4,
-   "top": [
-    {
-     "title": "How Much Energy Is 1 Joule (Easy Analogy)",
-     "views": 279921,
-     "age_y": 5.0
-    },
-    {
-     "title": "Joules explained in an easy to understand way.",
-     "views": 31431,
-     "age_y": 5.0
-    },
-    {
-     "title": "What is 1 Joule Energy?",
-     "views": 48050,
-     "age_y": 5.0
-    }
-   ]
-  }
- },
- {
-  "q": "how far i'll go karaoke",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 4,
-  "ac_best_rank": 1,
-  "field": "general",
-  "format": "number",
-  "kid_fit": 0.5,
-  "demand": 9.6,
-  "competition": 4.8,
-  "score": 5.55,
-  "comp": {
-   "ok": true,
-   "median_views": 1429823,
-   "max_views": 55133620,
-   "recent_100k_hits": 0,
-   "on_topic_results": 3,
-   "top": [
-    {
-     "title": "Auli'i Cravalho - How Far I'll Go (Karaoke Version)",
-     "views": 55133620,
-     "age_y": 5.0
-    },
-    {
-     "title": "How Far I'll Go (Karaoke) from 'Moana'",
-     "views": 2073589,
-     "age_y": 5.0
-    },
-    {
-     "title": "How Far I'll Go - Moana | Auli'i Cravalho (Piano Karaoke)",
-     "views": 1811523,
-     "age_y": 5.0
-    }
-   ]
-  }
- },
- {
-  "q": "why do zombies eat brains",
+  "q": "why do cats bury their poop",
   "sources": [
    "yt_autocomplete"
   ],
   "ac_hits": 1,
-  "ac_best_rank": 1,
-  "field": "biology",
+  "ac_best_rank": 3,
+  "field": "general",
   "format": "why",
   "kid_fit": 2.1,
-  "demand": 6.6,
+  "demand": 2.8,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why do cats chirp",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why do cats don't like water",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 3,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 2.1,
+  "demand": 2.8,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why do cats open their mouth when they smell",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why are cats so quiet",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why do cats react to voices",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "thermodynamics",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why do cats urinate outside litter box",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why do cats vomit",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why do cats yowl",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why do dogs dig holes",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "earth_science",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why do dogs itch",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why do dogs like squeaky toys",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 3,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 2.1,
+  "demand": 2.8,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why do dogs mark their territory",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why do dogs nibble",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why do dogs out",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why do dogs pant",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why do dogs vomit",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why do dogs yawn",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why is the sky high",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why is the sky looking so pretty",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why is the sky moving",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why is the sky white",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why is the ocean getting warmer",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "thermodynamics",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why is the ocean mad at the deep",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "earth_science",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why is the sink water pressure low",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why is the water yellow",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "how big is the jordan river",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "explain",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "how big is the james webb space telescope",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 3,
+  "field": "astronomy",
+  "format": "explain",
+  "kid_fit": 2.1,
+  "demand": 2.8,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "how big is the lego titanic",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 3,
+  "field": "general",
+  "format": "explain",
+  "kid_fit": 2.1,
+  "demand": 2.8,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "how deep is the deepest part of the ocean",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "earth_science",
+  "format": "explain",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "how deep is the water",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "explain",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why does ice get colder with salt",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "thermodynamics",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why do latinos join ice",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "thermodynamics",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why did ice king do that",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "thermodynamics",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why was vanilla ice hated",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "thermodynamics",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "what if the sun got replaced",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "astronomy",
+  "format": "what_if",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "what if the sun has rings",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "astronomy",
+  "format": "what_if",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "what if sun joined eclipse",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "astronomy",
+  "format": "what_if",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "what if the sun left the solar system",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "astronomy",
+  "format": "what_if",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "what if the sun was purple",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "astronomy",
+  "format": "what_if",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "what if the sun rises from the west",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "astronomy",
+  "format": "what_if",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "what if the sun woke up",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "astronomy",
+  "format": "what_if",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "what if the sun vanished right now",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "astronomy",
+  "format": "what_if",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "what if the moon is red",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "astronomy",
+  "format": "what_if",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "what if jupiter moon",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "astronomy",
+  "format": "what_if",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "what if the moon kept getting closer",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "astronomy",
+  "format": "what_if",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "what is the moon presence bloodborne",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "biology",
+  "format": "explain",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "what is quarter moon",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "astronomy",
+  "format": "explain",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "what if the moon revolution won",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "astronomy",
+  "format": "what_if",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "what is the moon usborne",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "astronomy",
+  "format": "explain",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "what if the moon vanished",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "astronomy",
+  "format": "what_if",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "what is the yellow moon called",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "astronomy",
+  "format": "explain",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why do we only see one side of the moon",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "astronomy",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "how do animals adapt to their environment",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "biology",
+  "format": "explain",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "how do animals breed",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "biology",
+  "format": "explain",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "how do animals fly on planes",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 3,
+  "field": "biology",
+  "format": "explain",
+  "kid_fit": 2.1,
+  "demand": 2.8,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "how do animals intimate",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "biology",
+  "format": "explain",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "how do animals know what to do",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "biology",
+  "format": "explain",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "how do animals look without fur",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "biology",
+  "format": "explain",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "how do animals navigate",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "biology",
+  "format": "explain",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "how do animals obtain their nutrition",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "biology",
+  "format": "explain",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "how do animals reproduce",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "biology",
+  "format": "explain",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "how do animals think",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "biology",
+  "format": "explain",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "how do animals work in stardew valley",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "biology",
+  "format": "explain",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "how do animals with eyes on the side see",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 3,
+  "field": "biology",
+  "format": "explain",
+  "kid_fit": 2.1,
+  "demand": 2.8,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "how do animals yawn",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "biology",
+  "format": "explain",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why do birds bob their heads",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why do birds gumball",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why do birds have feathers",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "biology",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why do birds joker",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why do birds karaoke",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why do birds migrate",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why do birds not get shocked on power lines",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "energy",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why do birds open their mouth",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why do birds talk",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why do birds stevie wonder",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "what is inside bottled water",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "explain",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "what is inside hair brush",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "explain",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "what is inside lightning mcqueen",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "electromagnetism",
+  "format": "explain",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "how hot air balloons work",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 0,
+  "field": "thermodynamics",
+  "format": "number",
+  "kid_fit": 2.1,
+  "demand": 6.97,
   "competition": 4.2,
-  "score": 5.55,
+  "score": 5.92,
   "comp": {
    "ok": true,
-   "median_views": 2479782,
-   "max_views": 15118398,
+   "median_views": 93611,
+   "max_views": 1361474,
    "recent_100k_hits": 0,
-   "on_topic_results": 2,
+   "on_topic_results": 7,
    "top": [
     {
-     "title": "Why Do Zombies Eat Brains? (A Brief History Of Zombies)",
-     "views": 10235,
+     "title": "This Is How Hot Air Balloons Work | From Ice To Fire: The Science of Temperature | BBC Earth Science",
+     "views": 115402,
      "age_y": 5.0
     },
     {
-     "title": "The Return of the Living Dead (7/10) Movie CLIP - Brains! (1985) HD",
-     "views": 2474321,
+     "title": "How Pilots Steer Hot Air Balloons? (It's Not What You Think)",
+     "views": 3599,
      "age_y": 5.0
     },
     {
-     "title": "\"Zombies eat brains and she ain't got any!!\" | Zombieland: Double Tap (2019) | Now Comedy",
-     "views": 3345517,
+     "title": "How Do Hot Air Balloons Stay Up?",
+     "views": 405910,
      "age_y": 5.0
     }
    ]
   }
- },
- {
-  "q": "why does fools fall in love",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 1,
-  "field": "mechanics",
-  "format": "why",
-  "kid_fit": 1.3,
-  "demand": 3.6,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "why does poop smell so bad",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 1,
-  "field": "general",
-  "format": "why",
-  "kid_fit": 1.3,
-  "demand": 3.6,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "why does the ocean get creepier the deeper you go",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 1,
-  "field": "earth_science",
-  "format": "why",
-  "kid_fit": 1.3,
-  "demand": 3.6,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "why does water expand when it freezes",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 1,
-  "field": "thermodynamics",
-  "format": "why",
-  "kid_fit": 1.3,
-  "demand": 3.6,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "why does water put out fire",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 4,
-  "field": "chemistry",
-  "format": "why",
-  "kid_fit": 2.1,
-  "demand": 2.4,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "why do cats like catnip",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 1,
-  "field": "general",
-  "format": "why",
-  "kid_fit": 1.3,
-  "demand": 3.6,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "why do marines eat crayons",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 1,
-  "field": "biology",
-  "format": "why",
-  "kid_fit": 1.3,
-  "demand": 3.6,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "why do we need school",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 1,
-  "field": "general",
-  "format": "why",
-  "kid_fit": 1.3,
-  "demand": 3.6,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "how much solar energy reaches the earth",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 3,
-  "ac_best_rank": 3,
-  "field": "energy",
-  "format": "number",
-  "kid_fit": 0.5,
-  "demand": 4.8,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "how much energy is in the universe",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 3,
-  "ac_best_rank": 3,
-  "field": "energy",
-  "format": "number",
-  "kid_fit": 0.5,
-  "demand": 4.8,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "how many people are on the train",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 1,
-  "field": "earth_science",
-  "format": "how_many",
-  "kid_fit": 1.3,
-  "demand": 3.6,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "how many people can fit inside a balloon",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 1,
-  "field": "general",
-  "format": "how_many",
-  "kid_fit": 1.3,
-  "demand": 3.6,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "how many people have a crush on you at school",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 1,
-  "field": "general",
-  "format": "how_many",
-  "kid_fit": 1.3,
-  "demand": 3.6,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "what happens if blood goes to your brain",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 4,
-  "field": "biology",
-  "format": "what_if",
-  "kid_fit": 2.1,
-  "demand": 2.4,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "what happens if food goes down the wrong pipe",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 1,
-  "field": "general",
-  "format": "what_if",
-  "kid_fit": 1.3,
-  "demand": 3.6,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "what happens if lightning strikes your house",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 1,
-  "field": "electromagnetism",
-  "format": "what_if",
-  "kid_fit": 1.3,
-  "demand": 3.6,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "what happens if queso jumps",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 1,
-  "field": "mechanics",
-  "format": "what_if",
-  "kid_fit": 1.3,
-  "demand": 3.6,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "what happens if the sun exploded",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 1,
-  "field": "astronomy",
-  "format": "what_if",
-  "kid_fit": 1.3,
-  "demand": 3.6,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "is it possible to have natural pink hair",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 1,
-  "field": "general",
-  "format": "explain",
-  "kid_fit": 1.3,
-  "demand": 3.6,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "how hot bulb engine works",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 1,
-  "field": "thermodynamics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 3.6,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "how to electric hot water bag",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 4,
-  "field": "thermodynamics",
-  "format": "explain",
-  "kid_fit": 2.1,
-  "demand": 2.4,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "how hot honey is made",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 1,
-  "field": "thermodynamics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 3.6,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "how make hot chocolate home",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 4,
-  "field": "thermodynamics",
-  "format": "explain",
-  "kid_fit": 2.1,
-  "demand": 2.4,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "how hot rolled steel is made",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 1,
-  "field": "thermodynamics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 3.6,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "how hot sauce was invented",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 1,
-  "field": "thermodynamics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 3.6,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "how hot tubs work",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 1,
-  "field": "thermodynamics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 3.6,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "how to get hot zones 2k26",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 1,
-  "field": "thermodynamics",
-  "format": "explain",
-  "kid_fit": 1.3,
-  "demand": 3.6,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "how fast boys become nonchalant",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 1,
-  "field": "mechanics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 3.6,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "how fast does a yozma go",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 1,
-  "field": "mechanics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 3.6,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "how fast earth moves through space",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 4,
-  "field": "astronomy",
-  "format": "number",
-  "kid_fit": 2.1,
-  "demand": 2.4,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "how fast guys become friends",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 1,
-  "field": "mechanics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 3.6,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "how fast how far anita baker",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 1,
-  "field": "mechanics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 3.6,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "how fast jax abstracted",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 1,
-  "field": "mechanics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 3.6,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "how fast kitten grow",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 1,
-  "field": "mechanics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 3.6,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "how fast our wives expect us to play golf",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 1,
-  "field": "mechanics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 3.6,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "how fast people switch up",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 1,
-  "field": "mechanics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 3.6,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "how fast vines grow",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 1,
-  "field": "mechanics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 3.6,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "how fast was bruce lee",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 1,
-  "field": "mechanics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 3.6,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "how fast is zenitsu",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 1,
-  "field": "mechanics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 3.6,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "how heavy d died",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 1,
-  "field": "general",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 3.6,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "how heavy metals affect the body",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 4,
-  "field": "biology",
-  "format": "number",
-  "kid_fit": 2.1,
-  "demand": 2.4,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "how to heavy punch",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 1,
-  "field": "general",
-  "format": "explain",
-  "kid_fit": 1.3,
-  "demand": 3.6,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "how to play heavy space marine 2",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 4,
-  "field": "astronomy",
-  "format": "explain",
-  "kid_fit": 2.1,
-  "demand": 2.4,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "how heavy are quads",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 1,
-  "field": "general",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 3.6,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "how to make heavy granite",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 1,
-  "field": "general",
-  "format": "explain",
-  "kid_fit": 1.3,
-  "demand": 3.6,
-  "competition": 0.0,
-  "score": 5.55
- },
- {
-  "q": "how fast is the flash",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 3,
-  "ac_best_rank": 2,
-  "field": "mechanics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 7.93,
-  "competition": 4.5,
-  "score": 5.38,
-  "comp": {
-   "ok": true,
-   "median_views": 539976,
-   "max_views": 4835594,
-   "recent_100k_hits": 0,
-   "on_topic_results": 5,
-   "top": [
-    {
-     "title": "How Fast is the Flash?",
-     "views": 4835594,
-     "age_y": 5.0
-    },
-    {
-     "title": "How Fast is the CW Flash? (Season 7 Edition)",
-     "views": 20568,
-     "age_y": 5.0
-    },
-    {
-     "title": "How Fast Is The Flash Really? (His TRUE Top Speed Will Shock You)",
-     "views": 1882,
-     "age_y": 5.0
-    }
-   ]
-  }
- },
- {
-  "q": "how heavy was jesus cross",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 1,
-  "field": "general",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 6.71,
-  "competition": 3.3,
-  "score": 5.36,
-  "comp": {
-   "ok": true,
-   "median_views": 128982,
-   "max_views": 4366369,
-   "recent_100k_hits": 0,
-   "on_topic_results": 3,
-   "top": [
-    {
-     "title": "How Heavy Was Jesus' Cross?",
-     "views": 20014,
-     "age_y": 5.0
-    },
-    {
-     "title": "Was Jesus Crucified on a Cross or a Stake? Biblical & Historical Evidence",
-     "views": 2090,
-     "age_y": 5.0
-    },
-    {
-     "title": "The Crucifixion  |  A Medical Perspective",
-     "views": 798566,
-     "age_y": 5.0
-    }
-   ]
-  }
- },
- {
-  "q": "how fast food is made",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "mechanics",
-  "format": "number",
-  "kid_fit": 2.1,
-  "demand": 7.0,
-  "competition": 4.8,
-  "score": 5.35,
-  "comp": {
-   "ok": true,
-   "median_views": 1432745,
-   "max_views": 10518141,
-   "recent_100k_hits": 0,
-   "on_topic_results": 3,
-   "top": [
-    {
-     "title": "20 Food's You'll Never Buy Again After Knowing How They Are Made",
-     "views": 3993281,
-     "age_y": 5.0
-    },
-    {
-     "title": "How Fast Food Favorites Are Made 🍔🍟 | Unwrapped (Throwback)",
-     "views": 643869,
-     "age_y": 5.0
-    },
-    {
-     "title": "HOW IT'S MADE: Mac Donald's Food",
-     "views": 1291794,
-     "age_y": 5.0
-    }
-   ]
-  }
- },
- {
-  "q": "why does it feel like somebody's watching me",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 1,
-  "field": "biology",
-  "format": "why",
-  "kid_fit": 0.5,
-  "demand": 4.6,
-  "competition": 0.0,
-  "score": 5.35
- },
- {
-  "q": "why does my heart feel so bad",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 1,
-  "field": "biology",
-  "format": "why",
-  "kid_fit": 0.5,
-  "demand": 4.6,
-  "competition": 0.0,
-  "score": 5.35
- },
- {
-  "q": "how much electricity bill for 1.5 ton ac",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 1,
-  "field": "electromagnetism",
-  "format": "cost",
-  "kid_fit": 0.5,
-  "demand": 4.6,
-  "competition": 0.0,
-  "score": 5.35
- },
- {
-  "q": "how much mah power bank allowed in flight",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 1,
-  "field": "electromagnetism",
-  "format": "number",
-  "kid_fit": 0.5,
-  "demand": 4.6,
-  "competition": 0.0,
-  "score": 5.35
- },
- {
-  "q": "how much electricity consumed by induction stove",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 1,
-  "field": "electromagnetism",
-  "format": "number",
-  "kid_fit": 0.5,
-  "demand": 4.6,
-  "competition": 0.0,
-  "score": 5.35
- },
- {
-  "q": "how much electricity washing machine consume",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 1,
-  "field": "electromagnetism",
-  "format": "number",
-  "kid_fit": 0.5,
-  "demand": 4.6,
-  "competition": 0.0,
-  "score": 5.35
- },
- {
-  "q": "how much power to run a house",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 1,
-  "field": "energy",
-  "format": "number",
-  "kid_fit": 0.5,
-  "demand": 4.6,
-  "competition": 0.0,
-  "score": 5.35
- },
- {
-  "q": "how long would it take for people to notice if you disappeared",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 1,
-  "field": "thermodynamics",
-  "format": "how_long",
-  "kid_fit": 0.5,
-  "demand": 4.6,
-  "competition": 0.0,
-  "score": 5.35
- },
- {
-  "q": "how long would it take to 100 minecraft",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 1,
-  "field": "general",
-  "format": "how_long",
-  "kid_fit": 0.5,
-  "demand": 4.6,
-  "competition": 0.0,
-  "score": 5.35
- },
- {
-  "q": "how long would it take clark kent to become superman",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 1,
-  "field": "general",
-  "format": "how_long",
-  "kid_fit": 0.5,
-  "demand": 4.6,
-  "competition": 0.0,
-  "score": 5.35
- },
- {
-  "q": "how many people in america",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 1,
-  "field": "general",
-  "format": "how_many",
-  "kid_fit": 0.5,
-  "demand": 4.6,
-  "competition": 0.0,
-  "score": 5.35
- },
- {
-  "q": "how many people were here project x",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 1,
-  "field": "general",
-  "format": "how_many",
-  "kid_fit": 0.5,
-  "demand": 4.6,
-  "competition": 0.0,
-  "score": 5.35
- },
- {
-  "q": "what happens if you delete the app store",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 1,
-  "field": "general",
-  "format": "what_if",
-  "kid_fit": 0.5,
-  "demand": 4.6,
-  "competition": 0.0,
-  "score": 5.35
- },
- {
-  "q": "is it possible to beat",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 1,
-  "field": "biology",
-  "format": "explain",
-  "kid_fit": 0.5,
-  "demand": 4.6,
-  "competition": 0.0,
-  "score": 5.35
- },
- {
-  "q": "is it possible to join donut smp on xbox",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 1,
-  "field": "general",
-  "format": "explain",
-  "kid_fit": 0.5,
-  "demand": 4.6,
-  "competition": 0.0,
-  "score": 5.35
- },
- {
-  "q": "how fast food affects the body",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 6,
-  "field": "mechanics",
-  "format": "number",
-  "kid_fit": 2.5,
-  "demand": 1.6,
-  "competition": 0.0,
-  "score": 5.35
- },
- {
-  "q": "how to get heavy flow during periods",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 4,
-  "field": "general",
-  "format": "explain",
-  "kid_fit": 1.3,
-  "demand": 3.4,
-  "competition": 0.0,
-  "score": 5.35
- },
- {
-  "q": "how hot yoga changed my body",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "thermodynamics",
-  "format": "number",
-  "kid_fit": 2.1,
-  "demand": 5.13,
-  "competition": 3.0,
-  "score": 5.28,
-  "comp": {
-   "ok": true,
-   "median_views": 13523,
-   "max_views": 482487,
-   "recent_100k_hits": 0,
-   "on_topic_results": 5,
-   "top": [
-    {
-     "title": "How Yoga Changed My Life!!! | My Yoga Journey",
-     "views": 460077,
-     "age_y": 5.0
-    },
-    {
-     "title": "How Does Hot Yoga Change Your Body?",
-     "views": 22890,
-     "age_y": 5.0
-    },
-    {
-     "title": "How Yoga Changed My Life",
-     "views": 7515,
-     "age_y": 5.0
-    }
-   ]
-  }
- },
- {
-  "q": "why does xqc talk so fast",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "mechanics",
-  "format": "why",
-  "kid_fit": 1.3,
-  "demand": 6.54,
-  "competition": 3.3,
-  "score": 5.19,
-  "comp": {
-   "ok": true,
-   "median_views": 349094,
-   "max_views": 3185811,
-   "recent_100k_hits": 0,
-   "on_topic_results": 3,
-   "top": [
-    {
-     "title": "IShowSpeed asks xQc why he speaks so fast",
-     "views": 45117,
-     "age_y": 5.0
-    },
-    {
-     "title": "The whole table including the Dealer laughing at xQc’s fast talking",
-     "views": 213465,
-     "age_y": 5.0
-    },
-    {
-     "title": "xQc Leaks His Real Voice",
-     "views": 3185811,
-     "age_y": 5.0
-    }
-   ]
-  }
- },
- {
-  "q": "how hot it is in arizona",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 1,
-  "field": "thermodynamics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 5.9,
-  "competition": 2.7,
-  "score": 5.15,
-  "comp": {
-   "ok": true,
-   "median_views": 19767,
-   "max_views": 4625999,
-   "recent_100k_hits": 0,
-   "on_topic_results": 2,
-   "top": [
-    {
-     "title": "FRY AN EGG ON THE SIDEWALK? Just how hot is Arizona?",
-     "views": 141315,
-     "age_y": 5.0
-    },
-    {
-     "title": "Phoenix heat wave: Can an egg actually cook on asphalt in 118 degrees?",
-     "views": 2309834,
-     "age_y": 5.0
-    },
-    {
-     "title": "Arizona's Winter Is About To Be VERY Different...",
-     "views": 24744,
-     "age_y": 5.0
-    }
-   ]
-  }
- },
- {
-  "q": "why does ai use water",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 2,
-  "field": "general",
-  "format": "why",
-  "kid_fit": 1.3,
-  "demand": 3.2,
-  "competition": 0.0,
-  "score": 5.15
- },
- {
-  "q": "why does the sun shine",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 2,
-  "field": "astronomy",
-  "format": "why",
-  "kid_fit": 1.3,
-  "demand": 3.2,
-  "competition": 0.0,
-  "score": 5.15
- },
- {
-  "q": "why does uruguay have 4 stars",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 2,
-  "field": "astronomy",
-  "format": "why",
-  "kid_fit": 1.3,
-  "demand": 3.2,
-  "competition": 0.0,
-  "score": 5.15
- },
- {
-  "q": "why do cats make biscuits",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 2,
-  "field": "general",
-  "format": "why",
-  "kid_fit": 1.3,
-  "demand": 3.2,
-  "competition": 0.0,
-  "score": 5.15
- },
- {
-  "q": "why do eyes water",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 5,
-  "field": "general",
-  "format": "why",
-  "kid_fit": 2.1,
-  "demand": 2.0,
-  "competition": 0.0,
-  "score": 5.15
- },
- {
-  "q": "why do girls rub their eyes when they wake up",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 2,
-  "field": "general",
-  "format": "why",
-  "kid_fit": 1.3,
-  "demand": 3.2,
-  "competition": 0.0,
-  "score": 5.15
- },
- {
-  "q": "how much energy is released in nuclear fission",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 3,
-  "ac_best_rank": 4,
-  "field": "energy",
-  "format": "number",
-  "kid_fit": 0.5,
-  "demand": 4.4,
-  "competition": 0.0,
-  "score": 5.15
- },
- {
-  "q": "how many people is in cat's eye",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 5,
-  "field": "general",
-  "format": "how_many",
-  "kid_fit": 2.1,
-  "demand": 2.0,
-  "competition": 0.0,
-  "score": 5.15
- },
- {
-  "q": "how many people know cat noir's identity",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 2,
-  "field": "general",
-  "format": "how_many",
-  "kid_fit": 1.3,
-  "demand": 3.2,
-  "competition": 0.0,
-  "score": 5.15
- },
- {
-  "q": "what happens if a dog eats a protein bar",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 5,
-  "field": "biology",
-  "format": "what_if",
-  "kid_fit": 2.1,
-  "demand": 2.0,
-  "competition": 0.0,
-  "score": 5.15
- },
- {
-  "q": "what happens if i jump caseoh",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 2,
-  "field": "mechanics",
-  "format": "what_if",
-  "kid_fit": 1.3,
-  "demand": 3.2,
-  "competition": 0.0,
-  "score": 5.15
- },
- {
-  "q": "what happens if vegans eat meat",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 2,
-  "field": "biology",
-  "format": "what_if",
-  "kid_fit": 1.3,
-  "demand": 3.2,
-  "competition": 0.0,
-  "score": 5.15
- },
- {
-  "q": "what happens if water gets in your ear",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 2,
-  "field": "general",
-  "format": "what_if",
-  "kid_fit": 1.3,
-  "demand": 3.2,
-  "competition": 0.0,
-  "score": 5.15
- },
- {
-  "q": "is it possible to swap brains",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 2,
-  "field": "biology",
-  "format": "explain",
-  "kid_fit": 1.3,
-  "demand": 3.2,
-  "competition": 0.0,
-  "score": 5.15
- },
- {
-  "q": "how hot are you",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 2,
-  "field": "thermodynamics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 3.2,
-  "competition": 0.0,
-  "score": 5.15
- },
- {
-  "q": "how hot by gunna was made",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 2,
-  "field": "thermodynamics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 3.2,
-  "competition": 0.0,
-  "score": 5.15
- },
- {
-  "q": "how hot can it get",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 2,
-  "field": "thermodynamics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 3.2,
-  "competition": 0.0,
-  "score": 5.15
- },
- {
-  "q": "how to edit hot ai",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 2,
-  "field": "thermodynamics",
-  "format": "explain",
-  "kid_fit": 1.3,
-  "demand": 3.2,
-  "competition": 0.0,
-  "score": 5.15
- },
- {
-  "q": "how hot funyuns are made",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 2,
-  "field": "thermodynamics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 3.2,
-  "competition": 0.0,
-  "score": 5.15
- },
- {
-  "q": "how hot glue works",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 2,
-  "field": "thermodynamics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 3.2,
-  "competition": 0.0,
-  "score": 5.15
- },
- {
-  "q": "how grill hot dogs",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 5,
-  "field": "thermodynamics",
-  "format": "explain",
-  "kid_fit": 2.1,
-  "demand": 2.0,
-  "competition": 0.0,
-  "score": 5.15
- },
- {
-  "q": "how hot is it jokes",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 2,
-  "field": "thermodynamics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 3.2,
-  "competition": 0.0,
-  "score": 5.15
- },
- {
-  "q": "how hot ones are made",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 2,
-  "field": "thermodynamics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 3.2,
-  "competition": 0.0,
-  "score": 5.15
- },
- {
-  "q": "how hot pot is made",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 2,
-  "field": "thermodynamics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 3.2,
-  "competition": 0.0,
-  "score": 5.15
- },
- {
-  "q": "how hot springs are formed",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 2,
-  "field": "thermodynamics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 3.2,
-  "competition": 0.0,
-  "score": 5.15
- },
- {
-  "q": "how hot tubs are made",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 2,
-  "field": "thermodynamics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 3.2,
-  "competition": 0.0,
-  "score": 5.15
- },
- {
-  "q": "how hot toys are made",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 5,
-  "field": "thermodynamics",
-  "format": "number",
-  "kid_fit": 2.1,
-  "demand": 2.0,
-  "competition": 0.0,
-  "score": 5.15
- },
- {
-  "q": "how u hot so",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 2,
-  "field": "thermodynamics",
-  "format": "explain",
-  "kid_fit": 1.3,
-  "demand": 3.2,
-  "competition": 0.0,
-  "score": 5.15
- },
- {
-  "q": "how you hot so",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 2,
-  "field": "thermodynamics",
-  "format": "explain",
-  "kid_fit": 1.3,
-  "demand": 3.2,
-  "competition": 0.0,
-  "score": 5.15
- },
- {
-  "q": "how fast are we moving through space",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 5,
-  "field": "mechanics",
-  "format": "number",
-  "kid_fit": 2.1,
-  "demand": 2.0,
-  "competition": 0.0,
-  "score": 5.15
- },
- {
-  "q": "how fast bro leaves the horror game",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 2,
-  "field": "mechanics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 3.2,
-  "competition": 0.0,
-  "score": 5.15
- },
- {
-  "q": "how fast does a tuttio go",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 2,
-  "field": "mechanics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 3.2,
-  "competition": 0.0,
-  "score": 5.15
- },
- {
-  "q": "how fast earth rotates",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 2,
-  "field": "mechanics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 3.2,
-  "competition": 0.0,
-  "score": 5.15
- },
- {
-  "q": "how fast guys change after breaking up with their girlfriend",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 2,
-  "field": "mechanics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 3.2,
-  "competition": 0.0,
-  "score": 5.15
- },
- {
-  "q": "how fast hellcats get stolen",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 2,
-  "field": "mechanics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 3.2,
-  "competition": 0.0,
-  "score": 5.15
- },
- {
-  "q": "how fast jjk characters would go",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 2,
-  "field": "mechanics",
-  "format": "number",
-  "kid_fit": 1.3,
-  "demand": 3.2,
-  "competition": 0.0,
-  "score": 5.15
  }
 ]
