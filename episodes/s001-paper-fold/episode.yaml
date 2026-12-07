@@ -1,0 +1,46 @@
+id: s001-paper-fold
+format: short
+field: math
+form: number-reveal + myth-bust
+title: "42 Folds Reach the Moon. The Paper Doesn't Fit in the Galaxy."
+description: |
+  Folding a sheet 42 times really would make a stack taller than the distance to the Moon.
+  But Britney Gallivan's folding formula says how much paper that takes — and the answer is absurd.
+  Our calculation: 0.1 mm paper, L = (π t / 6)(2^n + 4)(2^n − 1) with n = 42 → about 1.0 × 10^21 m ≈ 107,000 light-years.
+# fact-check pass (2026-12-07): every number below traced to a source or our own arithmetic
+facts:
+  - claim: "0.1 mm × 2^42 ≈ 439,805 km"
+    check: own arithmetic
+  - claim: "Moon average distance 384,400 km"
+    source: NASA Moon facts
+  - claim: "Gallivan 12 folds, 2001/2002 record, ~4,000 ft tissue"
+    source: Guinness World Records
+  - claim: "L = π t/6 (2^n+4)(2^n−1), single direction"
+    source: Wolfram MathWorld
+  - claim: "7 folds need ~88 cm of 0.1 mm paper; 12 folds need ~880 m"
+    check: own arithmetic with the formula
+  - claim: "Milky Way about 100,000 light-years across"
+    source: NASA Science
+sources:
+  - title: "NASA Science — Moon facts (average distance 384,400 km)"
+    url: https://science.nasa.gov/moon/facts/
+  - title: "Guinness World Records — Most times to fold a piece of paper (Britney Gallivan, 12)"
+    url: https://www.guinnessworldrecords.com/news/2025/10/how-many-times-can-you-actually-fold-a-piece-of-paper-student-busts-myth
+  - title: "Wolfram MathWorld — Folding (Gallivan's loss function)"
+    url: https://mathworld.wolfram.com/Folding.html
+  - title: "NASA Science — How big is our galaxy?"
+    url: https://science.nasa.gov/universe/stories/quick-reads/how-big-is-our-galaxy-the-milky-way/
+beats:
+  - id: hook
+    say: "Fold paper forty-two times and the stack reaches the Moon. That part is true. The problem is the paper."
+  - id: doubling
+    say: "A sheet is a tenth of a millimeter, and each fold doubles it. Ten folds: ten centimeters. Twenty: a hundred meters. Thirty: a hundred kilometers. Forty-two: four hundred forty thousand. The Moon is three eighty-four."
+  - id: curve
+    say: "So why do you get stuck at seven? Every fold wraps around a curve, and the curve eats paper."
+  - id: formula
+    say: "In 2001, a student named Britney Gallivan worked out how much. Each fold needs about four times more paper. Seven folds need almost a meter. Twelve need nearly a kilometer."
+  - id: calc
+    say: "I ran her formula for forty-two folds. You need a strip about a hundred seven thousand light-years long."
+  - id: twist
+    say: "Our galaxy is about a hundred thousand across. The stack reaches the Moon. The paper doesn't fit in the Milky Way."
+    pad: 0.8

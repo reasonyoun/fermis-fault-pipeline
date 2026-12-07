@@ -1,0 +1,53 @@
+name: render-episode
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "episode folder, e.g. episodes/s001-paper-fold"
+        required: true
+  push:
+    paths: ["episodes/**/episode.yaml", "episodes/**/scene.py"]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - name: System deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libpango1.0-dev libcairo2-dev pkg-config fonts-inter espeak-ng
+      - run: pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/fermis-fault
+            ~/.cache/huggingface
+          key: models-v1
+      - name: Which episodes
+        id: eps
+        run: |
+          if [ -n "${{ github.event.inputs.episode }}" ]; then
+            echo "list=${{ github.event.inputs.episode }}" >> $GITHUB_OUTPUT
+          else
+            echo "list=$(git diff --name-only HEAD~1 HEAD -- episodes | cut -d/ -f1-2 | sort -u | tr '\n' ' ')" >> $GITHUB_OUTPUT
+          fi
+      - name: Produce
+        env:
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          for ep in ${{ steps.eps.outputs.list }}; do
+            [ -f "$ep/episode.yaml" ] && python -m ff.produce "$ep"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: episodes-${{ github.run_number }}
+          path: |
+            episodes/*/out/*.mp4
+            episodes/*/out/*.srt
+            episodes/*/out/description.txt
+          retention-days: 30

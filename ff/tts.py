@@ -1,0 +1,94 @@
+"""Swappable narration.
+
+Every provider takes plain text and writes a mono 24 kHz WAV. Change the
+narrator by editing config/channel.yaml -> tts.provider; nothing else changes.
+
+  piper        free, local, placeholder voice (default until the cloned voice is ready)
+  google_chirp Google Cloud TTS Chirp 3 HD (GOOGLE_TTS_API_KEY)
+  elevenlabs   user's cloned voice (ELEVENLABS_API_KEY + tts.elevenlabs.voice_id)
+  espeak       robotic, offline; only for testing the pipeline
+"""
+from __future__ import annotations
+
+import base64
+import os
+import subprocess
+import tempfile
+from pathlib import Path
+
+import requests
+
+CACHE = Path(os.environ.get("FF_CACHE", Path.home() / ".cache" / "fermis-fault"))
+
+
+def _to_wav24k(src: Path, dst: Path) -> None:
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-ac", "1", "-ar", "24000", str(dst)], check=True)
+
+
+def _piper(text: str, out: Path, cfg: dict) -> None:
+    voice = cfg["voice"]
+    vdir = CACHE / "piper"
+    vdir.mkdir(parents=True, exist_ok=True)
+    model = vdir / f"{voice}.onnx"
+    if not model.exists():
+        lang, name, q = voice.split("-")
+        base = f"https://huggingface.co/rhasspy/piper-voices/resolve/main/{lang.split('_')[0]}/{lang}/{name}/{q}/{voice}"
+        for ext in (".onnx", ".onnx.json"):
+            r = requests.get(base + ext, timeout=120)
+            r.raise_for_status()
+            (vdir / f"{voice}{ext}").write_bytes(r.content)
+    with tempfile.TemporaryDirectory() as td:
+        raw = Path(td) / "raw.wav"
+        subprocess.run(["python", "-m", "piper", "-m", str(model), "-f", str(raw),
+                        "--length-scale", str(cfg.get("length_scale", 1.0))],
+                       input=text.encode(), check=True)
+        _to_wav24k(raw, out)
+
+
+def _google(text: str, out: Path, cfg: dict) -> None:
+    key = os.environ["GOOGLE_TTS_API_KEY"]
+    voice = cfg["voice"]
+    r = requests.post(f"https://texttospeech.googleapis.com/v1/text:synthesize?key={key}", json={
+        "input": {"text": text},
+        "voice": {"languageCode": "-".join(voice.split("-")[:2]), "name": voice},
+        "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": 24000},
+    }, timeout=120)
+    r.raise_for_status()
+    with tempfile.TemporaryDirectory() as td:
+        raw = Path(td) / "raw.wav"
+        raw.write_bytes(base64.b64decode(r.json()["audioContent"]))
+        _to_wav24k(raw, out)
+
+
+def _elevenlabs(text: str, out: Path, cfg: dict) -> None:
+    if not cfg.get("voice_id"):
+        raise RuntimeError("tts.elevenlabs.voice_id is empty — cloned voice not configured yet")
+    r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{cfg['voice_id']}",
+                      headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"], "accept": "audio/mpeg"},
+                      json={"text": text, "model_id": cfg.get("model_id", "eleven_multilingual_v2")}, timeout=180)
+    r.raise_for_status()
+    with tempfile.TemporaryDirectory() as td:
+        raw = Path(td) / "raw.mp3"
+        raw.write_bytes(r.content)
+        _to_wav24k(raw, out)
+
+
+def _espeak(text: str, out: Path, cfg: dict) -> None:
+    with tempfile.TemporaryDirectory() as td:
+        raw = Path(td) / "raw.wav"
+        subprocess.run(["espeak-ng", "-v", "en-us", "-s", "165", "-w", str(raw), text], check=True)
+        _to_wav24k(raw, out)
+
+
+PROVIDERS = {"piper": _piper, "google_chirp": _google, "elevenlabs": _elevenlabs, "espeak": _espeak}
+
+
+def synth(text: str, out: Path, tts_cfg: dict, provider: str | None = None) -> None:
+    p = provider or os.environ.get("FF_TTS") or tts_cfg["provider"]
+    PROVIDERS[p](text, out, tts_cfg.get(p, {}))
+
+
+def duration(wav: Path) -> float:
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(wav)],
+                       capture_output=True, text=True, check=True)
+    return float(r.stdout.strip())

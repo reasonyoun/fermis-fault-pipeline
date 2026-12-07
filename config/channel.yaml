@@ -1,0 +1,55 @@
+channel: "Fermi's Fault"
+language: en
+
+# --- Voice -------------------------------------------------------------
+# Swap the narrator by changing `provider` only. Everything downstream
+# (timing, captions, render) reads the produced WAV files, not the provider.
+tts:
+  provider: piper            # piper (free, placeholder) | google_chirp | elevenlabs | espeak (local test only)
+  piper:
+    voice: en_US-ryan-high   # downloaded from rhasspy/piper-voices on first run
+    length_scale: 0.95       # <1 = faster speech
+  google_chirp:
+    voice: en-US-Chirp3-HD-Charon   # needs GOOGLE_TTS_API_KEY secret (free tier, billing account required)
+  elevenlabs:
+    voice_id: ""             # user's cloned voice ID goes here once ready (ELEVENLABS_API_KEY secret)
+    model_id: eleven_multilingual_v2
+
+# --- Formats -----------------------------------------------------------
+formats:
+  short: {width: 1080, height: 1920, fps: 30, max_seconds: 59}
+  long:  {width: 1920, height: 1080, fps: 30, max_seconds: 900}
+
+captions:
+  whisper_model: base.en
+  max_words_per_line: 3
+
+# --- Topic discovery ---------------------------------------------------
+discovery:
+  reddit_subs: [askscience, NoStupidQuestions, explainlikeimfive, AskPhysics, askengineers]
+  autocomplete_seeds:
+    - "why does"
+    - "why do"
+    - "how much energy"
+    - "how long would it take"
+    - "how many people"
+    - "what happens if"
+    - "is it possible to"
+    - "how hot"
+    - "how fast"
+    - "how heavy"
+    - "how far"
+  min_score: 0.0
+  dedup_jaccard: 0.5
+
+# Same-day rules for Shorts (user rule 2026-12-07)
+schedule:
+  shorts_per_day: 3
+  max_what_if_per_day: 1
+  distinct_field_per_day: true
+  distinct_format_per_day: true
+
+# Script generation (only when ANTHROPIC_API_KEY secret is set — paid, needs user approval)
+script:
+  model: claude-opus-5-5
+  min_sources: 3
