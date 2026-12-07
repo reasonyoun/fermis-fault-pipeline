@@ -1,0 +1,115 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter Black,76,&H00FFFFFF,&H0000E6FF,&H2A2A1A10,&H00000000,-1,0,0,0,100,100,1,0,3,21,0,2,60,60,422,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.26,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}LEO{\c&H00FFFFFF&} CAN'T REACT
+Dialogue: 0,0:00:00.26,0:00:00.63,Cap,,0,0,0,,LEO {\c&H0020B0FF&}CAN'T{\c&H00FFFFFF&} REACT
+Dialogue: 0,0:00:00.63,0:00:01.00,Cap,,0,0,0,,LEO CAN'T {\c&H0020B0FF&}REACT{\c&H00FFFFFF&}
+Dialogue: 0,0:00:01.00,0:00:01.26,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}ANY{\c&H00FFFFFF&} FASTER.
+Dialogue: 0,0:00:01.26,0:00:01.73,Cap,,0,0,0,,ANY {\c&H0020B0FF&}FASTER.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:01.73,0:00:01.94,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}SO{\c&H00FFFFFF&} HE CHANGED
+Dialogue: 0,0:00:01.94,0:00:02.15,Cap,,0,0,0,,SO {\c&H0020B0FF&}HE{\c&H00FFFFFF&} CHANGED
+Dialogue: 0,0:00:02.15,0:00:02.63,Cap,,0,0,0,,SO HE {\c&H0020B0FF&}CHANGED{\c&H00FFFFFF&}
+Dialogue: 0,0:00:02.63,0:00:02.89,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}ONE{\c&H00FFFFFF&} OTHER THING,
+Dialogue: 0,0:00:02.89,0:00:03.26,Cap,,0,0,0,,ONE {\c&H0020B0FF&}OTHER{\c&H00FFFFFF&} THING,
+Dialogue: 0,0:00:03.26,0:00:03.68,Cap,,0,0,0,,ONE OTHER {\c&H0020B0FF&}THING,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:03.68,0:00:03.94,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}AND{\c&H00FFFFFF&} A HUNDRED
+Dialogue: 0,0:00:03.94,0:00:04.10,Cap,,0,0,0,,AND {\c&H0020B0FF&}A{\c&H00FFFFFF&} HUNDRED
+Dialogue: 0,0:00:04.10,0:00:04.57,Cap,,0,0,0,,AND A {\c&H0020B0FF&}HUNDRED{\c&H00FFFFFF&}
+Dialogue: 0,0:00:04.57,0:00:04.83,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}AND{\c&H00FFFFFF&} FORTY-FIVE STOPPED
+Dialogue: 0,0:00:04.83,0:00:05.46,Cap,,0,0,0,,AND {\c&H0020B0FF&}FORTY-FIVE{\c&H00FFFFFF&} STOPPED
+Dialogue: 0,0:00:05.46,0:00:05.94,Cap,,0,0,0,,AND FORTY-FIVE {\c&H0020B0FF&}STOPPED{\c&H00FFFFFF&}
+Dialogue: 0,0:00:05.94,0:00:06.25,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}CARS{\c&H00FFFFFF&} BECAME ZERO.
+Dialogue: 0,0:00:06.25,0:00:06.67,Cap,,0,0,0,,CARS {\c&H0020B0FF&}BECAME{\c&H00FFFFFF&} ZERO.
+Dialogue: 0,0:00:06.67,0:00:07.39,Cap,,0,0,0,,CARS BECAME {\c&H0020B0FF&}ZERO.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:07.39,0:00:07.76,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}SAME{\c&H00FFFFFF&} BRAKE TAP.
+Dialogue: 0,0:00:07.76,0:00:08.20,Cap,,0,0,0,,SAME {\c&H0020B0FF&}BRAKE{\c&H00FFFFFF&} TAP.
+Dialogue: 0,0:00:08.20,0:00:08.57,Cap,,0,0,0,,SAME BRAKE {\c&H0020B0FF&}TAP.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:08.57,0:00:08.95,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}SAME{\c&H00FFFFFF&} SLOW HUMAN
+Dialogue: 0,0:00:08.95,0:00:09.32,Cap,,0,0,0,,SAME {\c&H0020B0FF&}SLOW{\c&H00FFFFFF&} HUMAN
+Dialogue: 0,0:00:09.32,0:00:09.76,Cap,,0,0,0,,SAME SLOW {\c&H0020B0FF&}HUMAN{\c&H00FFFFFF&}
+Dialogue: 0,0:00:09.76,0:00:10.20,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}FEET.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:10.20,0:00:10.44,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}ON{\c&H00FFFFFF&} THE LEFT,
+Dialogue: 0,0:00:10.44,0:00:10.76,Cap,,0,0,0,,ON {\c&H0020B0FF&}THE{\c&H00FFFFFF&} LEFT,
+Dialogue: 0,0:00:10.76,0:00:11.19,Cap,,0,0,0,,ON THE {\c&H0020B0FF&}LEFT,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:11.19,0:00:11.50,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}LEO{\c&H00FFFFFF&} FOLLOWS ONE
+Dialogue: 0,0:00:11.50,0:00:12.07,Cap,,0,0,0,,LEO {\c&H0020B0FF&}FOLLOWS{\c&H00FFFFFF&} ONE
+Dialogue: 0,0:00:12.07,0:00:12.38,Cap,,0,0,0,,LEO FOLLOWS {\c&H0020B0FF&}ONE{\c&H00FFFFFF&}
+Dialogue: 0,0:00:12.38,0:00:12.69,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}AND{\c&H00FFFFFF&} A HALF
+Dialogue: 0,0:00:12.69,0:00:12.88,Cap,,0,0,0,,AND {\c&H0020B0FF&}A{\c&H00FFFFFF&} HALF
+Dialogue: 0,0:00:12.88,0:00:13.25,Cap,,0,0,0,,AND A {\c&H0020B0FF&}HALF{\c&H00FFFFFF&}
+Dialogue: 0,0:00:13.25,0:00:13.81,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}SECONDS{\c&H00FFFFFF&} BEHIND.
+Dialogue: 0,0:00:13.81,0:00:14.37,Cap,,0,0,0,,SECONDS {\c&H0020B0FF&}BEHIND.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:14.37,0:00:14.68,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}THE{\c&H00FFFFFF&} RED WAVE
+Dialogue: 0,0:00:14.68,0:00:15.00,Cap,,0,0,0,,THE {\c&H0020B0FF&}RED{\c&H00FFFFFF&} WAVE
+Dialogue: 0,0:00:15.00,0:00:15.37,Cap,,0,0,0,,THE RED {\c&H0020B0FF&}WAVE{\c&H00FFFFFF&}
+Dialogue: 0,0:00:15.37,0:00:15.87,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}GROWS,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:15.87,0:00:16.18,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}AND{\c&H00FFFFFF&} CARS STOP.
+Dialogue: 0,0:00:16.18,0:00:16.55,Cap,,0,0,0,,AND {\c&H0020B0FF&}CARS{\c&H00FFFFFF&} STOP.
+Dialogue: 0,0:00:16.55,0:00:17.29,Cap,,0,0,0,,AND CARS {\c&H0020B0FF&}STOP.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:17.29,0:00:17.54,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}ON{\c&H00FFFFFF&} THE RIGHT,
+Dialogue: 0,0:00:17.54,0:00:17.84,Cap,,0,0,0,,ON {\c&H0020B0FF&}THE{\c&H00FFFFFF&} RIGHT,
+Dialogue: 0,0:00:17.84,0:00:18.33,Cap,,0,0,0,,ON THE {\c&H0020B0FF&}RIGHT,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:18.33,0:00:18.58,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}HE{\c&H00FFFFFF&} LEAVES THREE
+Dialogue: 0,0:00:18.58,0:00:19.07,Cap,,0,0,0,,HE {\c&H0020B0FF&}LEAVES{\c&H00FFFFFF&} THREE
+Dialogue: 0,0:00:19.07,0:00:19.50,Cap,,0,0,0,,HE LEAVES {\c&H0020B0FF&}THREE{\c&H00FFFFFF&}
+Dialogue: 0,0:00:19.50,0:00:20.11,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}SECONDS.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:20.11,0:00:20.42,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}THE{\c&H00FFFFFF&} WAVE FADES
+Dialogue: 0,0:00:20.42,0:00:20.79,Cap,,0,0,0,,THE {\c&H0020B0FF&}WAVE{\c&H00FFFFFF&} FADES
+Dialogue: 0,0:00:20.79,0:00:21.22,Cap,,0,0,0,,THE WAVE {\c&H0020B0FF&}FADES{\c&H00FFFFFF&}
+Dialogue: 0,0:00:21.22,0:00:21.71,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}BEFORE{\c&H00FFFFFF&} IT STARTS.
+Dialogue: 0,0:00:21.71,0:00:21.96,Cap,,0,0,0,,BEFORE {\c&H0020B0FF&}IT{\c&H00FFFFFF&} STARTS.
+Dialogue: 0,0:00:21.96,0:00:22.51,Cap,,0,0,0,,BEFORE IT {\c&H0020B0FF&}STARTS.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:22.51,0:00:23.00,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}NOBODY{\c&H00FFFFFF&} STOPS.
+Dialogue: 0,0:00:23.00,0:00:23.79,Cap,,0,0,0,,NOBODY {\c&H0020B0FF&}STOPS.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:23.79,0:00:24.11,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}THAT{\c&H00FFFFFF&} IS OUR
+Dialogue: 0,0:00:24.11,0:00:24.32,Cap,,0,0,0,,THAT {\c&H0020B0FF&}IS{\c&H00FFFFFF&} OUR
+Dialogue: 0,0:00:24.32,0:00:24.58,Cap,,0,0,0,,THAT IS {\c&H0020B0FF&}OUR{\c&H00FFFFFF&}
+Dialogue: 0,0:00:24.58,0:00:24.85,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}TOY{\c&H00FFFFFF&} MODEL,
+Dialogue: 0,0:00:24.85,0:00:25.27,Cap,,0,0,0,,TOY {\c&H0020B0FF&}MODEL,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:25.27,0:00:25.53,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}NOT{\c&H00FFFFFF&} A HIGHWAY
+Dialogue: 0,0:00:25.53,0:00:25.69,Cap,,0,0,0,,NOT {\c&H0020B0FF&}A{\c&H00FFFFFF&} HIGHWAY
+Dialogue: 0,0:00:25.69,0:00:26.16,Cap,,0,0,0,,NOT A {\c&H0020B0FF&}HIGHWAY{\c&H00FFFFFF&}
+Dialogue: 0,0:00:26.16,0:00:26.74,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}FORECAST.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:26.74,0:00:27.01,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}BUT{\c&H00FFFFFF&} IT POINTS
+Dialogue: 0,0:00:27.01,0:00:27.22,Cap,,0,0,0,,BUT {\c&H0020B0FF&}IT{\c&H00FFFFFF&} POINTS
+Dialogue: 0,0:00:27.22,0:00:27.64,Cap,,0,0,0,,BUT IT {\c&H0020B0FF&}POINTS{\c&H00FFFFFF&}
+Dialogue: 0,0:00:27.64,0:00:27.85,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}AT{\c&H00FFFFFF&} A SIMPLE
+Dialogue: 0,0:00:27.85,0:00:28.01,Cap,,0,0,0,,AT {\c&H0020B0FF&}A{\c&H00FFFFFF&} SIMPLE
+Dialogue: 0,0:00:28.01,0:00:28.43,Cap,,0,0,0,,AT A {\c&H0020B0FF&}SIMPLE{\c&H00FFFFFF&}
+Dialogue: 0,0:00:28.43,0:00:28.80,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}IDEA:{\c&H00FFFFFF&}
+Dialogue: 0,0:00:28.80,0:00:28.96,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}A{\c&H00FFFFFF&} BIGGER CUSHION
+Dialogue: 0,0:00:28.96,0:00:29.38,Cap,,0,0,0,,A {\c&H0020B0FF&}BIGGER{\c&H00FFFFFF&} CUSHION
+Dialogue: 0,0:00:29.38,0:00:29.86,Cap,,0,0,0,,A BIGGER {\c&H0020B0FF&}CUSHION{\c&H00FFFFFF&}
+Dialogue: 0,0:00:29.86,0:00:30.23,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}BEATS{\c&H00FFFFFF&} QUICKER FEET.
+Dialogue: 0,0:00:30.23,0:00:30.70,Cap,,0,0,0,,BEATS {\c&H0020B0FF&}QUICKER{\c&H00FFFFFF&} FEET.
+Dialogue: 0,0:00:30.70,0:00:31.37,Cap,,0,0,0,,BEATS QUICKER {\c&H0020B0FF&}FEET.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:31.37,0:00:31.75,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}COUNT{\c&H00FFFFFF&} IT NEXT
+Dialogue: 0,0:00:31.75,0:00:31.96,Cap,,0,0,0,,COUNT {\c&H0020B0FF&}IT{\c&H00FFFFFF&} NEXT
+Dialogue: 0,0:00:31.96,0:00:32.29,Cap,,0,0,0,,COUNT IT {\c&H0020B0FF&}NEXT{\c&H00FFFFFF&}
+Dialogue: 0,0:00:32.29,0:00:32.61,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}TIME{\c&H00FFFFFF&} YOU'RE IN
+Dialogue: 0,0:00:32.61,0:00:33.04,Cap,,0,0,0,,TIME {\c&H0020B0FF&}YOU'RE{\c&H00FFFFFF&} IN
+Dialogue: 0,0:00:33.04,0:00:33.26,Cap,,0,0,0,,TIME YOU'RE {\c&H0020B0FF&}IN{\c&H00FFFFFF&}
+Dialogue: 0,0:00:33.26,0:00:33.53,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}THE{\c&H00FFFFFF&} CAR.
+Dialogue: 0,0:00:33.53,0:00:33.85,Cap,,0,0,0,,THE {\c&H0020B0FF&}CAR.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:33.85,0:00:34.17,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}ONE,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:34.17,0:00:34.50,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}TWO,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:34.50,0:00:34.93,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}THREE.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:34.93,0:00:35.14,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}IF{\c&H00FFFFFF&} YOU GET
+Dialogue: 0,0:00:35.14,0:00:35.41,Cap,,0,0,0,,IF {\c&H0020B0FF&}YOU{\c&H00FFFFFF&} GET
+Dialogue: 0,0:00:35.41,0:00:35.68,Cap,,0,0,0,,IF YOU {\c&H0020B0FF&}GET{\c&H00FFFFFF&}
+Dialogue: 0,0:00:35.68,0:00:35.90,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}TO{\c&H00FFFFFF&} THREE,
+Dialogue: 0,0:00:35.90,0:00:36.33,Cap,,0,0,0,,TO {\c&H0020B0FF&}THREE,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:36.33,0:00:36.60,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}THE{\c&H00FFFFFF&} WAVE DIES
+Dialogue: 0,0:00:36.60,0:00:36.92,Cap,,0,0,0,,THE {\c&H0020B0FF&}WAVE{\c&H00FFFFFF&} DIES
+Dialogue: 0,0:00:36.92,0:00:37.24,Cap,,0,0,0,,THE WAVE {\c&H0020B0FF&}DIES{\c&H00FFFFFF&}
+Dialogue: 0,0:00:37.24,0:00:37.57,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}WITH{\c&H00FFFFFF&} YOU.
+Dialogue: 0,0:00:37.57,0:00:38.04,Cap,,0,0,0,,WITH {\c&H0020B0FF&}YOU.{\c&H00FFFFFF&}

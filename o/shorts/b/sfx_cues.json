@@ -1,0 +1,51 @@
+[
+ {
+  "kind": "pop",
+  "start": 4.1,
+  "event": 4.098,
+  "why": "number 'hundred'",
+  "sound": "Pop 2"
+ },
+ {
+  "kind": "whoosh",
+  "start": 6.982,
+  "event": 7.39,
+  "why": "cut",
+  "sound": "Deep Whoosh #1"
+ },
+ {
+  "kind": "whoosh",
+  "start": 17.041,
+  "event": 17.29,
+  "why": "cut",
+  "sound": "Swosh swoosh whoosh air sound, free, high quality"
+ },
+ {
+  "kind": "pop",
+  "start": 19.067,
+  "event": 19.07,
+  "why": "number 'three'",
+  "sound": "Pop 2"
+ },
+ {
+  "kind": "whoosh",
+  "start": 23.382,
+  "event": 23.79,
+  "why": "cut",
+  "sound": "Deep Whoosh #1"
+ },
+ {
+  "kind": "whoosh",
+  "start": 31.121,
+  "event": 31.37,
+  "why": "cut",
+  "sound": "Swosh swoosh whoosh air sound, free, high quality"
+ },
+ {
+  "kind": "pop",
+  "start": 34.167,
+  "event": 34.172,
+  "why": "number 'two,'",
+  "sound": "Pop 2"
+ }
+]

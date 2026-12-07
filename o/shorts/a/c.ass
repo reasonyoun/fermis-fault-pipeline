@@ -1,0 +1,133 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter Black,76,&H00FFFFFF,&H0000E6FF,&H2A2A1A10,&H00000000,-1,0,0,0,100,100,1,0,3,21,0,2,60,60,422,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.29,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}THE{\c&H00FFFFFF&} CARS ARE
+Dialogue: 0,0:00:00.29,0:00:00.63,Cap,,0,0,0,,THE {\c&H0020B0FF&}CARS{\c&H00FFFFFF&} ARE
+Dialogue: 0,0:00:00.63,0:00:00.92,Cap,,0,0,0,,THE CARS {\c&H0020B0FF&}ARE{\c&H00FFFFFF&}
+Dialogue: 0,0:00:00.92,0:00:01.32,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}GOING{\c&H00FFFFFF&} FORWARD.
+Dialogue: 0,0:00:01.32,0:00:01.89,Cap,,0,0,0,,GOING {\c&H0020B0FF&}FORWARD.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:01.89,0:00:02.18,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}THE{\c&H00FFFFFF&} TRAFFIC JAM
+Dialogue: 0,0:00:02.18,0:00:02.69,Cap,,0,0,0,,THE {\c&H0020B0FF&}TRAFFIC{\c&H00FFFFFF&} JAM
+Dialogue: 0,0:00:02.69,0:00:02.98,Cap,,0,0,0,,THE TRAFFIC {\c&H0020B0FF&}JAM{\c&H00FFFFFF&}
+Dialogue: 0,0:00:02.98,0:00:03.21,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}IS{\c&H00FFFFFF&} GOING BACKWARD.
+Dialogue: 0,0:00:03.21,0:00:03.61,Cap,,0,0,0,,IS {\c&H0020B0FF&}GOING{\c&H00FFFFFF&} BACKWARD.
+Dialogue: 0,0:00:03.61,0:00:04.59,Cap,,0,0,0,,IS GOING {\c&H0020B0FF&}BACKWARD.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:04.59,0:00:04.97,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}THINK{\c&H00FFFFFF&} OF A
+Dialogue: 0,0:00:04.97,0:00:05.18,Cap,,0,0,0,,THINK {\c&H0020B0FF&}OF{\c&H00FFFFFF&} A
+Dialogue: 0,0:00:05.18,0:00:05.35,Cap,,0,0,0,,THINK OF {\c&H0020B0FF&}A{\c&H00FFFFFF&}
+Dialogue: 0,0:00:05.35,0:00:05.67,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}WAVE{\c&H00FFFFFF&} AT A
+Dialogue: 0,0:00:05.67,0:00:05.89,Cap,,0,0,0,,WAVE {\c&H0020B0FF&}AT{\c&H00FFFFFF&} A
+Dialogue: 0,0:00:05.89,0:00:06.05,Cap,,0,0,0,,WAVE AT {\c&H0020B0FF&}A{\c&H00FFFFFF&}
+Dialogue: 0,0:00:06.05,0:00:06.59,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}STADIUM.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:06.59,0:00:07.02,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}NOBODY{\c&H00FFFFFF&} RUNS AROUND
+Dialogue: 0,0:00:07.02,0:00:07.35,Cap,,0,0,0,,NOBODY {\c&H0020B0FF&}RUNS{\c&H00FFFFFF&} AROUND
+Dialogue: 0,0:00:07.35,0:00:07.78,Cap,,0,0,0,,NOBODY RUNS {\c&H0020B0FF&}AROUND{\c&H00FFFFFF&}
+Dialogue: 0,0:00:07.78,0:00:08.05,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}THE{\c&H00FFFFFF&} STADIUM,
+Dialogue: 0,0:00:08.05,0:00:08.59,Cap,,0,0,0,,THE {\c&H0020B0FF&}STADIUM,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:08.59,0:00:08.86,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}BUT{\c&H00FFFFFF&} THE WAVE
+Dialogue: 0,0:00:08.86,0:00:09.13,Cap,,0,0,0,,BUT {\c&H0020B0FF&}THE{\c&H00FFFFFF&} WAVE
+Dialogue: 0,0:00:09.13,0:00:09.45,Cap,,0,0,0,,BUT THE {\c&H0020B0FF&}WAVE{\c&H00FFFFFF&}
+Dialogue: 0,0:00:09.45,0:00:10.13,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}DOES.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:10.13,0:00:10.28,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}A{\c&H00FFFFFF&} JAM WORKS
+Dialogue: 0,0:00:10.28,0:00:10.53,Cap,,0,0,0,,A {\c&H0020B0FF&}JAM{\c&H00FFFFFF&} WORKS
+Dialogue: 0,0:00:10.53,0:00:10.87,Cap,,0,0,0,,A JAM {\c&H0020B0FF&}WORKS{\c&H00FFFFFF&}
+Dialogue: 0,0:00:10.87,0:00:11.12,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}THE{\c&H00FFFFFF&} SAME WAY.
+Dialogue: 0,0:00:11.12,0:00:11.42,Cap,,0,0,0,,THE {\c&H0020B0FF&}SAME{\c&H00FFFFFF&} WAY.
+Dialogue: 0,0:00:11.42,0:00:11.72,Cap,,0,0,0,,THE SAME {\c&H0020B0FF&}WAY.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:11.72,0:00:12.02,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}CARS{\c&H00FFFFFF&} DRIVE INTO
+Dialogue: 0,0:00:12.02,0:00:12.36,Cap,,0,0,0,,CARS {\c&H0020B0FF&}DRIVE{\c&H00FFFFFF&} INTO
+Dialogue: 0,0:00:12.36,0:00:12.66,Cap,,0,0,0,,CARS DRIVE {\c&H0020B0FF&}INTO{\c&H00FFFFFF&}
+Dialogue: 0,0:00:12.66,0:00:12.91,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}THE{\c&H00FFFFFF&} BACK OF
+Dialogue: 0,0:00:12.91,0:00:13.21,Cap,,0,0,0,,THE {\c&H0020B0FF&}BACK{\c&H00FFFFFF&} OF
+Dialogue: 0,0:00:13.21,0:00:13.41,Cap,,0,0,0,,THE BACK {\c&H0020B0FF&}OF{\c&H00FFFFFF&}
+Dialogue: 0,0:00:13.41,0:00:13.65,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}IT,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:13.65,0:00:13.95,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}STOP{\c&H00FFFFFF&} FOR A
+Dialogue: 0,0:00:13.95,0:00:14.20,Cap,,0,0,0,,STOP {\c&H0020B0FF&}FOR{\c&H00FFFFFF&} A
+Dialogue: 0,0:00:14.20,0:00:14.35,Cap,,0,0,0,,STOP FOR {\c&H0020B0FF&}A{\c&H00FFFFFF&}
+Dialogue: 0,0:00:14.35,0:00:14.80,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}MOMENT,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:14.80,0:00:15.09,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}THEN{\c&H00FFFFFF&} DRIVE OUT
+Dialogue: 0,0:00:15.09,0:00:15.44,Cap,,0,0,0,,THEN {\c&H0020B0FF&}DRIVE{\c&H00FFFFFF&} OUT
+Dialogue: 0,0:00:15.44,0:00:15.69,Cap,,0,0,0,,THEN DRIVE {\c&H0020B0FF&}OUT{\c&H00FFFFFF&}
+Dialogue: 0,0:00:15.69,0:00:15.89,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}OF{\c&H00FFFFFF&} THE FRONT.
+Dialogue: 0,0:00:15.89,0:00:16.14,Cap,,0,0,0,,OF {\c&H0020B0FF&}THE{\c&H00FFFFFF&} FRONT.
+Dialogue: 0,0:00:16.14,0:00:16.53,Cap,,0,0,0,,OF THE {\c&H0020B0FF&}FRONT.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:16.53,0:00:16.73,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}SO{\c&H00FFFFFF&} THE JAM
+Dialogue: 0,0:00:16.73,0:00:16.98,Cap,,0,0,0,,SO {\c&H0020B0FF&}THE{\c&H00FFFFFF&} JAM
+Dialogue: 0,0:00:16.98,0:00:17.23,Cap,,0,0,0,,SO THE {\c&H0020B0FF&}JAM{\c&H00FFFFFF&}
+Dialogue: 0,0:00:17.23,0:00:17.63,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}ITSELF{\c&H00FFFFFF&} DRIFTS BACKWARD.
+Dialogue: 0,0:00:17.63,0:00:18.02,Cap,,0,0,0,,ITSELF {\c&H0020B0FF&}DRIFTS{\c&H00FFFFFF&} BACKWARD.
+Dialogue: 0,0:00:18.02,0:00:18.57,Cap,,0,0,0,,ITSELF DRIFTS {\c&H0020B0FF&}BACKWARD.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:18.57,0:00:18.77,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}IN{\c&H00FFFFFF&} OUR MODEL,
+Dialogue: 0,0:00:18.77,0:00:19.01,Cap,,0,0,0,,IN {\c&H0020B0FF&}OUR{\c&H00FFFFFF&} MODEL,
+Dialogue: 0,0:00:19.01,0:00:19.41,Cap,,0,0,0,,IN OUR {\c&H0020B0FF&}MODEL,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:19.41,0:00:19.76,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}ABOUT{\c&H00FFFFFF&} TWELVE MILES
+Dialogue: 0,0:00:19.76,0:00:20.16,Cap,,0,0,0,,ABOUT {\c&H0020B0FF&}TWELVE{\c&H00FFFFFF&} MILES
+Dialogue: 0,0:00:20.16,0:00:20.50,Cap,,0,0,0,,ABOUT TWELVE {\c&H0020B0FF&}MILES{\c&H00FFFFFF&}
+Dialogue: 0,0:00:20.50,0:00:20.70,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}AN{\c&H00FFFFFF&} HOUR.
+Dialogue: 0,0:00:20.70,0:00:21.35,Cap,,0,0,0,,AN {\c&H0020B0FF&}HOUR.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:21.35,0:00:21.56,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}IS{\c&H00FFFFFF&} THAT REAL?
+Dialogue: 0,0:00:21.56,0:00:21.88,Cap,,0,0,0,,IS {\c&H0020B0FF&}THAT{\c&H00FFFFFF&} REAL?
+Dialogue: 0,0:00:21.88,0:00:22.25,Cap,,0,0,0,,IS THAT {\c&H0020B0FF&}REAL?{\c&H00FFFFFF&}
+Dialogue: 0,0:00:22.25,0:00:22.46,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}IN{\c&H00FFFFFF&} JAPAN,
+Dialogue: 0,0:00:22.46,0:00:22.89,Cap,,0,0,0,,IN {\c&H0020B0FF&}JAPAN,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:22.89,0:00:23.10,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}IN{\c&H00FFFFFF&} TWO THOUSAND
+Dialogue: 0,0:00:23.10,0:00:23.36,Cap,,0,0,0,,IN {\c&H0020B0FF&}TWO{\c&H00FFFFFF&} THOUSAND
+Dialogue: 0,0:00:23.36,0:00:23.89,Cap,,0,0,0,,IN TWO {\c&H0020B0FF&}THOUSAND{\c&H00FFFFFF&}
+Dialogue: 0,0:00:23.89,0:00:24.32,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}EIGHT,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:24.32,0:00:24.96,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}SCIENTISTS{\c&H00FFFFFF&} PUT TWENTY-TWO
+Dialogue: 0,0:00:24.96,0:00:25.22,Cap,,0,0,0,,SCIENTISTS {\c&H0020B0FF&}PUT{\c&H00FFFFFF&} TWENTY-TWO
+Dialogue: 0,0:00:25.22,0:00:25.86,Cap,,0,0,0,,SCIENTISTS PUT {\c&H0020B0FF&}TWENTY-TWO{\c&H00FFFFFF&}
+Dialogue: 0,0:00:25.86,0:00:26.17,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}CARS{\c&H00FFFFFF&} ON A
+Dialogue: 0,0:00:26.17,0:00:26.39,Cap,,0,0,0,,CARS {\c&H0020B0FF&}ON{\c&H00FFFFFF&} A
+Dialogue: 0,0:00:26.39,0:00:26.55,Cap,,0,0,0,,CARS ON {\c&H0020B0FF&}A{\c&H00FFFFFF&}
+Dialogue: 0,0:00:26.55,0:00:27.02,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}CIRCLE.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:27.02,0:00:27.23,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}NO{\c&H00FFFFFF&} CRASH,
+Dialogue: 0,0:00:27.23,0:00:27.66,Cap,,0,0,0,,NO {\c&H0020B0FF&}CRASH,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:27.66,0:00:27.87,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}NO{\c&H00FFFFFF&} TRUCK,
+Dialogue: 0,0:00:27.87,0:00:28.30,Cap,,0,0,0,,NO {\c&H0020B0FF&}TRUCK,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:28.30,0:00:28.77,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}NOTHING{\c&H00FFFFFF&} ON THE
+Dialogue: 0,0:00:28.77,0:00:28.98,Cap,,0,0,0,,NOTHING {\c&H0020B0FF&}ON{\c&H00FFFFFF&} THE
+Dialogue: 0,0:00:28.98,0:00:29.25,Cap,,0,0,0,,NOTHING ON {\c&H0020B0FF&}THE{\c&H00FFFFFF&}
+Dialogue: 0,0:00:29.25,0:00:29.67,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}TRACK.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:29.67,0:00:29.83,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}A{\c&H00FFFFFF&} JAM SHOWED
+Dialogue: 0,0:00:29.83,0:00:30.10,Cap,,0,0,0,,A {\c&H0020B0FF&}JAM{\c&H00FFFFFF&} SHOWED
+Dialogue: 0,0:00:30.10,0:00:30.52,Cap,,0,0,0,,A JAM {\c&H0020B0FF&}SHOWED{\c&H00FFFFFF&}
+Dialogue: 0,0:00:30.52,0:00:30.73,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}UP{\c&H00FFFFFF&} ANYWAY,
+Dialogue: 0,0:00:30.73,0:00:31.21,Cap,,0,0,0,,UP {\c&H0020B0FF&}ANYWAY,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:31.21,0:00:31.48,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}AND{\c&H00FFFFFF&} IT CREPT
+Dialogue: 0,0:00:31.48,0:00:31.69,Cap,,0,0,0,,AND {\c&H0020B0FF&}IT{\c&H00FFFFFF&} CREPT
+Dialogue: 0,0:00:31.69,0:00:32.06,Cap,,0,0,0,,AND IT {\c&H0020B0FF&}CREPT{\c&H00FFFFFF&}
+Dialogue: 0,0:00:32.06,0:00:32.64,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}BACKWARD,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:32.64,0:00:33.07,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}AROUND{\c&H00FFFFFF&} TWENTY KILOMETERS
+Dialogue: 0,0:00:33.07,0:00:33.49,Cap,,0,0,0,,AROUND {\c&H0020B0FF&}TWENTY{\c&H00FFFFFF&} KILOMETERS
+Dialogue: 0,0:00:33.49,0:00:34.13,Cap,,0,0,0,,AROUND TWENTY {\c&H0020B0FF&}KILOMETERS{\c&H00FFFFFF&}
+Dialogue: 0,0:00:34.13,0:00:34.34,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}AN{\c&H00FFFFFF&} HOUR.
+Dialogue: 0,0:00:34.34,0:00:35.01,Cap,,0,0,0,,AN {\c&H0020B0FF&}HOUR.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:35.01,0:00:35.23,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}SO{\c&H00FFFFFF&} IF YOU'RE
+Dialogue: 0,0:00:35.23,0:00:35.45,Cap,,0,0,0,,SO {\c&H0020B0FF&}IF{\c&H00FFFFFF&} YOU'RE
+Dialogue: 0,0:00:35.45,0:00:35.89,Cap,,0,0,0,,SO IF {\c&H0020B0FF&}YOU'RE{\c&H00FFFFFF&}
+Dialogue: 0,0:00:35.89,0:00:36.28,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}STUCK{\c&H00FFFFFF&} AND THE
+Dialogue: 0,0:00:36.28,0:00:36.55,Cap,,0,0,0,,STUCK {\c&H0020B0FF&}AND{\c&H00FFFFFF&} THE
+Dialogue: 0,0:00:36.55,0:00:36.83,Cap,,0,0,0,,STUCK AND {\c&H0020B0FF&}THE{\c&H00FFFFFF&}
+Dialogue: 0,0:00:36.83,0:00:37.16,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}ROAD{\c&H00FFFFFF&} AHEAD IS
+Dialogue: 0,0:00:37.16,0:00:37.55,Cap,,0,0,0,,ROAD {\c&H0020B0FF&}AHEAD{\c&H00FFFFFF&} IS
+Dialogue: 0,0:00:37.55,0:00:37.77,Cap,,0,0,0,,ROAD AHEAD {\c&H0020B0FF&}IS{\c&H00FFFFFF&}
+Dialogue: 0,0:00:37.77,0:00:38.21,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}EMPTY,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:38.21,0:00:38.65,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}YOU'RE{\c&H00FFFFFF&} NOT IN
+Dialogue: 0,0:00:38.65,0:00:38.92,Cap,,0,0,0,,YOU'RE {\c&H0020B0FF&}NOT{\c&H00FFFFFF&} IN
+Dialogue: 0,0:00:38.92,0:00:39.15,Cap,,0,0,0,,YOU'RE NOT {\c&H0020B0FF&}IN{\c&H00FFFFFF&}
+Dialogue: 0,0:00:39.15,0:00:39.31,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}A{\c&H00FFFFFF&} LINE.
+Dialogue: 0,0:00:39.31,0:00:39.70,Cap,,0,0,0,,A {\c&H0020B0FF&}LINE.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:39.70,0:00:40.14,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}YOU'RE{\c&H00FFFFFF&} INSIDE A
+Dialogue: 0,0:00:40.14,0:00:40.58,Cap,,0,0,0,,YOU'RE {\c&H0020B0FF&}INSIDE{\c&H00FFFFFF&} A
+Dialogue: 0,0:00:40.58,0:00:40.74,Cap,,0,0,0,,YOU'RE INSIDE {\c&H0020B0FF&}A{\c&H00FFFFFF&}
+Dialogue: 0,0:00:40.74,0:00:41.28,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}WAVE.{\c&H00FFFFFF&}

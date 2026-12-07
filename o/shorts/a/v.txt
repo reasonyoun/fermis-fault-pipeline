@@ -1,0 +1,5 @@
+file '/home/runner/work/fermis-fault-pipeline/fermis-fault-pipeline/sh/a/a_hook.mp4'
+file '/home/runner/work/fermis-fault-pipeline/fermis-fault-pipeline/sh/a/a_1.mp4'
+file '/home/runner/work/fermis-fault-pipeline/fermis-fault-pipeline/sh/a/a_2.mp4'
+file '/home/runner/work/fermis-fault-pipeline/fermis-fault-pipeline/sh/a/a_3.mp4'
+file '/home/runner/work/fermis-fault-pipeline/fermis-fault-pipeline/sh/a/a_end.mp4'

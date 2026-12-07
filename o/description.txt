@@ -1,0 +1,45 @@
+Mia Tapped Her Brakes Once. 100 Cars Stopped.
+
+Mia taps her brakes once. Two minutes later and two miles back, 100 cars are sitting still. Nobody crashed. So what stopped them?
+
+We built a small traffic model (150 cars, drivers who react 1 second late) and tested the same brake tap with different reaction times and different following gaps, then checked it against a real experiment where 22 cars made a jam out of nothing.
+
+Our model is a simplified toy, not a highway forecast. Its numbers (145 stops, ~12 mph backward wave, 0 stops with a 3-second gap) are ours; the real-world numbers below are from the sources.
+
+Chapters
+0:00 One tap, 100 stops
+0:30 Was it a crash?
+1:30 The lunch-line jam
+2:15 The late foot
+3:15 Every driver brakes a little harder
+4:30 The jam drives backward
+5:45 The real experiment
+7:00 Can we just react faster?
+8:00 The knob you can turn
+9:10 One Leo is not enough
+9:50 The answer
+
+Sources
+1. Sugiyama, Y. et al. (2008). Traffic jams without bottlenecks: experimental evidence for the physical mechanism of the formation of a jam. New Journal of Physics 10, 033001. https://ir.library.osaka-u.ac.jp/repo/ouka/all/93262/NewJPhys_10_033001.pdf
+2. Treiber, M. & Kesting, A. Agents for traffic simulation (IDM model; stop-and-go waves move back at ~15 ± 5 km/h; human reaction ~1 s). https://arxiv.org/abs/0805.0300
+3. Stern, R. E. et al. (2018). Dissipation of stop-and-go waves via control of autonomous vehicles: Field experiments. Transportation Research Part C 89. https://arxiv.org/abs/1705.01693 · University of Illinois summary (fuel up to 40%): https://cee.illinois.edu/news/experiments-show-few-self-driving-cars-can-dramatically-improve-traffic-flow
+4. Green, M. (2000). "How long does it take to stop?" Methodological analysis of driver perception-brake times. Transportation Human Factors 2(3). Summary: https://visualexpert.com/Resources/reactiontime.html
+5. California DMV Driver Handbook, safe following distance (three-second rule). https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/safe-driving/
+6. Our model code and results: (link to repo folder once public)
+
+Made with paper-craft animation and code-drawn diagrams. Narration voice is based on the creator's own voice.
+
+Sources:
+- Sugiyama et al. 2008, Traffic jams without bottlenecks (New J. Phys. 10, 033001): https://ir.library.osaka-u.ac.jp/repo/ouka/all/93262/NewJPhys_10_033001.pdf
+- Treiber & Kesting, Agents for traffic simulation: https://arxiv.org/abs/0805.0300
+- Stern et al. 2018, Dissipation of stop-and-go waves (Transp. Res. C 89): https://arxiv.org/abs/1705.01693
+- Green 2000, How long does it take to stop? (summary): https://visualexpert.com/Resources/reactiontime.html
+- California DMV Driver Handbook, safe following distance: https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/safe-driving/
+
+Sound effects:
+- "Pop 2" by greenvwbeetle, CC0 (https://freesound.org/people/greenvwbeetle/sounds/244654)
+- "Deep Whoosh #1" by Kinoton, CC0 (https://freesound.org/people/Kinoton/sounds/351256)
+- "Pop, Low, A (H1).wav" by InspectorJ, CC BY 4.0 (https://freesound.org/people/InspectorJ/sounds/411639)
+- "Swipe Whoosh" by qubodup, CC0 (https://freesound.org/people/qubodup/sounds/60007)
+- "Swosh swoosh whoosh air sound, free, high quality" by qubodup, CC0 (https://freesound.org/people/qubodup/sounds/60026)
+- "Pop, High, A (H1).wav" by InspectorJ, CC BY 4.0 (https://freesound.org/people/InspectorJ/sounds/411642)
