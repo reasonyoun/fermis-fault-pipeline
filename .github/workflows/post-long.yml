@@ -39,9 +39,20 @@ jobs:
       - uses: actions/download-artifact@v4
         if: ${{ github.event.inputs.redo_long == 'yes' }}
         with: {pattern: "ovl-*", path: ovl, run-id: "${{ github.event.inputs.render_run }}", github-token: "${{ github.token }}"}
-      - name: Assemble long
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: Long stage 1 (stitch picture, Whisper word timing)
         if: ${{ github.event.inputs.redo_long == 'yes' }}
-        run: python3 $EP/assemble.py prep clips ovl out
+        run: python3 $EP/assemble.py prep clips ovl out lines
+      - name: HyperFrames animated captions (transparent)
+        if: ${{ github.event.inputs.redo_long == 'yes' }}
+        run: |
+          mkdir -p hfcap && npm i --silent gsap@3.12.5 && cp node_modules/gsap/dist/gsap.min.js hfcap/
+          python3 hf/gen_captions.py out/lines.json hfcap 1920 1080
+          cd hfcap && npx -y hyperframes@0.10.21 render --format webm --output ../out/captions_hf.webm 2>&1 | tail -6
+      - name: Long stage 2 (overlays, captions, original BGM, mix)
+        if: ${{ github.event.inputs.redo_long == 'yes' }}
+        run: python3 $EP/assemble.py prep clips ovl out mix
       - name: Shorts narration
         if: ${{ github.event.inputs.shorts_narration_run != '' }}
         uses: actions/download-artifact@v4

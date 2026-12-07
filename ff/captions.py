@@ -94,3 +94,56 @@ def write_srt(lines: list[dict], path: Path) -> None:
     for i, l in enumerate(lines, 1):
         out += [str(i), f"{_ts_srt(l['s'])} --> {_ts_srt(l['e'])}", l["text"], ""]
     path.write_text("\n".join(out), encoding="utf-8")
+
+
+def whisper_words_np(wav, model_name: str, offset: float = 0.0) -> list[dict]:
+    """Whisper word timing on a decoded array (no av.open, so it works with any PyAV version)."""
+    import subprocess
+    import numpy as np
+    from faster_whisper import WhisperModel
+    raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(wav), "-f", "f32le", "-ac", "1", "-ar", "16000", "-"])
+    audio = np.frombuffer(raw, dtype=np.float32)
+    model = _model(model_name)
+    segs, _ = model.transcribe(audio, word_timestamps=True, language="en", vad_filter=False, beam_size=5)
+    return [{"w": w.word.strip(), "s": w.start + offset, "e": w.end + offset} for s in segs for w in s.words]
+
+
+_M = {}
+
+
+def _model(name):
+    from faster_whisper import WhisperModel
+    if name not in _M:
+        _M[name] = WhisperModel(name, device="cpu", compute_type="int8")
+    return _M[name]
+
+
+def align_script(script: str, heard: list[dict], t0: float, t1: float) -> list[dict]:
+    """Give every word of the true script a time from the Whisper words (matched by text), interpolating gaps."""
+    import difflib
+    import re
+    norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
+    sw = script.split()
+    a = [norm(w) for w in sw]
+    b = [norm(h["w"]) for h in heard]
+    st = [None] * len(sw); en = [None] * len(sw)
+    for blk in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks():
+        for k in range(blk.size):
+            st[blk.a + k] = heard[blk.b + k]["s"]; en[blk.a + k] = heard[blk.b + k]["e"]
+    # interpolate unmatched runs between known neighbours
+    i = 0
+    while i < len(sw):
+        if st[i] is None:
+            j = i
+            while j < len(sw) and st[j] is None:
+                j += 1
+            left = en[i - 1] if i > 0 else t0
+            right = st[j] if j < len(sw) else t1
+            n = j - i
+            for k in range(n):
+                st[i + k] = left + (right - left) * k / n
+                en[i + k] = left + (right - left) * (k + 1) / n
+            i = j
+        else:
+            i += 1
+    return [{"w": w, "s": float(s), "e": float(max(e, s + 0.05))} for w, s, e in zip(sw, st, en)]
