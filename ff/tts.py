@@ -3,7 +3,10 @@
 Every provider takes plain text and writes a mono 24 kHz WAV. Change the
 narrator by editing config/channel.yaml -> tts.provider; nothing else changes.
 
-  kokoro       free, local, natural placeholder voice (default until the cloned voice is ready)
+  chatterbox   DEFAULT. User's own cloned voice (Chatterbox TTS, MIT, free). Needs the
+               reference clip voice/ref_final.wav (see config tts.chatterbox). GPU recommended
+               (Colab T4); CPU works but is slow. Perth watermark is added by the model.
+  kokoro       free, local, natural placeholder voice (fallback)
   piper        free, local, lighter fallback
   google_chirp Google Cloud TTS Chirp 3 HD (GOOGLE_TTS_API_KEY)
   elevenlabs   user's cloned voice (ELEVENLABS_API_KEY + tts.elevenlabs.voice_id)
@@ -72,6 +75,39 @@ def _kokoro_tts(text: str, out: Path, cfg: dict) -> None:
         _to_wav24k(raw, out)
 
 
+_chatterbox = None
+
+
+def _chatterbox_tts(text: str, out: Path, cfg: dict) -> None:
+    """User's cloned voice (orig10, fixed 2026-12-07). No denoise; loudness -> -14 LUFS only."""
+    global _chatterbox
+    import re
+    import torch
+    import torchaudio as ta
+    from chatterbox.tts import ChatterboxTTS
+    ref = Path(os.environ.get("FF_VOICE_REF", cfg.get("ref_wav", "voice/ref_final.wav")))
+    if not ref.exists():
+        raise FileNotFoundError(f"cloned-voice reference clip missing: {ref}")
+    device = cfg.get("device") or ("cuda" if torch.cuda.is_available() else "cpu")
+    if _chatterbox is None:
+        _chatterbox = ChatterboxTTS.from_pretrained(device=device)
+    # generate sentence by sentence (long inputs drift), same seed for every chunk
+    chunks = [c.strip() for c in re.split(r"(?<=[.!?])\s+", text.strip()) if c.strip()]
+    gap = torch.zeros(1, int(_chatterbox.sr * cfg.get("gap_seconds", 0.12)))
+    parts = []
+    for c in chunks:
+        torch.manual_seed(int(cfg.get("seed", 42)))
+        parts += [_chatterbox.generate(c, audio_prompt_path=str(ref),
+                                       exaggeration=float(cfg.get("exaggeration", 0.5)),
+                                       cfg_weight=float(cfg.get("cfg_weight", 0.5))).cpu(), gap]
+    with tempfile.TemporaryDirectory() as td:
+        raw = Path(td) / "raw.wav"
+        ta.save(str(raw), torch.cat(parts[:-1], dim=1), _chatterbox.sr)
+        lufs = cfg.get("loudness_lufs", -14)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw),
+                        "-af", f"loudnorm=I={lufs}:TP=-1.5:LRA=11", "-ac", "1", "-ar", "24000", str(out)], check=True)
+
+
 def _google(text: str, out: Path, cfg: dict) -> None:
     key = os.environ["GOOGLE_TTS_API_KEY"]
     voice = cfg["voice"]
@@ -107,7 +143,7 @@ def _espeak(text: str, out: Path, cfg: dict) -> None:
         _to_wav24k(raw, out)
 
 
-PROVIDERS = {"kokoro": _kokoro_tts, "piper": _piper, "google_chirp": _google, "elevenlabs": _elevenlabs, "espeak": _espeak}
+PROVIDERS = {"chatterbox": _chatterbox_tts, "kokoro": _kokoro_tts, "piper": _piper, "google_chirp": _google, "elevenlabs": _elevenlabs, "espeak": _espeak}
 
 
 def synth(text: str, out: Path, tts_cfg: dict, provider: str | None = None) -> None:

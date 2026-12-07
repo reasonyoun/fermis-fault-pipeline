@@ -6,7 +6,18 @@ language: en
 # (timing, captions, render) reads the produced WAV files, not the provider.
 tts:
   # 2026-12-07 HQ decision: paid TTS/API on hold -> free providers only (kokoro, piper).
-  provider: kokoro           # kokoro (free, placeholder) | piper (free) | google_chirp (ON HOLD) | elevenlabs (ON HOLD) | espeak (test only)
+  # 2026-12-07 user decision: narrator = user's own cloned voice (orig10), Chatterbox TTS (MIT, free).
+  # Own-voice clone -> no AI-synthetic disclosure needed. No denoise (user preferred raw); loudness only.
+  provider: chatterbox       # chatterbox (DEFAULT, own voice) | kokoro (free fallback) | piper (free) (free) | google_chirp (ON HOLD) | elevenlabs (ON HOLD) | espeak (test only)
+  chatterbox:
+    # Reference clip is NOT committed (public repo). Locally: put it at voice/ref_final.wav.
+    # In Actions: voice/ref_final.wav.gpg + secret VOICE_PASSPHRASE (see render.yml).
+    ref_wav: voice/ref_final.wav
+    exaggeration: 0.5
+    cfg_weight: 0.5
+    seed: 42
+    loudness_lufs: -14
+    gap_seconds: 0.12
   kokoro:
     voice: am_michael
     speed: 1.1
