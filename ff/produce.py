@@ -104,7 +104,13 @@ def main():
         clip = out / f"blender_{ids[0]}.mp4"
         name, *bargs = scr.split()
         spath = ep / "blender" / name if (ep / "blender" / name).exists() else ROOT / "blender" / name
-        kit = (ROOT / "blender" / "ff3d.py").read_bytes() if b"ff3d" in spath.read_bytes() else b""
+        tpl = spath.suffix == ".json"   # paper shot spec -> shared stage template (blender/templates)
+        kit = (ROOT / "blender" / "ff3d.py").read_bytes() if (tpl or b"ff3d" in spath.read_bytes()) else b""
+        if tpl:
+            T = ROOT / "blender" / "templates"
+            props = json.loads(spath.read_text()).get("props")
+            kit += b"".join(f.read_bytes() for f in (T / "shot.py", T / "paper_stage.blend", ROOT / "blender" / "paper3d.py")
+                            + ((spath.parent / props,) if props else ()))
         stamp = hashlib.sha1(spath.read_bytes() + kit + (f"{n}|{bw}x{bh}|{W}x{H}" + (f"|{scr}" if bargs else "")).encode()).hexdigest()
         stamp_f = out / f"blender_{ids[0]}.stamp"
         if clip.exists() and stamp_f.exists() and stamp_f.read_text() == stamp:
@@ -112,7 +118,11 @@ def main():
             hero_clips.append((starts[ids[0]], clip))
             continue
         shutil.rmtree(frames, ignore_errors=True)
-        cmd = ["blender", "-b", "-P", spath, "--", frames, str(bw), str(bh), str(n), "BLENDER_EEVEE", *bargs]
+        if tpl:
+            cmd = ["blender", "-b", ROOT / "blender" / "templates" / "paper_stage.blend", "-P",
+                   ROOT / "blender" / "templates" / "shot.py", "--", frames, str(bw), str(bh), str(n), "BLENDER_EEVEE", spath]
+        else:
+            cmd = ["blender", "-b", "-P", spath, "--", frames, str(bw), str(bh), str(n), "BLENDER_EEVEE", *bargs]
         if shutil.which("xvfb-run") and not os.environ.get("DISPLAY"):
             cmd = ["xvfb-run", "-a"] + cmd
         run(cmd, stdout=subprocess.DEVNULL)
