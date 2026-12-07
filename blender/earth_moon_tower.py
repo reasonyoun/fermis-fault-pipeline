@@ -2,6 +2,9 @@
 Run: blender -b -P blender/earth_moon_tower.py -- OUT_DIR W H FRAMES ENGINE
 Procedural only (no downloaded textures) so it runs anywhere."""
 import bpy, sys, math, os
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import ff3d as K
 TEX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tex")
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 OUT = argv[0] if argv else "/tmp/hero"
@@ -105,7 +108,7 @@ col.location = (0, 0, 1.98)
 col.data.materials.append(mat("Paper", paper_build))
 col.scale = (1, 1, 0.001); col.keyframe_insert("scale", frame=1)
 col.scale = (1, 1, MOON_Z - 1.5 - 2.0); col.keyframe_insert("scale", frame=int(FR * 0.75))
-for fc in col.animation_data.action.fcurves:
+for fc in K.fcurves(col.animation_data.action):
     for k in fc.keyframe_points: k.interpolation = "SINE"; k.easing = "EASE_IN_OUT"
 
 # --- sun light
@@ -129,7 +132,7 @@ cam_at(int(FR * 0.45), (8, -8, 6), (0, 0, 12))
 cam_at(int(FR * 0.8), (30, -30, 15), (0, 0, 20))
 cam_at(FR, (33, -33, 15), (0, 0, 20.5))
 for ob in (cam, tgt):
-    for fc in ob.animation_data.action.fcurves:
+    for fc in K.fcurves(ob.animation_data.action):
         for k in fc.keyframe_points: k.interpolation = "BEZIER"
 STILLS = argv[5] if len(argv) > 5 else ""
 if STILLS:

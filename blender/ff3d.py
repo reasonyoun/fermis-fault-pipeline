@@ -339,6 +339,19 @@ def key_loc(o, f, loc, interp="BEZIER"):
     o.location = loc; o.keyframe_insert("location", frame=f)
 
 
+def fcurves(a):
+    if hasattr(a, "fcurves"):
+        return list(a.fcurves)
+    out = []
+    for layer in getattr(a, "layers", []):
+        for strip in layer.strips:
+            for slot in a.slots:
+                cb = strip.channelbag(slot)
+                if cb:
+                    out += list(cb.fcurves)
+    return out
+
+
 def ease_all(interp="BEZIER"):
     def curves(a):
         if hasattr(a, "fcurves"):                       # Blender < 4.4

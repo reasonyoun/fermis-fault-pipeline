@@ -3,6 +3,9 @@ across it and past the far edge (107,000 ly vs ~100,000 ly).
 Run: blender -b -P blender/galaxy_strip.py -- OUT_DIR W H FRAMES ENGINE [STILLS]
 Procedural only."""
 import bpy, sys, math, random
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import ff3d as K
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 OUT = argv[0] if argv else "/tmp/galaxy"
 W, H = (int(argv[1]), int(argv[2])) if len(argv) > 2 else (1080, 1920)
@@ -88,7 +91,7 @@ core.scale = (1, 1, 0.55); core.data.materials.append(core_m)
 for ob in (stars, core):
     ob.rotation_euler = (0, 0, 0); ob.keyframe_insert("rotation_euler", frame=1)
     ob.rotation_euler = (0, 0, math.radians(-25)); ob.keyframe_insert("rotation_euler", frame=FR)
-    for fc in ob.animation_data.action.fcurves:
+    for fc in K.fcurves(ob.animation_data.action):
         for k in fc.keyframe_points: k.interpolation = "LINEAR"
 
 # --- the paper strip: from one edge, across, and 7% past the other edge
@@ -105,7 +108,7 @@ L = 2 * R * 1.0705
 strip.scale = (0.001, 0.3, 0.06); strip.keyframe_insert("scale", frame=1)
 strip.keyframe_insert("scale", frame=int(FR * 0.25))
 strip.scale = (L, 0.3, 0.06); strip.keyframe_insert("scale", frame=int(FR * 0.65))
-for fc in strip.animation_data.action.fcurves:
+for fc in K.fcurves(strip.animation_data.action):
     for k in fc.keyframe_points: k.interpolation = "SINE"; k.easing = "EASE_IN_OUT"
 # tick marks at the galaxy's edges
 for x in (-R, R):
