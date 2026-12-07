@@ -101,14 +101,17 @@ def main():
         bs = CFG.get("blender", {}).get("render_scale", 1.0)  # render smaller, upscale: ~2x faster on CPU
         bw, bh = int(W * bs) // 2 * 2, int(H * bs) // 2 * 2
         clip = out / f"blender_{ids[0]}.mp4"
-        stamp = hashlib.sha1(((ROOT / "blender" / scr).read_bytes() + f"{n}|{bw}x{bh}|{W}x{H}".encode())).hexdigest()
+        name, *bargs = scr.split()
+        spath = ep / "blender" / name if (ep / "blender" / name).exists() else ROOT / "blender" / name
+        kit = (ROOT / "blender" / "ff3d.py").read_bytes() if b"ff3d" in spath.read_bytes() else b""
+        stamp = hashlib.sha1(spath.read_bytes() + kit + (f"{n}|{bw}x{bh}|{W}x{H}" + (f"|{scr}" if bargs else "")).encode()).hexdigest()
         stamp_f = out / f"blender_{ids[0]}.stamp"
         if clip.exists() and stamp_f.exists() and stamp_f.read_text() == stamp:
             print(f"blender {scr}: unchanged, reusing {clip.name}")
             hero_clips.append((starts[ids[0]], clip))
             continue
         shutil.rmtree(frames, ignore_errors=True)
-        cmd = ["blender", "-b", "-P", ROOT / "blender" / scr, "--", frames, str(bw), str(bh), str(n), "BLENDER_EEVEE"]
+        cmd = ["blender", "-b", "-P", spath, "--", frames, str(bw), str(bh), str(n), "BLENDER_EEVEE", *bargs]
         if shutil.which("xvfb-run") and not os.environ.get("DISPLAY"):
             cmd = ["xvfb-run", "-a"] + cmd
         run(cmd, stdout=subprocess.DEVNULL)

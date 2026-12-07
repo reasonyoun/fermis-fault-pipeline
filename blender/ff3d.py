@@ -368,7 +368,7 @@ def kitchen(night=True):
     for i, (x, z) in enumerate(((-0.4, 0.4), (-0.1, -0.2), (0.25, 0.45), (-0.55, -0.35), (0.55, -0.3))):
         sphere((win_x + x, 2.095, win_z + z), 0.012, mat("Star", (1, 1, 1, 1), emit=8.0), seg=8)
     # table
-    top_m = wood_mat("TableTop", hexc("#D7A06A"), hexc("#A86F43"), 5.0, 0.35)
+    top_m = mat("TableTop", hexc("#D9A46E"), rough=0.35, coat=0.3)
     leg_m = mat("Leg", hexc("#8A5A37"), 0.5)
     box((0, 0, 0.74), (2.2, 1.1, 0.06), top_m, bevel=0.025, name="TableTop")
     for x in (-1.0, 1.0):
@@ -404,3 +404,161 @@ def kitchen(night=True):
 def sheet(loc, size=(0.30, 0.21), thick=0.002, name="Sheet"):
     o = box((loc[0], loc[1], loc[2] + thick / 2), (size[0], size[1], thick), paper_mat(), bevel=0, name=name)
     return o
+
+
+# ================================================================== style kit (2026-12-07 style tests)
+def meta_kid(name, shirt, skin, hair, style="bob", height=1.0, loc=(0, 0, 0), rot_z=0.0, arm_up=0.0):
+    """Organic clay-like kid from metaballs (parts melt together instead of intersecting spheres)."""
+    s = height
+    root = empty(name, loc); root.rotation_euler = (0, 0, rot_z)
+
+    def mb(fam, m):
+        d = bpy.data.metaballs.new(fam); d.resolution = 0.03; d.render_resolution = 0.012; d.threshold = 0.6
+        o = bpy.data.objects.new(fam, d); bpy.context.collection.objects.link(o); o.parent = root
+        d.materials.append(m); return d
+
+    skin_m = mat(name + "Skin", skin, rough=0.6, sss=0.3)
+    shirt_m = mat(name + "Shirt", shirt, rough=0.7)
+    hair_m = mat(name + "Hair", hair, rough=0.55)
+    pants_m = mat(name + "Pants", hexc("#2F3B57"), rough=0.7)
+    shoe_m = mat(name + "Shoe", hexc("#F3F1EC"), rough=0.5)
+
+    def ball(d, co, r, kind="BALL", size=None, rot=None, stiff=2.0):
+        e = d.elements.new(); e.type = kind; e.co = Vector(co) * 1.0; e.radius = r; e.stiffness = stiff
+        if size:
+            e.size_x, e.size_y, e.size_z = size
+        if rot:
+            e.rotation = Euler(rot).to_quaternion()
+        return e
+
+    H = 0.3 * s
+    hz = 0.72 * s + H                      # head centre height
+    sk = mb(name + "SkinMB", skin_m)
+    ball(sk, (0, 0, hz), H * 1.05)
+    ball(sk, (0, 0, hz - H * 0.15), H * 0.95)                    # jaw/cheeks fuller
+    for x in (-1, 1):
+        ball(sk, (x * H * 0.95, 0.02, hz), H * 0.22, stiff=1.5)  # ears
+    sh = mb(name + "ShirtMB", shirt_m)
+    ball(sh, (0, 0, 0.47 * s), 0.17 * s, "ELLIPSOID", (1.25, 0.95, 1.45))
+    ball(sh, (0, 0, 0.62 * s), 0.12 * s)
+    # arms: down by default, arm_up degrees raises the right arm
+    for side in (-1, 1):
+        ang = math.radians(arm_up if side == 1 else 12)
+        sx, sz = 0.2 * s * side, 0.62 * s
+        for i in range(1, 6):
+            t = i / 5 * 0.3 * s
+            ball(sh, (sx + side * math.sin(ang) * t, 0, sz - math.cos(ang) * t), 0.055 * s, stiff=1.2)
+        hx, hz2 = sx + side * math.sin(ang) * 0.34 * s, sz - math.cos(ang) * 0.34 * s
+        ball(sk, (hx, 0, hz2), 0.06 * s)
+    pa = mb(name + "PantsMB", pants_m)
+    for x in (-0.085, 0.085):
+        for z in (0.12, 0.2, 0.28):
+            ball(pa, (x * s, 0, z * s), 0.065 * s, stiff=1.4)
+    so = mb(name + "ShoeMB", shoe_m)
+    for x in (-0.09, 0.09):
+        ball(so, (x * s, -0.03 * s, 0.05 * s), 0.07 * s, "ELLIPSOID", (1.0, 1.5, 0.75))
+    hr = mb(name + "HairMB", hair_m)
+    if style == "bob":
+        ball(hr, (0, H * 0.18, hz + H * 0.22), H * 1.02, "ELLIPSOID", (1.12, 1.05, 0.95))
+        for x in (-1, 1):
+            ball(hr, (x * H * 0.88, H * 0.12, hz - H * 0.35), H * 0.42, "ELLIPSOID", (0.6, 1.0, 1.3))
+        ball(hr, (0, -H * 0.62, hz + H * 0.62), H * 0.5, "ELLIPSOID", (1.5, 0.55, 0.5))
+    else:
+        import random
+        rnd = random.Random(7)
+        ball(hr, (0, H * 0.2, hz + H * 0.28), H * 0.98, "ELLIPSOID", (1.06, 1.0, 0.88))
+        for i in range(22):
+            th = rnd.uniform(0, 2 * math.pi); ph = rnd.uniform(0, 1.05)
+            p = Vector((math.sin(ph) * math.cos(th), math.sin(ph) * math.sin(th), math.cos(ph)))
+            if p.y < -0.3:
+                continue
+            ball(hr, (p.x * H, p.y * H + H * 0.15, hz + p.z * H * 0.9 + H * 0.12), H * 0.3, stiff=1.6)
+    # face details (real meshes so they stay crisp)
+    eye_m = mat("EyeBlack", hexc("#0E0E12"), rough=0.08, coat=1.0)
+    hi_m = mat("EyeHi", (1, 1, 1, 1), rough=0.2, emit=2.0)
+    fy = -H * 1.0
+    for x in (-0.36, 0.36):
+        sphere((x * H, fy, hz + H * 0.02), H * 0.16, eye_m, scale=(0.85, 0.45, 1.15), parent=root)
+        sphere((x * H + H * 0.05, fy - H * 0.06, hz + H * 0.09), H * 0.045, hi_m, parent=root, seg=16)
+    for x in (-0.6, 0.6):
+        sphere((x * H, fy + H * 0.12, hz - H * 0.28), H * 0.13, mat(name + "Cheek", hexc("#FF8A80"), 0.7, alpha=0.6),
+               scale=(1, 0.3, 0.7), parent=root)
+    sphere((0, fy + H * 0.03, hz - H * 0.36), H * 0.1, mat("Mouth", hexc("#5A1E22"), 0.5), scale=(1.4, 0.35, 0.6),
+           parent=root)
+    return root
+
+
+def to_clay():
+    """Matte plasticine: rough, fingerprint-ish bump on every surface."""
+    for m in list(bpy.data.materials):
+        if not m.use_nodes or "Principled BSDF" not in m.node_tree.nodes:
+            continue
+        nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+        if b.inputs["Emission Strength"].default_value > 0 or m.name.startswith(("Eye", "Mouth")):
+            continue
+        b.inputs["Roughness"].default_value = 0.72
+        if "Coat Weight" in b.inputs:
+            b.inputs["Coat Weight"].default_value = 0.0
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        n1 = nt.nodes.new("ShaderNodeTexNoise"); n1.inputs["Scale"].default_value = 18; n1.inputs["Detail"].default_value = 6
+        vo = nt.nodes.new("ShaderNodeTexVoronoi"); vo.inputs["Scale"].default_value = 40
+        add = nt.nodes.new("ShaderNodeMath"); add.operation = "ADD"
+        bump = nt.nodes.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.18; bump.inputs["Distance"].default_value = 0.02
+        nt.links.new(tc.outputs["Object"], n1.inputs["Vector"]); nt.links.new(tc.outputs["Object"], vo.inputs["Vector"])
+        nt.links.new(n1.outputs["Fac"], add.inputs[0]); nt.links.new(vo.outputs["Distance"], add.inputs[1])
+        nt.links.new(add.outputs[0], bump.inputs["Height"]); nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
+
+
+def to_toon(outline=0.012, bands=(0.0, 0.42, 0.75)):
+    """Cel shading (Shader to RGB + constant ramp) + inverted-hull outlines."""
+    line = bpy.data.materials.new("Outline"); line.use_nodes = True; line.use_backface_culling = True
+    lb = line.node_tree.nodes["Principled BSDF"]; lb.inputs["Base Color"].default_value = hexc("#1A1420")
+    lb.inputs["Roughness"].default_value = 1; lb.inputs["Emission Color"].default_value = hexc("#1A1420")
+    lb.inputs["Emission Strength"].default_value = 1.0
+    for m in list(bpy.data.materials):
+        if m is line or not m.use_nodes or "Principled BSDF" not in m.node_tree.nodes:
+            continue
+        nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+        if b.inputs["Emission Strength"].default_value > 0:
+            continue
+        col = b.inputs["Base Color"].default_value[:]
+        if b.inputs["Base Color"].is_linked:
+            col = (0.45, 0.28, 0.16, 1)
+        outn = nt.nodes["Material Output"]
+        dif = nt.nodes.new("ShaderNodeBsdfDiffuse")
+        s2r = nt.nodes.new("ShaderNodeShaderToRGB")
+        ramp = nt.nodes.new("ShaderNodeValToRGB"); ramp.color_ramp.interpolation = "CONSTANT"
+        e = ramp.color_ramp.elements
+        e[0].position = bands[0]; e[0].color = tuple(c * 0.35 for c in col[:3]) + (1,)
+        e[1].position = bands[1]; e[1].color = tuple(c * 0.7 for c in col[:3]) + (1,)
+        e3 = e.new(bands[2]); e3.color = tuple(min(1, c * 1.15) for c in col[:3]) + (1,)
+        em = nt.nodes.new("ShaderNodeEmission")
+        nt.links.new(dif.outputs[0], s2r.inputs[0]); nt.links.new(s2r.outputs["Color"], ramp.inputs["Fac"])
+        nt.links.new(ramp.outputs["Color"], em.inputs["Color"]); nt.links.new(em.outputs[0], outn.inputs["Surface"])
+        if m.name.startswith("EyeBlack"):
+            em.inputs["Color"].default_value = (0.01, 0.01, 0.012, 1)
+            for l in list(nt.links):
+                if l.to_socket == em.inputs["Color"]:
+                    nt.links.remove(l)
+    for o in bpy.context.scene.objects:
+        if o.type not in ("MESH", "META") or o.name.startswith(("Star", "Bulb", "MoonEmit", "NightSky")):
+            continue
+        if o.type == "META":
+            continue   # handled after conversion
+        o.data.materials.append(line)
+        md = o.modifiers.new("outline", "SOLIDIFY"); md.thickness = -outline; md.use_flip_normals = True
+        md.material_offset = len(o.data.materials) - 1; md.use_rim = False
+    return line
+
+
+def meta_to_mesh():
+    """Convert metaball families to meshes (needed for outlines)."""
+    bpy.ops.object.select_all(action="DESELECT")
+    metas = [o for o in bpy.context.scene.objects if o.type == "META"]
+    for o in metas:
+        o.data.resolution = o.data.render_resolution
+    for o in metas:
+        bpy.context.view_layer.objects.active = o; o.select_set(True)
+        par = o.parent
+        bpy.ops.object.convert(target="MESH")
+        bpy.ops.object.select_all(action="DESELECT")
