@@ -40,7 +40,7 @@ blender:
 
 captions:
   whisper_model: base.en
-  max_words_per_line: 2
+  max_words_per_line: 4   # phrase-level captions (user feedback 2026-12-08: word-by-word flicker is tiring)
 
 # --- Topic discovery ---------------------------------------------------
 discovery:

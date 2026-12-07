@@ -18,3 +18,11 @@ Guess-first hook → situation → "try it" moment → the surprise/why → our 
 ## Policy (always first)
 - ≥3 sources, our own calculation recorded in `facts`, no clickbait, no sensitive topics.
 - No realistic AI people. Characters are our own simple cartoon style.
+
+## Retention rules v2 (user feedback on s002, 2026-12-08; enforced by ff/policy.py for s003+)
+1. **Hook in 0–3 s**: the very first sentence (≤14 words) carries the most surprising number or a question. Never open with a news fact. The news hook goes one line *after* the hook.
+2. **One core message** per Short (`core_message:` in episode.yaml, ≤20 words). Everything else is a short side comparison.
+3. **Captions by phrase** (max 4 words per line, break on punctuation), not word-by-word flicker.
+4. **Move the picture**: every beat ≤18 spoken words (~6 s), and each beat gets a new camera angle or move (dolly, orbit, push-in, slow-mo) — no static holds.
+5. **Description**: 1–2 short story lines on top (≤450 chars); sources go at the very bottom (added automatically).
+Mia & Leo situation comedy stays the signature — retention tricks must not replace it.

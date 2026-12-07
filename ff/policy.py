@@ -73,6 +73,24 @@ def check(ep: Path) -> list[str]:
         if n_nums > 8:
             errs.append(f"too many spoken numbers ({n_nums} > 8) — turn numbers into comparisons")
 
+    # retention rules v2 (user feedback on s002, 2026-12-08): applies to s003 and later
+    m = re.match(r"s(\d+)", spec.get("id", ""))
+    if spec.get("format") == "short" and m and int(m.group(1)) >= 3:
+        first = re.split(r"(?<=[.?!])\s+", spec["beats"][0]["say"].strip())[0]
+        if len(first.split()) > 14:
+            errs.append(f"hook too long ({len(first.split())} words): first sentence must land in ~3 s (≤14 words)")
+        if not NUMBER.search(first) and "?" not in first:
+            errs.append("hook has no surprising number or question in the first sentence")
+        if re.match(r"(last|on|in|according|this (past )?(week|monday|year)|\d{4})\b", first, re.I):
+            errs.append("hook starts like a news item — open with the surprise, news goes one line after")
+        if not spec.get("core_message") or len(spec["core_message"].split()) > 20:
+            errs.append("core_message: one sentence (≤20 words) the viewer should remember is required")
+        for b in spec["beats"]:
+            if len(b["say"].split()) > 18:
+                errs.append(f"beat {b['id']} has {len(b['say'].split())} words (>18): cut or split so the picture changes every ~6 s")
+        if len(spec.get("description", "")) > 450:
+            errs.append("description > 450 chars: short story lines on top, sources are appended at the bottom automatically")
+
     # sameness vs every other episode
     me_text, me_last = _say(spec), spec["beats"][-1]["say"].strip().lower()
     me_shape = [b["id"] for b in spec["beats"]]
