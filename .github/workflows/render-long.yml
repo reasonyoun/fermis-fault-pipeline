@@ -2,6 +2,10 @@ name: render-long
 on:
   workflow_dispatch:
     inputs:
+      episode:
+        description: "episode folder"
+        required: false
+        default: "episodes/l001-phantom-traffic"
       narration_run:
         description: "run id of a finished narrate-long run (blank = estimated timing, picture only)"
         required: false
@@ -19,7 +23,7 @@ on:
         required: false
         default: "1280"
 env:
-  EP: episodes/l001-phantom-traffic
+  EP: ${{ github.event.inputs.episode || 'episodes/l001-phantom-traffic' }}
 jobs:
   prep:
     runs-on: ubuntu-24.04
@@ -141,50 +145,3 @@ jobs:
           name: ovl-${{ matrix.seg }}
           path: media/**/${{ matrix.seg }}.mov
           retention-days: 14
-  assemble:
-    needs: [prep, render, manim]
-    if: ${{ always() && needs.render.result == 'success' && needs.manim.result == 'success' }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 120
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: "3.12"}
-      - uses: actions/download-artifact@v4
-        with: {name: prep, path: prep}
-      - uses: actions/download-artifact@v4
-        with: {pattern: "clip-*", merge-multiple: true, path: clips}
-      - uses: actions/download-artifact@v4
-        with: {pattern: "ovl-*", merge-multiple: false, path: ovl}
-      - name: Narration wav
-        uses: actions/download-artifact@v4
-        with:
-          pattern: narration-*
-          merge-multiple: true
-          path: narr
-          run-id: ${{ github.event.inputs.narration_run }}
-          github-token: ${{ github.token }}
-      - name: Deps
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-inter
-          pip install pyyaml numpy soundfile requests faster-whisper
-      - name: Assemble
-        run: python3 $EP/assemble.py prep clips ovl out
-      - name: Previews
-        run: |
-          mkdir -p out/prev
-          ffmpeg -y -loglevel error -i out/l001-phantom-traffic.mp4 -vf "fps=1/20,scale=640:-1" out/prev/p_%03d.jpg
-          ffmpeg -y -loglevel error -i out/l001-phantom-traffic.mp4 -af loudnorm=I=-14:print_format=json -f null - 2> out/loudness.txt || true
-      - uses: actions/upload-artifact@v4
-        with: {name: final, path: out, retention-days: 14}
-      - name: Push outputs to a branch (artifact downloads are blocked from the agent sandbox)
-        run: |
-          git config user.name "render-bot"; git config user.email "render-bot@users.noreply.github.com"
-          git checkout --orphan outputs-l001
-          git rm -rf . -q
-          mkdir -p o && cp out/*.srt out/description.txt out/loudness.txt o/ ; cp -r out/prev o/prev
-          split -b 90M -d out/l001-phantom-traffic.mp4 o/l001-phantom-traffic.mp4.part
-          git add o && git commit -qm "L001 render outputs" && git push -f origin outputs-l001
