@@ -89,3 +89,25 @@ for i, (x, z, L, Wd, a) in enumerate(((-1.15, -0.1, 0.75, 0.26, 70), (-1.25, -0.
 
 K.point("LampGlow", (0, 1.4, 2.45), 60, K.hexc("#FFD28A"), 0.15)
 K.point("MoonGlow", (WX + 0.3, 2.6, WZ + 0.28), 8, K.hexc("#CFD8FF"), 0.1)
+
+
+# the "she tries" shot: one sheet on the table halves fold by fold, getting thicker, then stalls
+if S.get("fold_anim"):
+    w, h, th = 0.9, 1.15, 0.004
+    pieces = []
+    for i in range(8):
+        o = cut(rrect(0.35, 0.68 + h / 2, w, h, 0.012), 0.42, "#FFFDF7", thick=min(th * 3, 0.3), tilt=0, jitter=0.0015)
+        o.location.y = 0.42 - min(th * 3, 0.3) / 2
+        pieces.append(o)
+        if i % 2 == 0:
+            h /= 2
+        else:
+            w /= 2
+        th *= 2
+    starts = [1] + [int(N * (0.08 + 0.72 * i / 7)) for i in range(1, 8)] + [N + 1]
+    for i, o in enumerate(pieces):
+        keys = {1: i != 0, starts[i]: False}
+        if i < 7:
+            keys[starts[i + 1]] = True
+        for f in sorted(keys):
+            o.hide_render = keys[f]; o.keyframe_insert("hide_render", frame=f)

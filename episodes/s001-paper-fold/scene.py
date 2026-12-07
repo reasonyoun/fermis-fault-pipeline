@@ -72,24 +72,19 @@ class Episode(FFScene):
         self.play(FadeOut(Group(*self.mobjects)), run_time=rt)
         self.camera.frame.set(width=FW).move_to(ORIGIN)
 
-    # 1. The bet
+    # 1. The bet (paper kitchen + kids come from Blender shot_bet.json; this layer adds bubbles and the question)
+    MIA_TOP, LEO_TOP = [-1.6, 3.4, 0], [1.6, 3.9, 0]
+
     def beat_bet(self):
-        room, tb = kitchen(), table()
-        mia, leo = self.make_cast()
-        paper = sheet().move_to([-0.6, -0.15, 0]).rotate(-0.15).set_z_index(3)
-        self.add(room)
-        self.play(FadeIn(mia, shift=UP * 0.3), FadeIn(leo, shift=UP * 0.3), FadeIn(tb), FadeIn(paper), run_time=0.5)
-        b1 = bubble("I can fold this to the Moon!", 36).next_to(mia, UP, buff=0.25).shift(RIGHT * 0.9)
-        self.play(FadeIn(b1, scale=0.6), mia.bounce(), run_time=0.6)
-        self.play(paper.animate.shift(UP * 0.5).rotate(0.3), run_time=0.4)
+        b1 = bubble("I can fold this to the Moon!", 36).move_to(self.MIA_TOP).shift(RIGHT * 0.6)
+        self.play(FadeIn(b1, scale=0.6), run_time=0.4)
         self.wait(max(0.05, self.left(3.0) * 0.45))
-        b2 = bubble("Ha! No way.", 40, tail=DOWN + RIGHT).next_to(leo, UP, buff=0.25).shift(LEFT * 0.3)
-        self.play(FadeOut(b1), FadeIn(b2, scale=0.6), leo.bounce(0.2), run_time=0.5)
-        self.play(leo.blink(), run_time=0.2)
+        b2 = bubble("Ha! No way.", 40, tail=DOWN + RIGHT).move_to(self.LEO_TOP)
+        self.play(FadeOut(b1), FadeIn(b2, scale=0.6), run_time=0.5)
         q = T("Who's right?", 72, AMBER).move_to([0, 5.9, 0])
-        self.play(FadeIn(q, scale=1.4), FadeOut(b2), self.camera.frame.animate.scale(0.94), run_time=0.5)
+        self.play(FadeIn(q, scale=1.4), FadeOut(b2), run_time=0.5)
         self.wait(self.left(0.3))
-        self.clear_all()
+        self.play(FadeOut(q), run_time=0.3)
 
     # 2. Doubling as things a kid knows: notebook → giraffe → Everest + jets
     def beat_grow(self):
@@ -118,8 +113,7 @@ class Episode(FFScene):
         g = giraffe(5.8 * unit).move_to([-1.3, ground_y, 0], aligned_edge=DOWN)
         tower = Rectangle(width=0.9, height=0.02, fill_color=PAPER, fill_opacity=1, stroke_color="#D9D0BC", stroke_width=2)
         tower.move_to([1.8, ground_y, 0], aligned_edge=DOWN)
-        mia = Kid(shirt="#FFB020", hair="#3A2418", height=1.25 * unit).move_to([2.9, ground_y, 0], aligned_edge=DOWN)
-        self.add(sky, grass, g, mia, tower)
+        self.add(sky, grass, g, tower)
         lab2 = T("16 folds", 64, AMBER).move_to([0, 6.2, 0])
         self.play(tower.animate.stretch_to_fit_height(6.55 * unit, about_edge=DOWN), FadeIn(lab2),
                   run_time=min(1.4, third * 0.55), rate_func=rate_functions.ease_out_cubic)
@@ -158,39 +152,18 @@ class Episode(FFScene):
         self.wait(self.left(0.3))
         self.play(FadeOut(VGroup(hud, mw)), run_time=0.3)
 
-    # 4. She tries: the sheet halves, gets thick, stalls at seven
+    # 4. She tries (Blender shot_stuck.json folds the paper sheet; this layer counts and stamps STUCK)
     def beat_stuck(self):
-        room, tb = kitchen(), table()
-        mia = Kid(shirt="#FFB020", hair="#3A2418", height=3.0).move_to([-2.2, 0.2, 0])
-        self.add(room, tb, mia)
-        w, h, th = 2.6, 3.4, 0.004
-        p = Rectangle(width=w, height=h, fill_color=PAPER, fill_opacity=1, stroke_color="#CFC5AE", stroke_width=3)
-        p.move_to([1.3, -0.72, 0], aligned_edge=DOWN).set_z_index(5)
         ctr = T("fold 0", 56, AMBER).move_to([1.3, 5.6, 0])
-        self.play(FadeIn(p), FadeIn(ctr), run_time=0.3)
-        steps = 7
-        slot = self.left(2.4) / steps
+        self.play(FadeIn(ctr), run_time=0.3)
+        steps, slot = 7, self.left(1.6) / 7
         for i in range(1, steps + 1):
-            if i % 2:
-                h /= 2
-            else:
-                w /= 2
-            th *= 2
-            target = Rectangle(width=w, height=max(h, th), fill_color=PAPER, fill_opacity=1, stroke_color="#CFC5AE",
-                               stroke_width=3).move_to([1.3, -0.72, 0], aligned_edge=DOWN).set_z_index(5)
-            new_ctr = T(f"fold {i}", 56, AMBER if i < 7 else RED).move_to(ctr)
-            rt = min(0.6, slot * (0.4 + 0.08 * i))
-            self.play(Transform(p, target), Transform(ctr, new_ctr), run_time=rt)
-            if i >= 5:
-                self.play(Wiggle(mia, scale_value=1.03, rotation_angle=0.02 * TAU), run_time=min(0.3, slot * 0.35))
-        stuck = T("STUCK!", 100, RED).rotate(0.12).move_to([0.6, 3.2, 0])
+            self.play(Transform(ctr, T(f"fold {i}", 56, AMBER if i < 7 else RED).move_to(ctr)), run_time=min(0.3, slot * 0.4))
+            self.wait(max(0.02, slot - min(0.3, slot * 0.4)))
+        stuck = T("STUCK!", 100, RED).rotate(0.12).move_to([0.4, 3.4, 0])
         self.play(FadeIn(stuck, scale=2.0), run_time=0.3)
-        arcs = VGroup(*[Arc(radius=0.12 * k, start_angle=-PI / 2, angle=PI, color="#B8A98A", stroke_width=4)
-                        for k in range(1, 8)]).move_to([2.6, 1.3, 0])
-        ring = Circle(radius=1.1, color=WHITE, stroke_width=5).move_to(arcs)
-        self.play(FadeIn(VGroup(ring, arcs), scale=0.5), run_time=0.4)
         self.wait(self.left(0.3))
-        self.clear_all()
+        self.play(FadeOut(VGroup(ctr, stuck)), run_time=0.3)
 
     # 5. The record: one giant strip down a long hallway, folded twelve times
     def beat_record(self):
@@ -227,17 +200,13 @@ class Episode(FFScene):
         self.wait(self.left(0.3))
         self.play(FadeOut(b), run_time=0.3)
 
-    # 7. Brother wins — and the next bet is already coming
+    # 7. Brother wins (Blender shot_ending.json) — and the next bet is already coming
     def beat_ending(self):
-        room, tb = kitchen(), table()
-        mia, leo = self.make_cast()
-        self.add(room, tb, mia, leo)
-        b1 = bubble("Told you!", 44, tail=DOWN + RIGHT).next_to(leo, UP, buff=0.25)
-        self.play(FadeIn(b1, scale=0.6), leo.bounce(0.35), run_time=0.6)
+        b1 = bubble("Told you!", 44, tail=DOWN + RIGHT).move_to(self.LEO_TOP)
+        self.play(FadeIn(b1, scale=0.6), run_time=0.5)
         self.wait(max(0.05, self.left(2.0) * 0.35))
-        b2 = bubble("Okay... next bet!", 40).next_to(mia, UP, buff=0.25).shift(RIGHT * 0.8)
-        self.play(FadeOut(b1), FadeIn(b2, scale=0.6), mia.bounce(), run_time=0.6)
+        b2 = bubble("Okay... next bet!", 40).move_to(self.MIA_TOP).shift(RIGHT * 0.6)
+        self.play(FadeOut(b1), FadeIn(b2, scale=0.6), run_time=0.5)
         q = T("Guess it?", 84, AMBER).move_to([0, 6.0, 0])
-        self.play(FadeIn(q, scale=1.4), self.camera.frame.animate.scale(0.95), run_time=0.5)
-        self.play(mia.blink(), run_time=0.2)
+        self.play(FadeIn(q, scale=1.4), run_time=0.5)
         self.wait(self.left())

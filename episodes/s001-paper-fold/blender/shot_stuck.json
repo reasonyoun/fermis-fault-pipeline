@@ -1,0 +1,29 @@
+{
+ "camera": "CAM_wide",
+ "world": [
+  "#3A3046",
+  0.35
+ ],
+ "wall": "#F0D2A8",
+ "floor": "#C68F5C",
+ "kids": [
+  {
+   "look": "mia",
+   "x": -0.7,
+   "y": 0.75,
+   "s": 1.5,
+   "pose": {
+    "arm_l": 25,
+    "arm_r": 70,
+    "mood": "o"
+   }
+  }
+ ],
+ "sheet": false,
+ "props": "props_kitchen.py",
+ "move": {
+  "type": "push",
+  "amount": 0.25
+ },
+ "fold_anim": true
+}

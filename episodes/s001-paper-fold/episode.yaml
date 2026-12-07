@@ -47,6 +47,7 @@ sources:
     url: https://time.com/5309905/how-high-do-planes-fly/
 beats:
   - id: bet
+    blender: shot_bet.json
     say: "Mia bets her big brother she can fold one sheet of paper all the way to the Moon. He laughs. Who's right? Guess."
     pad: 0.4
   - id: grow
@@ -56,6 +57,7 @@ beats:
     surprise: true            # riser into the "past the Moon" reveal
     say: "Keep going, and at forty-two folds, the stack shoots past the Moon. Mia wins?"
   - id: stuck
+    blender: shot_stuck.json
     sfx:
       - {kind: impact, at: "stuck"}
     say: "So she tries. Easy, easy, harder... stuck. Every fold has to wrap around all the others, and the paper runs out."
@@ -67,5 +69,6 @@ beats:
       - {kind: appear, at: 0.0}   # strip starts unrolling at beat start
     say: "We used her math for Mia's Moon stack. The strip would be so long, light would need over a hundred thousand years to cross it. That's wider than our whole galaxy."
   - id: ending
+    blender: shot_ending.json
     say: "Brother wins. But Mia already has a new bet. Want to guess it?"
     pad: 0.6
