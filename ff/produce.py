@@ -118,6 +118,38 @@ def main():
             hero_clips.append((starts[ids[0]], clip))
             continue
         shutil.rmtree(frames, ignore_errors=True)
+        if tpl and json.loads(spath.read_text()).get("stills"):
+            # stills mode: render a few keyframes only, then ffmpeg zoompan (paper scenes are nearly static; full render took 80 min/shot)
+            sj = json.loads(spath.read_text())
+            tdur = sum(durs[i] for i in ids)
+            nfr = max(2, round(tdur * FPS / 2))
+            if sj.get("fold_anim"):
+                fl = [2] + [int(nfr * (0.08 + 0.72 * i / 7)) + 2 for i in range(1, 8)]
+            else:
+                fl = [1]
+            frames.mkdir(parents=True, exist_ok=True)
+            cmd = ["blender", "-b", "--python-exit-code", "1", ROOT / "blender" / "templates" / "paper_stage.blend", "-P",
+                   ROOT / "blender" / "templates" / "shot.py", "--", frames, str(bw), str(bh), str(nfr), "BLENDER_EEVEE", spath]
+            if shutil.which("xvfb-run") and not os.environ.get("DISPLAY"):
+                cmd = ["xvfb-run", "-a"] + cmd
+            run(cmd, stdout=subprocess.DEVNULL, env=dict(os.environ, FF_PREVIEW=",".join(map(str, fl))))
+            seg = tdur / len(fl)
+            mv = sj.get("move", {}).get("type", "static")
+            zf = 0.07 if mv in ("push", "rise") else 0.0
+            parts = []
+            for k, f in enumerate(fl):
+                png = frames / f"preview_{f:04d}.png"
+                part = frames / f"part_{k}.mp4"
+                nf = max(2, round(seg * FPS))
+                z = f"zoompan=z='{'1+%.3f*on/%d' % (zf, nf) if mv in ('push', 'rise') else ('1.07-0.07*on/%d' % nf if mv == 'pull' else '1.0')}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d={nf}:s={W}x{H}:fps={FPS}"
+                run(["ffmpeg", "-y", "-loglevel", "error", "-i", png, "-vf", f"scale={W*2}:{H*2}:flags=lanczos,{z}",
+                     "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", part])
+                parts.append(part)
+            (frames / "parts.txt").write_text("".join(f"file '{q.as_posix()}'\n" for q in parts))
+            run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", frames / "parts.txt", "-c", "copy", clip])
+            stamp_f.write_text(stamp)
+            hero_clips.append((starts[ids[0]], clip))
+            continue
         if tpl:
             cmd = ["blender", "-b", "--python-exit-code", "1", ROOT / "blender" / "templates" / "paper_stage.blend", "-P",
                    ROOT / "blender" / "templates" / "shot.py", "--", frames, str(bw), str(bh), str(n), "BLENDER_EEVEE", spath]

@@ -25,5 +25,6 @@
   "type": "push",
   "amount": 0.25
  },
- "fold_anim": true
+ "fold_anim": true,
+ "stills": true
 }

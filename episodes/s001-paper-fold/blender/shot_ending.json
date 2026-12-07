@@ -35,5 +35,6 @@
  "move": {
   "type": "pull",
   "amount": 0.3
- }
+ },
+ "stills": true
 }
