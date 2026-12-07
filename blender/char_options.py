@@ -287,7 +287,304 @@ def kid_C(cx, s, who):
         cut(circ(cx, ey - R * 0.6, R * 0.1, n=16, a0=math.pi * 1.1, a1=math.pi * 1.9, rz=R * 0.05), L(4.2), "#E8707A", thick=0.003)
 
 
-build = {"A": kid_A, "B": kid_B, "C": kid_C}[OPT]
+# ================================================================== J: Japanese-motif kids (Mio-chan & Ren-kun look)
+HAIR_J = "#221B1F"; HAIR_HI = "#4A3A44"
+
+
+def face_J(cx, hz, R, who, L, mood="smile"):
+    skin = "#F7D7BC" if who == "mia" else "#F0C8A4"
+    cut(circ(cx, hz, R, sx=1.06), L(3.0), skin)
+    ey = hz - R * 0.08
+    for x in (-0.36, 0.36):
+        cut(oval(cx + x * R, ey, R * 0.08, R * 0.11), L(4.8), INK, thick=0.004)
+        cut(circ(cx + x * R + R * 0.028, ey + R * 0.045, R * 0.03), L(5.2), WHITE, thick=0.003)
+        cut(oval(cx + x * R * 1.5, ey - R * 0.3, R * 0.14, R * 0.085), L(3.4), CHEEK, thick=0.003)
+        cut(limb((cx + x * R - R * 0.09, ey + R * 0.24), (cx + x * R + R * 0.09, ey + R * 0.24), R * 0.035), L(4.6), HAIR_J, thick=0.003)
+    if mood == "grin":
+        cut(circ(cx, ey - R * 0.33, R * 0.19, n=24, a0=math.pi, a1=2 * math.pi, rz=R * 0.17), L(4.0), MOUTH, thick=0.004)
+        cut(rrect(cx, ey - R * 0.37, R * 0.22, R * 0.06, R * 0.02), L(4.4), WHITE, thick=0.003)
+    else:
+        cut(circ(cx, ey - R * 0.34, R * 0.11, n=20, a0=math.pi, a1=2 * math.pi, rz=R * 0.12), L(4.0), MOUTH, thick=0.004)
+    return skin
+
+
+def hair_J(cx, hz, R, who, L, style):
+    if who == "mia":
+        if style == "bun":                                                   # festival bun + flower pin
+            cut(circ(cx, hz + R * 1.1, R * 0.38), L(2.0), HAIR_J)
+            for k in range(5):
+                a = k * 2 * math.pi / 5
+                cut(circ(cx + R * 0.42 + R * 0.12 * math.cos(a), hz + R * 1.05 + R * 0.12 * math.sin(a), R * 0.1), L(1.6), "#F58FA8", thick=0.004)
+            cut(circ(cx + R * 0.42, hz + R * 1.05, R * 0.06), L(1.4), "#FFE08A", thick=0.003)
+            cut(circ(cx, hz + R * 0.1, R * 1.06), L(2.4), HAIR_J)
+        else:                                                                # straight bob, blunt fringe
+            cut(rrect(cx, hz - R * 0.1, R * 2.35, R * 2.2, R * 0.9), L(2.4), HAIR_J)
+        cut(circ(cx, hz + R * 0.02, R * 1.08, a0=0.12, a1=math.pi - 0.12, n=34) + [(cx - R * 0.98, hz + R * 0.36), (cx + R * 0.98, hz + R * 0.36)], L(3.6), HAIR_J)
+        cut(limb((cx - R * 0.55, hz + R * 0.85), (cx + R * 0.05, hz + R * 0.95), R * 0.07), L(3.9), HAIR_HI, thick=0.003)
+        if style != "bun":
+            for x in (-1, 1):
+                cut(rrect(cx + x * R * 0.98, hz - R * 0.3, R * 0.3, R * 1.0, R * 0.14), L(3.6), HAIR_J)
+    else:                                                                    # Ren: short spiky crop with a cowlick
+        pts = circ(cx, hz + R * 0.12, R * 1.08, a0=-0.15, a1=math.pi + 0.15, n=30)
+        cut(pts, L(2.4), HAIR_J)
+        fr = [(cx + R * 1.0, hz + R * 0.25)]
+        for k in range(7):
+            t = k / 6
+            fr.append((cx + R * 1.0 - 2 * R * t, hz + R * (0.55 if k % 2 else 0.4)))
+        cut(circ(cx, hz + R * 0.12, R * 1.08, a0=0.0, a1=math.pi, n=30)[::-1][::-1] + fr[::-1][:0] + [(cx - R * 1.05, hz + R * 0.3)] + fr[1:][::-1][::-1][::-1][::-1], L(3.6), HAIR_J)
+        cut([(cx + R * 0.1, hz + R * 1.15), (cx + R * 0.35, hz + R * 1.5), (cx + R * 0.32, hz + R * 1.1)], L(3.6), HAIR_J)
+
+
+# ---------- anime-style head (generic, no specific character)
+def anime_eye(cx, cz, R, iris, L, base, wink=False):
+    w, h = R * 0.2, R * 0.27
+    cut(circ(cx, cz, w, rz=h, n=30), L(base), WHITE, thick=0.004)
+    cut(circ(cx, cz - h * 0.12, w * 0.82, rz=h * 0.82, n=30), L(base + 0.4), iris, thick=0.004)
+    cut(circ(cx, cz - h * 0.25, w * 0.55, rz=h * 0.48, n=24), L(base + 0.7), "#2A1E2A", thick=0.003)
+    cut(circ(cx, cz - h * 0.45, w * 0.5, rz=h * 0.22, n=20, a0=math.pi, a1=2 * math.pi), L(base + 0.75), _lighter(iris), thick=0.002)
+    cut(circ(cx - w * 0.3, cz + h * 0.2, w * 0.3, rz=w * 0.36), L(base + 1.0), WHITE, thick=0.002)
+    cut(circ(cx + w * 0.35, cz - h * 0.35, w * 0.13), L(base + 1.0), WHITE, thick=0.002)
+    # thick upper lash line with a flick at the outer corner
+    side = 1 if cx > 0 and False else 0
+    top = circ(cx, cz, w * 1.12, rz=h * 1.1, n=24, a0=0.2, a1=math.pi - 0.2)
+    lash = top + [(x, z - h * 0.16) for x, z in top[::-1]]
+    cut(lash, L(base + 1.1), "#1A1420", thick=0.004)
+
+
+def _lighter(c):
+    r, g, b = int(c[1:3], 16), int(c[3:5], 16), int(c[5:7], 16)
+    return "#%02X%02X%02X" % tuple(min(255, int(v * 0.5 + 128)) for v in (r, g, b))
+
+
+def face_AN(cx, hz, R, who, L, mood="smile"):
+    skin = "#FBE1CC" if who == "mia" else "#F5D2B4"
+    pts = circ(cx, hz, R, n=48, sx=1.0)
+    pts = [(x, z if z > hz - R * 0.3 else z - (R - abs(x - cx)) * 0.12) for x, z in pts]   # soft pointed chin
+    cut(pts, L(3.0), skin)
+    ey = hz - R * 0.12
+    iris = "#B5652B" if who == "mia" else "#2E5E9E"
+    for x in (-0.38, 0.38):
+        anime_eye(cx + x * R, ey, R, iris, L, 3.6)
+        cut(oval(cx + x * R * 1.45, ey - R * 0.33, R * 0.15, R * 0.06), L(3.3), CHEEK, thick=0.002)
+        cut(limb((cx + x * R - R * 0.13, ey + R * 0.36), (cx + x * R + R * 0.13, ey + R * 0.38), R * 0.035), L(4.9), "#2A2030", thick=0.002)
+    cut(limb((cx + R * 0.01, ey - R * 0.27), (cx - R * 0.02, ey - R * 0.32), R * 0.025), L(3.4), "#E3A88A", thick=0.002)   # tiny nose
+    if mood == "grin":
+        cut(circ(cx, ey - R * 0.44, R * 0.17, n=24, a0=math.pi, a1=2 * math.pi, rz=R * 0.15), L(3.6), MOUTH, thick=0.004)
+        cut(circ(cx, ey - R * 0.53, R * 0.08, n=16, a0=math.pi * 1.1, a1=math.pi * 1.9, rz=R * 0.04), L(3.9), "#E8707A", thick=0.002)
+    else:
+        cut(circ(cx, ey - R * 0.45, R * 0.08, n=16, a0=math.pi, a1=2 * math.pi, rz=R * 0.07), L(3.6), MOUTH, thick=0.004)
+
+
+def bangs(cx, top_z, R, spikes, L, k, color):
+    """Anime fringe: pointed locks hanging from the hairline. spikes = list of (x_rel, length_rel, lean_rel)."""
+    for (xr, lr, lean) in spikes:
+        x = cx + xr * R
+        cut([(x - R * 0.2, top_z), (x + R * 0.2, top_z), (x + lean * R, top_z - lr * R)], L(k), color)
+
+
+def hair_AN(cx, hz, R, who, L, style):
+    H = "#2A2236" ; HI = "#4E5D9A"
+    if who == "mia":
+        if style == "bun":
+            cut(circ(cx, hz + R * 1.15, R * 0.36), L(2.0), H)
+            for k in range(5):
+                a = k * 2 * math.pi / 5
+                cut(circ(cx + R * 0.42 + R * 0.12 * math.cos(a), hz + R * 1.1 + R * 0.12 * math.sin(a), R * 0.1), L(1.6), "#F58FA8", thick=0.004)
+            cut(circ(cx + R * 0.42, hz + R * 1.1, R * 0.06), L(1.4), "#FFE08A", thick=0.003)
+        else:   # twin tails with red ties
+            for x in (-1, 1):
+                tail = [(cx + x * R * 0.85, hz + R * 0.6), (cx + x * R * 1.45, hz + R * 0.2), (cx + x * R * 1.6, hz - R * 0.6),
+                        (cx + x * R * 1.4, hz - R * 1.3), (cx + x * R * 1.2, hz - R * 0.7), (cx + x * R * 1.05, hz + R * 0.15)]
+                cut(tail, L(1.9), H)
+                cut(circ(cx + x * R * 1.0, hz + R * 0.55, R * 0.12), L(2.6), "#E8475A")
+        cut(circ(cx, hz + R * 0.12, R * 1.12, n=40), L(2.4), H)                      # back of head
+        for x in (-1, 1):                                                              # long side locks
+            cut([(cx + x * R * 1.06, hz + R * 0.4), (cx + x * R * 0.84, hz + R * 0.3), (cx + x * R * 0.98, hz - R * 0.75)], L(3.7), H)
+        cut(circ(cx, hz + R * 0.12, R * 1.1, a0=0.35, a1=math.pi - 0.35, n=30) + [(cx - R * 0.9, hz + R * 0.55), (cx + R * 0.9, hz + R * 0.55)][::-1], L(3.6), H)
+        bangs(cx, hz + R * 0.62, R, [(-0.6, 0.38, -0.75), (-0.25, 0.48, -0.32), (0.1, 0.42, 0.05), (0.42, 0.46, 0.5), (0.7, 0.35, 0.85)], L, 3.65, H)
+    else:   # Ren: spiky shonen crop
+        crown = []
+        n = 9
+        for k in range(n + 1):
+            a = math.pi * (0.05 + 0.9 * k / n)
+            r = R * (1.18 if k % 2 == 0 else 1.45)
+            crown.append((cx + r * math.cos(a) * (0.95 if k % 2 else 1.0), hz + R * 0.1 + r * math.sin(a)))
+        crown = [(cx + R * 1.08, hz - R * 0.05)] + crown + [(cx - R * 1.08, hz - R * 0.05)]
+        cut(crown, L(2.4), H)
+        cut(circ(cx, hz + R * 0.1, R * 1.1, a0=0.3, a1=math.pi - 0.3, n=30) + [(cx - R * 0.95, hz + R * 0.5), (cx + R * 0.95, hz + R * 0.5)][::-1], L(3.6), H)
+        bangs(cx, hz + R * 0.6, R, [(-0.65, 0.5, -0.85), (-0.3, 0.68, -0.45), (0.05, 0.55, -0.1), (0.38, 0.62, 0.25), (0.7, 0.45, 0.9)], L, 3.65, H)
+        for x in (-1, 1):
+            cut([(cx + x * R * 1.0, hz + R * 0.35), (cx + x * R * 0.78, hz + R * 0.3), (cx + x * R * 0.95, hz - R * 0.35)], L(3.7), H)
+    # glossy highlight band ("angel ring")
+    cut(circ(cx - R * 0.05, hz + R * 0.95, R * 0.5, rz=R * 0.09, n=24), L(3.75), HI, thick=0.002)
+
+
+def kid_J(cx, s, who, variant):
+    d = 0.014 * s
+    L = lambda k: 0.0 - k * d
+    main, dark = (YEL, YEL_D) if who == "mia" else (BLU, BLU_D)
+    R = 0.29 * s; hz = 0.6 * s + R * 0.98
+    # ---- behind the body
+    if variant == "school":
+        bag = "#D93A3A" if who == "mia" else "#2A2A33"
+        cut(rrect(cx, 0.43 * s, 0.4 * s, 0.34 * s, 0.07 * s), L(-1.2), bag)                 # randoseru peeking out
+        cut(rrect(cx, 0.6 * s, 0.42 * s, 0.06 * s, 0.03 * s), L(-1.4), bag)
+    if variant == "festival" and who == "mia":
+        for x in (-1, 1):                                                                       # obi bow wings
+            cut([(cx, 0.4 * s), (cx + x * 0.3 * s, 0.5 * s), (cx + x * 0.3 * s, 0.3 * s)], L(-1.2), "#E8475A")
+    # ---- legs
+    for x in (-0.07, 0.07):
+        leg = "#F7D7BC" if who == "mia" else "#F0C8A4"
+        cut(limb((cx + x * s, 0.07 * s), (cx + x * s, 0.24 * s), 0.07 * s), L(0), leg)
+        if variant == "festival":   # geta sandals
+            cut(rrect(cx + x * s, 0.035 * s, 0.13 * s, 0.03 * s, 0.01 * s), L(1), "#C9905A")
+            cut(rrect(cx + x * s, 0.012 * s, 0.11 * s, 0.025 * s, 0.005 * s), L(1.2), "#8A5A33")
+        else:
+            cut(rrect(cx + x * s + 0.015 * s, 0.045 * s, 0.13 * s, 0.07 * s, 0.035 * s), L(1), "#F7F4EC")
+            cut(rrect(cx + x * s + 0.015 * s, 0.018 * s, 0.135 * s, 0.022 * s, 0.01 * s), L(1.3), "#E05A47" if who == "mia" else "#3E95CF")
+    # ---- arms
+    for side in (-1, 1):
+        ang = 25 if side < 0 else (35 if who == "mia" else 20)
+        if variant == "festival" and who == "leo" and side > 0:
+            ang = 120
+        a = math.radians(ang); sx, sz = cx + side * 0.15 * s, 0.5 * s
+        ex, ez = sx + side * math.sin(a) * 0.22 * s, sz - math.cos(a) * 0.22 * s
+        k = 0.5 if ang < 90 else 4.0
+        cut(limb((sx, sz), (ex, ez), 0.08 * s), L(k), main)
+        cut(circ(ex, ez, 0.045 * s), L(k + 0.5), "#F7D7BC" if who == "mia" else "#F0C8A4")
+        if variant == "festival" and who == "leo" and side > 0:      # uchiwa fan
+            cut(limb((ex, ez), (ex + 0.02 * s, ez + 0.16 * s), 0.02 * s), L(k + 0.3), "#C9905A", thick=0.004)
+            cut(circ(ex + 0.03 * s, ez + 0.25 * s, 0.11 * s), L(k + 0.2), "#FFFFFF")
+            cut(circ(ex + 0.03 * s, ez + 0.25 * s, 0.07 * s), L(k + 0.1), "#E8475A", thick=0.004)
+        if variant == "school":
+            cut(limb((sx - side * 0.04 * s, 0.6 * s), (sx - side * 0.02 * s, 0.3 * s), 0.035 * s), L(2.0), "#D93A3A" if who == "mia" else "#2A2A33", thick=0.005)
+    # ---- body
+    if variant == "school":
+        if who == "mia":
+            cut(rrect(cx, 0.48 * s, 0.32 * s, 0.22 * s, 0.05 * s), L(1.2), "#FBFAF5")                    # sailor blouse
+            cut([(cx - 0.17 * s, 0.6 * s), (cx + 0.17 * s, 0.6 * s), (cx + 0.1 * s, 0.52 * s), (cx, 0.44 * s), (cx - 0.1 * s, 0.52 * s)], L(1.8), "#2F3B6B")
+            cut([(cx - 0.06 * s, 0.47 * s), (cx + 0.06 * s, 0.47 * s), (cx, 0.36 * s)], L(2.3), main)            # yellow scarf
+            cut([(cx - 0.21 * s, 0.2 * s), (cx + 0.21 * s, 0.2 * s), (cx + 0.15 * s, 0.4 * s), (cx - 0.15 * s, 0.4 * s)], L(1.4), "#2F3B6B")  # pleated skirt
+            for k in range(5):
+                x = cx - 0.14 * s + k * 0.07 * s
+                cut(limb((x, 0.38 * s), (x * 1.0 + (x - cx) * 0.25, 0.22 * s), 0.006 * s), L(1.8), "#232C52", thick=0.002)
+        else:
+            cut(rrect(cx, 0.45 * s, 0.32 * s, 0.3 * s, 0.05 * s), L(1.2), main)
+            cut(rrect(cx, 0.27 * s, 0.32 * s, 0.12 * s, 0.03 * s), L(1.4), "#2F3B6B")
+        cut(rrect(cx + 0.08 * s, 0.5 * s, 0.07 * s, 0.035 * s, 0.01 * s), L(2.2), WHITE, thick=0.003)            # name tag
+        cut(rrect(cx + 0.08 * s, 0.5 * s, 0.05 * s, 0.006 * s, 0.002 * s), L(2.5), "#D93A3A", thick=0.002)
+    elif variant == "adventure":
+        if who == "mia":   # yellow hooded raincoat
+            cut([(cx - 0.21 * s, 0.18 * s), (cx + 0.21 * s, 0.18 * s), (cx + 0.15 * s, 0.6 * s), (cx - 0.15 * s, 0.6 * s)], L(1.2), main)
+            for k in range(3):
+                cut(circ(cx, 0.28 * s + k * 0.1 * s, 0.018 * s), L(1.8), "#2F3B6B", thick=0.003)
+            cut(rrect(cx - 0.12 * s, 0.3 * s, 0.08 * s, 0.07 * s, 0.02 * s), L(1.7), dark)
+        else:              # sky-blue jacket, zip, navy shorts
+            cut(rrect(cx, 0.46 * s, 0.34 * s, 0.3 * s, 0.05 * s), L(1.2), main)
+            cut(limb((cx, 0.6 * s), (cx, 0.32 * s), 0.012 * s), L(1.8), "#F7F4EC", thick=0.003)
+            cut(rrect(cx, 0.27 * s, 0.33 * s, 0.12 * s, 0.03 * s), L(1.4), "#2F3B6B")
+            cut(rrect(cx + 0.1 * s, 0.5 * s, 0.06 * s, 0.06 * s, 0.015 * s), L(1.8), "#FFC93C", thick=0.004)
+    else:   # festival: yukata (Mio) / jinbei (Ren), wrap collar
+        if who == "mia":
+            cut([(cx - 0.19 * s, 0.17 * s), (cx + 0.19 * s, 0.17 * s), (cx + 0.16 * s, 0.6 * s), (cx - 0.16 * s, 0.6 * s)], L(1.2), main)
+            for (x, z) in ((-0.1, 0.25), (0.08, 0.32), (-0.05, 0.48), (0.1, 0.52), (0.0, 0.22)):
+                cut(circ(cx + x * s, z * s, 0.025 * s), L(1.7), "#FFFFFF", thick=0.003)
+            cut(rrect(cx, 0.41 * s, 0.33 * s, 0.07 * s, 0.01 * s), L(2.0), "#E8475A")                       # obi
+        else:
+            cut(rrect(cx, 0.46 * s, 0.33 * s, 0.28 * s, 0.05 * s), L(1.2), main)
+            cut(rrect(cx, 0.27 * s, 0.33 * s, 0.12 * s, 0.03 * s), L(1.4), BLU_D)
+            for k in range(4):
+                cut(limb((cx - 0.15 * s, 0.36 * s + k * 0.05 * s), (cx + 0.15 * s, 0.36 * s + k * 0.05 * s), 0.006 * s), L(1.7), "#5AA8DC", thick=0.002)
+        cut(limb((cx - 0.09 * s, 0.6 * s), (cx + 0.05 * s, 0.4 * s), 0.03 * s), L(2.2), WHITE, thick=0.004)      # left-over-right collar
+        cut(limb((cx + 0.09 * s, 0.6 * s), (cx + 0.0 * s, 0.47 * s), 0.03 * s), L(2.1), WHITE, thick=0.004)
+    # ---- head
+    hair_AN(cx, hz, R, who, L, "bun" if (variant == "festival") else "tails")
+    face_AN(cx, hz, R, who, L, "grin" if who == "leo" else "smile")
+    if variant == "adventure" and who == "leo":     # goggles pushed up on the forehead
+        cut(rrect(cx, hz + R * 0.72, R * 2.2, R * 0.1, R * 0.04), L(5.5), "#3A3A44")
+        for x in (-0.35, 0.35):
+            cut(circ(cx + x * R, hz + R * 0.75, R * 0.24), L(5.8), "#F2B33D")
+            cut(circ(cx + x * R, hz + R * 0.75, R * 0.17), L(6.1), "#9FD8F5")
+            cut(circ(cx + x * R - R * 0.05, hz + R * 0.8, R * 0.05), L(6.3), WHITE, thick=0.002)
+    if variant == "adventure" and who == "mia":     # big headphones
+        cut(circ(cx, hz + R * 0.2, R * 1.22, a0=0.15, a1=math.pi - 0.15, n=30, rz=R * 1.25) + circ(cx, hz + R * 0.2, R * 1.1, a0=math.pi - 0.15, a1=0.15, n=30, rz=R * 1.13), L(5.4), "#E8475A")
+        for x in (-1, 1):
+            cut(rrect(cx + x * R * 1.12, hz + R * 0.05, R * 0.28, R * 0.48, R * 0.12), L(5.6), "#FFD23C")
+
+
+def kid_K(cx, s, who):
+    """Japanese folklore animals: Mio the kitsune (red shrine bib), Ren the tanuki (leaf on head)."""
+    d = 0.014 * s
+    L = lambda k: 0.0 - k * d
+    main, dark = (YEL, YEL_D) if who == "mia" else (BLU, BLU_D)
+    fur, fur_d = ("#F4A04A", "#D27A2E") if who == "mia" else ("#9A7A62", "#5E4636")
+    light = "#FFF6EA" if who == "mia" else "#E9D6BF"
+    if who == "mia":
+        cut(leaf(cx - 0.27 * s, 0.34 * s, 0.44 * s, 0.17 * s, 145), L(-1), fur)
+        cut(leaf(cx - 0.4 * s, 0.5 * s, 0.14 * s, 0.1 * s, 145), L(-1.6), light)
+    else:
+        cut(leaf(cx + 0.26 * s, 0.26 * s, 0.3 * s, 0.15 * s, 30), L(-1), fur)
+        for k in range(2):
+            cut(rrect(cx + (0.24 + 0.08 * k) * s, (0.25 + 0.045 * k) * s, 0.04 * s, 0.1 * s, 0.01 * s), L(-1.5), fur_d, thick=0.003, rot=60, pivot=(cx + (0.24 + 0.08 * k) * s, (0.25 + 0.045 * k) * s))
+    for x in (-0.07, 0.07):
+        cut(limb((cx + x * s, 0.06 * s), (cx + x * s, 0.24 * s), 0.08 * s), L(0), fur_d if who == "leo" else fur)
+        cut(rrect(cx + x * s, 0.035 * s, 0.13 * s, 0.03 * s, 0.01 * s), L(1), "#C9905A")
+    for side in (-1, 1):
+        ang = 25 if side < 0 else (150 if who == "mia" else 22)
+        a = math.radians(ang); sx, sz = cx + side * 0.15 * s, 0.52 * s
+        ex, ez = sx + side * math.sin(a) * 0.22 * s, sz - math.cos(a) * 0.22 * s
+        k = 0.5 if ang < 90 else 4.2
+        cut(limb((sx, sz), (ex, ez), 0.08 * s), L(k), main)
+        cut(circ(ex, ez, 0.045 * s), L(k + 0.5), fur)
+    if who == "mia":    # happi coat
+        cut([(cx - 0.2 * s, 0.2 * s), (cx + 0.2 * s, 0.2 * s), (cx + 0.15 * s, 0.6 * s), (cx - 0.15 * s, 0.6 * s)], L(1.2), main)
+        cut(rrect(cx, 0.36 * s, 0.32 * s, 0.05 * s, 0.01 * s), L(1.8), "#E8475A")
+    else:               # jinbei
+        cut(rrect(cx, 0.43 * s, 0.4 * s, 0.38 * s, 0.07 * s), L(1.2), main)
+        cut(limb((cx - 0.09 * s, 0.6 * s), (cx + 0.05 * s, 0.38 * s), 0.03 * s), L(2.2), WHITE, thick=0.004)
+    R = 0.3 * s; hz = 0.6 * s + R * 0.9
+    if who == "mia":
+        for x in (-1, 1):
+            base = cx + x * R * 0.55
+            cut([(base - R * 0.33, hz + R * 0.55), (base + R * 0.33, hz + R * 0.55), (base + x * R * 0.18, hz + R * 1.45)], L(1.8), fur)
+            cut([(base - R * 0.18, hz + R * 0.65), (base + R * 0.18, hz + R * 0.65), (base + x * R * 0.14, hz + R * 1.25)], L(2.2), "#3A2430")
+        face = circ(cx, hz, R, sx=1.12, n=48)
+        face = [(x, z) if z > hz - R * 0.2 else (cx + (x - cx) * (1 + 0.25 * (hz - R * 0.2 - z) / R), z) for x, z in face]
+        cut(face, L(2.6), light)
+        for x in (-1, 1):   # kitsune face markings
+            cut([(cx + x * R * 0.25, hz + R * 0.55), (cx + x * R * 0.55, hz + R * 0.35), (cx + x * R * 0.4, hz + R * 0.6)], L(3.1), "#E8475A", thick=0.003)
+        cut([(cx - R * 0.7, hz + R * 0.15), (cx - R * 0.95, hz + R * 0.6), (cx - R * 0.4, hz + R * 0.85), (cx + R * 0.4, hz + R * 0.85), (cx + R * 0.95, hz + R * 0.6), (cx + R * 0.7, hz + R * 0.15), (cx, hz + R * 0.55)], L(2.9), fur)
+        cut(circ(cx, 0.6 * s + 0.01 * s, 0.17 * s, a0=math.pi, a1=2 * math.pi, n=24), L(3.0), "#E8475A")   # shrine bib
+    else:
+        for x in (-1, 1):
+            cut(circ(cx + x * R * 0.75, hz + R * 0.75, R * 0.26), L(1.8), fur_d)
+            cut(circ(cx + x * R * 0.75, hz + R * 0.75, R * 0.14), L(2.2), light)
+        cut(circ(cx, hz, R * 1.04, sx=1.12), L(2.6), fur)
+        cut(oval(cx, hz - R * 0.38, R * 0.55, R * 0.4), L(3.0), light)
+        for x in (-1, 1):   # tanuki eye mask
+            cut(oval(cx + x * R * 0.42, hz + R * 0.02, R * 0.3, R * 0.2), L(3.1), fur_d)
+        cut(leaf(cx + R * 0.1, hz + R * 1.15, R * 0.75, R * 0.35, 75), L(3.3), "#5DAA5A")
+        cut(limb((cx + R * 0.0, hz + R * 0.85), (cx + R * 0.2, hz + R * 1.45), R * 0.03), L(3.5), "#3E7F3D", thick=0.003)
+    ey = hz + R * 0.03
+    for x in (-0.4, 0.4):
+        if who == "mia":
+            cut(circ(cx + x * R, ey, R * 0.12, n=16, a0=0.15, a1=math.pi - 0.15) + circ(cx + x * R, ey, R * 0.075, n=16, a0=math.pi - 0.15, a1=0.15), L(3.6), INK, thick=0.004)
+        else:
+            cut(oval(cx + x * R, ey, R * 0.085, R * 0.11), L(3.6), INK, thick=0.004)
+            cut(circ(cx + x * R + R * 0.03, ey + R * 0.04, R * 0.032), L(4.0), WHITE, thick=0.003)
+        cut(oval(cx + x * R * 1.5, ey - R * 0.32, R * 0.12, R * 0.08), L(3.4), CHEEK, thick=0.003)
+    cut(oval(cx, ey - R * 0.3, R * 0.1, R * 0.07), L(3.8), INK, thick=0.004)
+    if who == "mia":
+        cut(circ(cx, ey - R * 0.5, R * 0.1, n=20, a0=math.pi, a1=2 * math.pi, rz=R * 0.1), L(3.8), MOUTH, thick=0.004)
+    else:
+        cut(circ(cx, ey - R * 0.48, R * 0.18, n=24, a0=math.pi, a1=2 * math.pi, rz=R * 0.18), L(3.8), MOUTH, thick=0.004)
+
+
+build = {"A": kid_A, "B": kid_B, "C": kid_C,
+         "J1": lambda cx, s, who: kid_J(cx, s, who, "school"),
+         "J2": lambda cx, s, who: kid_J(cx, s, who, "festival"),
+         "J3": kid_K,
+         "J4": lambda cx, s, who: kid_J(cx, s, who, "adventure")}[OPT]
 build(-0.42, 1.0, "mia")
 build(0.45, 1.25, "leo")
 
