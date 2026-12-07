@@ -340,8 +340,19 @@ def key_loc(o, f, loc, interp="BEZIER"):
 
 
 def ease_all(interp="BEZIER"):
+    def curves(a):
+        if hasattr(a, "fcurves"):                       # Blender < 4.4
+            return list(a.fcurves)
+        out = []                                         # Blender 4.4+ layered actions
+        for layer in getattr(a, "layers", []):
+            for strip in layer.strips:
+                for slot in a.slots:
+                    cb = strip.channelbag(slot)
+                    if cb:
+                        out += list(cb.fcurves)
+        return out
     for a in bpy.data.actions:
-        for fc in a.fcurves:
+        for fc in curves(a):
             for k in fc.keyframe_points:
                 k.interpolation = interp
                 k.easing = "AUTO"

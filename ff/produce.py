@@ -119,10 +119,10 @@ def main():
             continue
         shutil.rmtree(frames, ignore_errors=True)
         if tpl:
-            cmd = ["blender", "-b", ROOT / "blender" / "templates" / "paper_stage.blend", "-P",
+            cmd = ["blender", "-b", "--python-exit-code", "1", ROOT / "blender" / "templates" / "paper_stage.blend", "-P",
                    ROOT / "blender" / "templates" / "shot.py", "--", frames, str(bw), str(bh), str(n), "BLENDER_EEVEE", spath]
         else:
-            cmd = ["blender", "-b", "-P", spath, "--", frames, str(bw), str(bh), str(n), "BLENDER_EEVEE", *bargs]
+            cmd = ["blender", "-b", "--python-exit-code", "1", "-P", spath, "--", frames, str(bw), str(bh), str(n), "BLENDER_EEVEE", *bargs]
         if shutil.which("xvfb-run") and not os.environ.get("DISPLAY"):
             cmd = ["xvfb-run", "-a"] + cmd
         run(cmd, stdout=subprocess.DEVNULL)
