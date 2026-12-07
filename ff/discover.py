@@ -215,7 +215,7 @@ JARGON = re.compile(r"\b(quantum|entropy|thermodynamic|relativistic|eigen|tensor
                     r"spectroscopy|isotope|enzyme|polymer|derivative|integral|algorithm|semiconductor|"
                     r"photon|neutrino|boson|fermion|mitochondria|catalyst)\b", re.I)
 ADULT = re.compile(r"\b(alcohol|beer|wine|drunk|drug|weed|cigarette|vape|gambl|casino|tax|mortgage|salary|"
-                   r"dating|pregnan|period|kill|death|die|dead|murder|gore)\b", re.I)
+                   r"dating|pregnan|period|kill|death|die|dead|murder|gore|hump|mate|mating|naked|butt)\b", re.I)
 
 
 # Quality gate: autocomplete is full of fragments, tutorials, song/game titles.
@@ -227,7 +227,7 @@ THINGS = re.compile(r"\b(dog|cat|animal|dinosaur|shark|whale|bird|bug|ant|spider
                     r"car|plane|train|bike|elevator|magnet|battery|electricity|energy|light|sound|gravity|"
                     r"air|metal|glass|salt|sugar|soap|mirror|microwave|fridge|tree|plant|flower|leaf|"
                     r"atom|black hole|galaxy|mountain|desert|cave|river|human|people|baby|kid)(?:s|es)?\b", re.I)
-NOT_QUESTION = re.compile(r"(?i)(^how to\b|\b(i|i'm|i'll|me|my)\b|\byou are\b|\bare you\b|\b(hood|token|raid)\b|\b(filter|song|lyrics|remix|"
+NOT_QUESTION = re.compile(r"(?i)(^how to\b|\b(i|i'm|i'll|me|my|u|ur)\b|\byou are\b|\bare you\b|\b(hood|token|raid)\b|\b(filter|song|lyrics|remix|"
                           r"episode|season|game|granny|roblox|minecraft|fortnite|anime|one piece|meme|tiktok|"
                           r"prank|asmr|movie|trailer|recipe|review|unboxing|vs\b))")
 DANGLING = {"it", "is", "are", "the", "a", "an", "of", "with", "to", "and", "or", "for", "in", "on", "be", "can"}
