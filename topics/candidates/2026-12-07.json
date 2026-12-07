@@ -4,34 +4,67 @@
   "sources": [
    "yt_autocomplete"
   ],
-  "ac_hits": 12,
+  "ac_hits": 14,
   "ac_best_rank": 0,
   "field": "earth_science",
   "format": "why",
   "kid_fit": 1.3,
-  "demand": 9.99,
+  "demand": 9.79,
   "competition": 2.1,
-  "score": 9.84,
+  "score": 9.64,
   "comp": {
    "ok": true,
-   "median_views": 977439,
-   "max_views": 3568776,
+   "median_views": 611347,
+   "max_views": 3597692,
    "recent_100k_hits": 0,
    "on_topic_results": 1,
    "top": [
     {
-     "title": "Why We Can’t Truly Explore the Ocean",
-     "views": 336434,
-     "age_y": 5.0
-    },
-    {
      "title": "The Real Reason Why We Don't Explore The Oceans | Unveiled",
-     "views": 806842,
+     "views": 806856,
      "age_y": 5.0
     },
     {
      "title": "Why We Can't Truly Explore the Antarctic Ocean",
-     "views": 1274396,
+     "views": 1276944,
+     "age_y": 5.0
+    },
+    {
+     "title": "Why We Can’t Truly Explore the Ocean",
+     "views": 336488,
+     "age_y": 5.0
+    }
+   ]
+  }
+ },
+ {
+  "q": "why do birds tuck paper",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 1,
+  "field": "materials",
+  "format": "why",
+  "kid_fit": 2.1,
+  "demand": 6.32,
+  "competition": 0.0,
+  "score": 9.47,
+  "comp": {
+   "ok": true,
+   "median_views": 51992,
+   "max_views": 102934,
+   "recent_100k_hits": 0,
+   "on_topic_results": 0,
+   "top": [
+    {
+     "title": "Lovebird Makes Pretty Paper Tail || ViralHog",
+     "views": 102934,
+     "age_y": 5.0
+    },
+    {
+     "title": "Peaches the Lovebird Shreds Paper & Tucks it Under her Wings",
+     "views": 1051,
      "age_y": 5.0
     }
    ]
@@ -42,34 +75,34 @@
   "sources": [
    "yt_autocomplete"
   ],
-  "ac_hits": 5,
-  "ac_best_rank": 1,
+  "ac_hits": 4,
+  "ac_best_rank": 2,
   "field": "general",
   "format": "why",
   "kid_fit": 1.3,
-  "demand": 8.35,
+  "demand": 7.6,
   "competition": 0.6,
-  "score": 9.7,
+  "score": 8.95,
   "comp": {
    "ok": true,
-   "median_views": 56354,
-   "max_views": 440516,
+   "median_views": 25386,
+   "max_views": 246578,
    "recent_100k_hits": 0,
    "on_topic_results": 1,
    "top": [
-    {
-     "title": "Why the wildfire smoke is DANGEROUS for everyone | Doctor explains",
-     "views": 37716,
-     "age_y": 5.0
-    },
     {
      "title": "Why Is the Sky Smoky? 🌫️ | Wildfires, Smoke, PM2.5 & Air Quality for Kids | STEM Science Song",
      "views": 134,
      "age_y": 5.0
     },
     {
-     "title": "Canada Wildfire Smoke Harms Air Quality for Millions in US",
-     "views": 440516,
+     "title": "Smoke In the Sky",
+     "views": 246578,
+     "age_y": 5.0
+    },
+    {
+     "title": "Smoke from Canadian wildfires affects air quality, skies in Northeast U.S.",
+     "views": 13056,
      "age_y": 5.0
     }
    ]
@@ -85,33 +118,232 @@
   "field": "thermodynamics",
   "format": "why",
   "kid_fit": 1.3,
-  "demand": 7.69,
-  "competition": 0.6,
-  "score": 9.04,
+  "demand": 7.68,
+  "competition": 1.2,
+  "score": 8.43,
   "comp": {
    "ok": true,
-   "median_views": 48417,
-   "max_views": 542209,
+   "median_views": 47896,
+   "max_views": 542304,
    "recent_100k_hits": 0,
-   "on_topic_results": 1,
+   "on_topic_results": 2,
    "top": [
     {
-     "title": "STOP Using Cold Therapy for Acute Injuries",
-     "views": 158933,
-     "age_y": 5.0
-    },
-    {
      "title": "How Does Icing an Injury Help?",
-     "views": 542209,
+     "views": 542304,
      "age_y": 5.0
     },
     {
-     "title": "Ice DOESN\"T Help Heal Joint Sprains Quicker (2026)",
-     "views": 132885,
+     "title": "Does Ice Help Inflammation?",
+     "views": 317,
+     "age_y": 5.0
+    },
+    {
+     "title": "Does ice really reduce swelling and speed up healing?",
+     "views": 205,
      "age_y": 5.0
     }
    ]
   }
+ },
+ {
+  "q": "why does ice expand",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 4,
+  "ac_best_rank": 1,
+  "field": "thermodynamics",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 8.46,
+  "competition": 2.7,
+  "score": 7.71,
+  "comp": {
+   "ok": true,
+   "median_views": 72932,
+   "max_views": 2517723,
+   "recent_100k_hits": 0,
+   "on_topic_results": 2,
+   "top": [
+    {
+     "title": "Freezing water expands. What if you don't let it?",
+     "views": 2517723,
+     "age_y": 5.0
+    },
+    {
+     "title": "Why does water expand when it freezes? - Naked Science Scrapbook",
+     "views": 249529,
+     "age_y": 5.0
+    },
+    {
+     "title": "Why does ice float in water? - George Zaidan and Charles Morton",
+     "views": 2055431,
+     "age_y": 5.0
+    }
+   ]
+  }
+ },
+ {
+  "q": "how fast food is made",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "mechanics",
+  "format": "number",
+  "kid_fit": 2.1,
+  "demand": 7.0,
+  "competition": 2.7,
+  "score": 7.45,
+  "comp": {
+   "ok": true,
+   "median_views": 1128548,
+   "max_views": 6463884,
+   "recent_100k_hits": 0,
+   "on_topic_results": 2,
+   "top": [
+    {
+     "title": "How It's Made: McDonald's Fries, Chicken Nuggets, Coca Cola, Pepperoni",
+     "views": 3126415,
+     "age_y": 5.0
+    },
+    {
+     "title": "How Fast Food Favorites Are Made 🍔🍟 | Unwrapped (Throwback)",
+     "views": 645417,
+     "age_y": 5.0
+    },
+    {
+     "title": "How It's Made: KFC’s Fried Chicken, McDonald's Big Mac, Domino's Pepperoni Pizza",
+     "views": 6463884,
+     "age_y": 5.0
+    }
+   ]
+  }
+ },
+ {
+  "q": "what happens if you eat poop",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "biology",
+  "format": "what_if",
+  "kid_fit": 2.1,
+  "demand": 7.0,
+  "competition": 2.7,
+  "score": 7.45,
+  "comp": {
+   "ok": true,
+   "median_views": 1863509,
+   "max_views": 3588091,
+   "recent_100k_hits": 0,
+   "on_topic_results": 2,
+   "top": [
+    {
+     "title": "Why Do People Eat Human Poop?",
+     "views": 138928,
+     "age_y": 5.0
+    },
+    {
+     "title": "Why Do Some Animals Eat Poop?",
+     "views": 3588091,
+     "age_y": 5.0
+    }
+   ]
+  }
+ },
+ {
+  "q": "why do birds bathe",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 4,
+  "ac_best_rank": 1,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 6.6,
+  "competition": 1.2,
+  "score": 7.35,
+  "comp": {
+   "ok": true,
+   "median_views": 622,
+   "max_views": 368710,
+   "recent_100k_hits": 0,
+   "on_topic_results": 2,
+   "top": [
+    {
+     "title": "Why Do Birds Take Baths?",
+     "views": 9773,
+     "age_y": 5.0
+    },
+    {
+     "title": "The Secret Reason Birds Bathe — It Has Nothing to Do With Being Clean",
+     "views": 368710,
+     "age_y": 5.0
+    },
+    {
+     "title": "WHY DO BIRDS BATHE? (3 Different ways that birds bathe)",
+     "views": 608,
+     "age_y": 5.0
+    }
+   ]
+  }
+ },
+ {
+  "q": "why do cats loaf",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 3,
+  "ac_best_rank": 1,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 8.6,
+  "competition": 3.3,
+  "score": 7.25,
+  "comp": {
+   "ok": true,
+   "median_views": 1778442,
+   "max_views": 4666902,
+   "recent_100k_hits": 0,
+   "on_topic_results": 3,
+   "top": [
+    {
+     "title": "What is the Cat Loaf? | Why Does My Cat Sit in a Loaf?",
+     "views": 250772,
+     "age_y": 5.0
+    },
+    {
+     "title": "Why do Cats Sit in a Loaf | Inverse",
+     "views": 1778442,
+     "age_y": 5.0
+    },
+    {
+     "title": "The Science Behind Cat Loafing",
+     "views": 3727,
+     "age_y": 5.0
+    }
+   ]
+  }
+ },
+ {
+  "q": "why is the ocean terrified of blue whales",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "earth_science",
+  "format": "why",
+  "kid_fit": 2.1,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 7.15
  },
  {
   "q": "how big is the fire in canada",
@@ -123,137 +355,9 @@
   "field": "chemistry",
   "format": "explain",
   "kid_fit": 2.1,
-  "demand": 6.25,
-  "competition": 0.6,
-  "score": 8.8,
-  "comp": {
-   "ok": true,
-   "median_views": 176153,
-   "max_views": 1194998,
-   "recent_100k_hits": 0,
-   "on_topic_results": 1,
-   "top": [
-    {
-     "title": "Canada On Fire: Fighting the Largest Canadian Wildfire in Recorded History | Foreign Correspondent",
-     "views": 881328,
-     "age_y": 5.0
-    },
-    {
-     "title": "What is causing all the wildfires in Canada?",
-     "views": 168335,
-     "age_y": 5.0
-    },
-    {
-     "title": "Every Insane Wildfire Record in Canada Explained in 21 Minutes",
-     "views": 16,
-     "age_y": 5.0
-    }
-   ]
-  }
- },
- {
-  "q": "why do dogs hump u",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 3,
-  "ac_best_rank": 1,
-  "field": "general",
-  "format": "why",
-  "kid_fit": 1.3,
-  "demand": 7.31,
-  "competition": 0.6,
-  "score": 8.66,
-  "comp": {
-   "ok": true,
-   "median_views": 50703,
-   "max_views": 50703,
-   "recent_100k_hits": 0,
-   "on_topic_results": 1,
-   "top": [
-    {
-     "title": "Our Hump Day 🐕🐕❤️",
-     "views": 50703,
-     "age_y": 5.0
-    }
-   ]
-  }
- },
- {
-  "q": "how much energy does ai use",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 4,
-  "ac_best_rank": 0,
-  "field": "energy",
-  "format": "number",
-  "kid_fit": 0.5,
-  "demand": 9.68,
-  "competition": 2.1,
-  "score": 8.33,
-  "comp": {
-   "ok": true,
-   "median_views": 474177,
-   "max_views": 6282059,
-   "recent_100k_hits": 0,
-   "on_topic_results": 1,
-   "top": [
-    {
-     "title": "No, your AI prompts aren’t causing an energy crisis",
-     "views": 144666,
-     "age_y": 5.0
-    },
-    {
-     "title": "We did the math on AI’s energy footprint. Here’s the story you haven’t heard.",
-     "views": 15602,
-     "age_y": 5.0
-    },
-    {
-     "title": "How much energy AI really needs. And why that's not its main problem.",
-     "views": 277624,
-     "age_y": 5.0
-    }
-   ]
-  }
- },
- {
-  "q": "why does ice expand",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 3,
-  "ac_best_rank": 1,
-  "field": "thermodynamics",
-  "format": "why",
-  "kid_fit": 1.3,
-  "demand": 7.87,
-  "competition": 2.1,
-  "score": 7.72,
-  "comp": {
-   "ok": true,
-   "median_views": 184498,
-   "max_views": 2517639,
-   "recent_100k_hits": 0,
-   "on_topic_results": 1,
-   "top": [
-    {
-     "title": "Neil deGrasse Tyson Explains Freezing Water",
-     "views": 119474,
-     "age_y": 5.0
-    },
-    {
-     "title": "What Happens When You Freeze Water in a Container So Strong It Can’t Expand?",
-     "views": 801397,
-     "age_y": 5.0
-    },
-    {
-     "title": "Why does ice float in water? - George Zaidan and Charles Morton",
-     "views": 2055180,
-     "age_y": 5.0
-    }
-   ]
-  }
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 7.15
  },
  {
   "q": "why does ice spice talk about poop",
@@ -354,6 +458,82 @@
   "score": 7.15
  },
  {
+  "q": "what if the sun become a red giant",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 4,
+  "ac_best_rank": 1,
+  "field": "astronomy",
+  "format": "what_if",
+  "kid_fit": 1.3,
+  "demand": 9.2,
+  "competition": 4.2,
+  "score": 6.95,
+  "comp": {
+   "ok": true,
+   "median_views": 396508,
+   "max_views": 1189959,
+   "recent_100k_hits": 0,
+   "on_topic_results": 7,
+   "top": [
+    {
+     "title": "What If Sun Become Red Giant | View From Different Planets",
+     "views": 431327,
+     "age_y": 5.0
+    },
+    {
+     "title": "Aftermath:Red Giant. When the sun dies.",
+     "views": 107759,
+     "age_y": 5.0
+    },
+    {
+     "title": "Sun becomes red giant",
+     "views": 385226,
+     "age_y": 5.0
+    }
+   ]
+  }
+ },
+ {
+  "q": "why do birds eat rocks",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 0,
+  "field": "biology",
+  "format": "why",
+  "kid_fit": 2.1,
+  "demand": 5.0,
+  "competition": 1.2,
+  "score": 6.95,
+  "comp": {
+   "ok": true,
+   "median_views": 434,
+   "max_views": 2150,
+   "recent_100k_hits": 0,
+   "on_topic_results": 2,
+   "top": [
+    {
+     "title": "Why do Birds Eat Rocks? - Ask A Zookeeper 5",
+     "views": 2150,
+     "age_y": 5.0
+    },
+    {
+     "title": "Why Birds Eat Dirt and Stones Every Day",
+     "views": 111,
+     "age_y": 5.0
+    },
+    {
+     "title": "Do Birds Really Eat Rocks?",
+     "views": 222,
+     "age_y": 5.0
+    }
+   ]
+  }
+ },
+ {
   "q": "why does the sun go on shining",
   "sources": [
    "yt_autocomplete"
@@ -396,13 +576,13 @@
   "score": 6.95
  },
  {
-  "q": "why do cats attack owners",
+  "q": "why do cats react to voices",
   "sources": [
    "yt_autocomplete"
   ],
   "ac_hits": 2,
   "ac_best_rank": 0,
-  "field": "general",
+  "field": "thermodynamics",
   "format": "why",
   "kid_fit": 1.3,
   "demand": 5.0,
@@ -704,20 +884,6 @@
   "score": 6.95
  },
  {
-  "q": "how do animals mate",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 0,
-  "field": "biology",
-  "format": "explain",
-  "kid_fit": 1.3,
-  "demand": 5.0,
-  "competition": 0.0,
-  "score": 6.95
- },
- {
   "q": "how do animals communicate",
   "sources": [
    "yt_autocomplete"
@@ -760,6 +926,20 @@
   "score": 6.95
  },
  {
+  "q": "how do animals navigate",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 0,
+  "field": "biology",
+  "format": "explain",
+  "kid_fit": 1.3,
+  "demand": 5.0,
+  "competition": 0.0,
+  "score": 6.95
+ },
+ {
   "q": "why do birds chirp in the morning",
   "sources": [
    "yt_autocomplete"
@@ -786,6 +966,20 @@
   "demand": 5.0,
   "competition": 0.0,
   "score": 6.95
+ },
+ {
+  "q": "why do birds sing so gay",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 3,
+  "ac_best_rank": 3,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.8,
+  "competition": 0.0,
+  "score": 6.75
  },
  {
   "q": "why do zombies eat brains",
@@ -872,20 +1066,6 @@
   "score": 6.75
  },
  {
-  "q": "does the sky exist",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 3,
-  "ac_best_rank": 3,
-  "field": "general",
-  "format": "explain",
-  "kid_fit": 1.3,
-  "demand": 4.8,
-  "competition": 0.0,
-  "score": 6.75
- },
- {
   "q": "why the sky falls",
   "sources": [
    "yt_autocomplete"
@@ -912,6 +1092,82 @@
   "demand": 3.6,
   "competition": 0.0,
   "score": 6.75
+ },
+ {
+  "q": "why do cats scratch",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 3,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 7.92,
+  "competition": 3.3,
+  "score": 6.57,
+  "comp": {
+   "ok": true,
+   "median_views": 83297,
+   "max_views": 3026537,
+   "recent_100k_hits": 0,
+   "on_topic_results": 3,
+   "top": [
+    {
+     "title": "Why Do Cats Love Scratching? | COLOSSAL QUESTIONS",
+     "views": 706869,
+     "age_y": 5.0
+    },
+    {
+     "title": "My CAT Is SCRATCHING Themselves RAW 🐱 (7 Causes and Solutions)",
+     "views": 78825,
+     "age_y": 5.0
+    },
+    {
+     "title": "Why Do CATS SCRATCH FURNITURE? The Secret Behind Feline Behavior!",
+     "views": 125,
+     "age_y": 5.0
+    }
+   ]
+  }
+ },
+ {
+  "q": "what happens if you fall into a volcano",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "mechanics",
+  "format": "what_if",
+  "kid_fit": 2.1,
+  "demand": 7.0,
+  "competition": 3.6,
+  "score": 6.55,
+  "comp": {
+   "ok": true,
+   "median_views": 2553823,
+   "max_views": 17975847,
+   "recent_100k_hits": 0,
+   "on_topic_results": 1,
+   "top": [
+    {
+     "title": "What Happens If You Fall Into a Volcano?",
+     "views": 1261214,
+     "age_y": 5.0
+    },
+    {
+     "title": "Timeline: If You Fell Into A Volcano",
+     "views": 2349334,
+     "age_y": 5.0
+    },
+    {
+     "title": "What If We Dumped Our Trash Into VOLCANOES? | The Dr Binocs Show | Peekaboo Kidz",
+     "views": 2758313,
+     "age_y": 5.0
+    }
+   ]
+  }
  },
  {
   "q": "why do orcas eat ice",
@@ -956,20 +1212,6 @@
   "score": 6.55
  },
  {
-  "q": "why do cats hiss",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 1,
-  "field": "general",
-  "format": "why",
-  "kid_fit": 1.3,
-  "demand": 4.6,
-  "competition": 0.0,
-  "score": 6.55
- },
- {
   "q": "why do cats follow you to the bathroom",
   "sources": [
    "yt_autocomplete"
@@ -991,6 +1233,20 @@
   "ac_hits": 2,
   "ac_best_rank": 1,
   "field": "mechanics",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.6,
+  "competition": 0.0,
+  "score": 6.55
+ },
+ {
+  "q": "why does the sky isabel davis",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 1,
+  "field": "general",
   "format": "why",
   "kid_fit": 1.3,
   "demand": 4.6,
@@ -1096,6 +1352,20 @@
   "score": 6.55
  },
  {
+  "q": "what if the moon fell",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 1,
+  "field": "astronomy",
+  "format": "what_if",
+  "kid_fit": 1.3,
+  "demand": 4.6,
+  "competition": 0.0,
+  "score": 6.55
+ },
+ {
   "q": "what is the moon phase today",
   "sources": [
    "yt_autocomplete"
@@ -1124,44 +1394,6 @@
   "score": 6.55
  },
  {
-  "q": "what happens if you don't sleep",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 4,
-  "ac_best_rank": 2,
-  "field": "biology",
-  "format": "what_if",
-  "kid_fit": 1.3,
-  "demand": 9.2,
-  "competition": 4.8,
-  "score": 6.35,
-  "comp": {
-   "ok": true,
-   "median_views": 2048869,
-   "max_views": 15072911,
-   "recent_100k_hits": 0,
-   "on_topic_results": 3,
-   "top": [
-    {
-     "title": "What would happen if you didn’t sleep? - Claudia Aguirre",
-     "views": 15072911,
-     "age_y": 5.0
-    },
-    {
-     "title": "What Happens To Your Body And Brain If You Don't Get Sleep | The Human Body",
-     "views": 7123356,
-     "age_y": 5.0
-    },
-    {
-     "title": "Timeline: What If You Stopped Sleeping",
-     "views": 316585,
-     "age_y": 5.0
-    }
-   ]
-  }
- },
- {
   "q": "why does jennifer not eat food",
   "sources": [
    "yt_autocomplete"
@@ -1172,20 +1404,6 @@
   "format": "why",
   "kid_fit": 2.1,
   "demand": 3.2,
-  "competition": 0.0,
-  "score": 6.35
- },
- {
-  "q": "why do birds sing so gay",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 3,
-  "ac_best_rank": 4,
-  "field": "general",
-  "format": "why",
-  "kid_fit": 1.3,
-  "demand": 4.4,
   "competition": 0.0,
   "score": 6.35
  },
@@ -1302,6 +1520,20 @@
   "score": 6.35
  },
  {
+  "q": "why do dogs like squeaky toys",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 2,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 2.1,
+  "demand": 3.2,
+  "competition": 0.0,
+  "score": 6.35
+ },
+ {
   "q": "why do dogs move in their sleep",
   "sources": [
    "yt_autocomplete"
@@ -1386,44 +1618,6 @@
   "score": 6.35
  },
  {
-  "q": "why is the sky red",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 11,
-  "ac_best_rank": 0,
-  "field": "general",
-  "format": "why",
-  "kid_fit": 1.3,
-  "demand": 7.98,
-  "competition": 3.6,
-  "score": 6.33,
-  "comp": {
-   "ok": true,
-   "median_views": 9565,
-   "max_views": 561988,
-   "recent_100k_hits": 0,
-   "on_topic_results": 6,
-   "top": [
-    {
-     "title": "Why Is the Sky Blue? (And Why Sunsets Are Red)",
-     "views": 3,
-     "age_y": 5.0
-    },
-    {
-     "title": "Why are sunsets red? | #aumsum #kids #science #education #children",
-     "views": 561988,
-     "age_y": 5.0
-    },
-    {
-     "title": "Why Is The Sunset Red?",
-     "views": 200847,
-     "age_y": 5.0
-    }
-   ]
-  }
- },
- {
   "q": "why do dogs jump off bridge",
   "sources": [
    "yt_autocomplete"
@@ -1438,244 +1632,78 @@
   "score": 6.32,
   "comp": {
    "ok": true,
-   "median_views": 294183,
-   "max_views": 6320015,
+   "median_views": 294186,
+   "max_views": 6323271,
    "recent_100k_hits": 0,
    "on_topic_results": 3,
    "top": [
     {
-     "title": "Dogs Keep Jumping Off This Bridge to Their Death...",
-     "views": 6320015,
+     "title": "The Dog Suicide Bridge | Why Have Hundreds of Dogs Jumped?",
+     "views": 653574,
      "age_y": 5.0
     },
     {
-     "title": "Why Are So Many Dogs Jumping Off This Bridge? | Mystery Girl",
-     "views": 516448,
+     "title": "Dogs Keep Jumping Off This Bridge to Their Death...",
+     "views": 6323271,
      "age_y": 5.0
     },
     {
      "title": "Scotland Bridge Leads Dogs to Their Death",
-     "views": 885843,
+     "views": 885855,
      "age_y": 5.0
     }
    ]
   }
  },
  {
-  "q": "why do cats make biscuits",
+  "q": "how much energy does ai use",
   "sources": [
    "yt_autocomplete"
   ],
-  "ac_hits": 3,
+  "ac_hits": 4,
   "ac_best_rank": 0,
-  "field": "general",
-  "format": "why",
-  "kid_fit": 1.3,
-  "demand": 8.22,
+  "field": "energy",
+  "format": "number",
+  "kid_fit": 0.5,
+  "demand": 9.42,
   "competition": 3.9,
   "score": 6.27,
   "comp": {
    "ok": true,
-   "median_views": 164742,
-   "max_views": 3024038,
+   "median_views": 265112,
+   "max_views": 2067014,
    "recent_100k_hits": 0,
    "on_topic_results": 4,
    "top": [
     {
-     "title": "Why Do Cats Knead?",
-     "views": 1401002,
+     "title": "How much electricity does AI actually use?",
+     "views": 55948,
      "age_y": 5.0
     },
     {
-     "title": "Why Do Cats Knead? | Understanding This Adorable Cat Behavior",
-     "views": 28178,
+     "title": "How much energy do AI searches really use? - The Climate Question podcast, BBC World Service",
+     "views": 294832,
      "age_y": 5.0
     },
     {
-     "title": "5 Signs Your CAT DOESN'T LOVE You (Even If You Think They Do)",
-     "views": 2261633,
+     "title": "Why are AI data centers using so much electricity? - Sajan Saini",
+     "views": 671139,
      "age_y": 5.0
     }
    ]
   }
  },
  {
-  "q": "why do birds tuck paper",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 1,
-  "field": "materials",
-  "format": "why",
-  "kid_fit": 2.1,
-  "demand": 4.62,
-  "competition": 1.5,
-  "score": 6.27,
-  "comp": {
-   "ok": true,
-   "median_views": 1051,
-   "max_views": 2966706,
-   "recent_100k_hits": 0,
-   "on_topic_results": 0,
-   "top": [
-    {
-     "title": "Lovebird Makes Pretty Paper Tail || ViralHog",
-     "views": 102930,
-     "age_y": 5.0
-    },
-    {
-     "title": "Lovebirds Shred Paper for Tail Feathers - 1867559",
-     "views": 495,
-     "age_y": 5.0
-    },
-    {
-     "title": "Why do Lovebirds cut paper and put it in their tails? |Parrots|Budgies|Cockatiels",
-     "views": 3057,
-     "age_y": 5.0
-    }
-   ]
-  }
- },
- {
-  "q": "why do birds bite you",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 3,
-  "ac_best_rank": 1,
-  "field": "general",
-  "format": "why",
-  "kid_fit": 1.3,
-  "demand": 7.32,
-  "competition": 3.0,
-  "score": 6.27,
-  "comp": {
-   "ok": true,
-   "median_views": 51967,
-   "max_views": 1481422,
-   "recent_100k_hits": 0,
-   "on_topic_results": 5,
-   "top": [
-    {
-     "title": "5 Reasons Your Bird Bites You",
-     "views": 79577,
-     "age_y": 5.0
-    },
-    {
-     "title": "7 TIPS ON HOW TO STOP YOUR BIRD FROM BITING | Why Your Bird Bites You and How to Avoid Getting Bit",
-     "views": 1384101,
-     "age_y": 5.0
-    },
-    {
-     "title": "Understanding Bird Biting: Why Birds Bite",
-     "views": 24357,
-     "age_y": 5.0
-    }
-   ]
-  }
- },
- {
-  "q": "what if the sun become a red giant",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 4,
-  "ac_best_rank": 1,
-  "field": "astronomy",
-  "format": "what_if",
-  "kid_fit": 1.3,
-  "demand": 9.02,
-  "competition": 4.8,
-  "score": 6.17,
-  "comp": {
-   "ok": true,
-   "median_views": 261063,
-   "max_views": 628493,
-   "recent_100k_hits": 0,
-   "on_topic_results": 8,
-   "top": [
-    {
-     "title": "What If the Sun Got Bigger and Couldn't Stop?",
-     "views": 137073,
-     "age_y": 5.0
-    },
-    {
-     "title": "What If Sun Become Red Giant | View From Different Planets",
-     "views": 431231,
-     "age_y": 5.0
-    },
-    {
-     "title": "Sun becomes red giant",
-     "views": 385054,
-     "age_y": 5.0
-    }
-   ]
-  }
- },
- {
-  "q": "what happens if you drink too much water",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 4,
-  "ac_best_rank": 1,
-  "field": "general",
-  "format": "what_if",
-  "kid_fit": 1.3,
-  "demand": 8.71,
-  "competition": 4.5,
-  "score": 6.16,
-  "comp": {
-   "ok": true,
-   "median_views": 129091,
-   "max_views": 9532557,
-   "recent_100k_hits": 0,
-   "on_topic_results": 5,
-   "top": [
-    {
-     "title": "Timeline: What If You Stopped Drinking Water?",
-     "views": 740569,
-     "age_y": 5.0
-    },
-    {
-     "title": "💧 What Drinking Too Much Water Does to Your Body! 😲",
-     "views": 129091,
-     "age_y": 5.0
-    },
-    {
-     "title": "What If You Drink Too Much Water? | Water Intoxication | Overhydration Side Effects | Dr. Binocs",
-     "views": 9532557,
-     "age_y": 5.0
-    }
-   ]
-  }
- },
- {
-  "q": "why does the sky isabel davis",
+  "q": "does the sky exist",
   "sources": [
    "yt_autocomplete"
   ],
   "ac_hits": 2,
   "ac_best_rank": 2,
   "field": "general",
-  "format": "why",
+  "format": "explain",
   "kid_fit": 1.3,
   "demand": 4.2,
-  "competition": 0.0,
-  "score": 6.15
- },
- {
-  "q": "why there is no star in the sky",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 5,
-  "field": "astronomy",
-  "format": "why",
-  "kid_fit": 2.1,
-  "demand": 3.0,
   "competition": 0.0,
   "score": 6.15
  },
@@ -1708,6 +1736,20 @@
   "score": 6.15
  },
  {
+  "q": "ice benefits on skin",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 2,
+  "field": "thermodynamics",
+  "format": "explain",
+  "kid_fit": 1.3,
+  "demand": 4.2,
+  "competition": 0.0,
+  "score": 6.15
+ },
+ {
   "q": "what if the sun gets bigger",
   "sources": [
    "yt_autocomplete"
@@ -1723,6 +1765,20 @@
  },
  {
   "q": "what if the sun is destroyed",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 2,
+  "ac_best_rank": 2,
+  "field": "astronomy",
+  "format": "what_if",
+  "kid_fit": 1.3,
+  "demand": 4.2,
+  "competition": 0.0,
+  "score": 6.15
+ },
+ {
+  "q": "what if the sun doubled in size",
   "sources": [
    "yt_autocomplete"
   ],
@@ -1776,6 +1832,110 @@
   "demand": 4.2,
   "competition": 0.0,
   "score": 6.15
+ },
+ {
+  "q": "how much energy does the human body produce",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 3,
+  "ac_best_rank": 2,
+  "field": "biology",
+  "format": "number",
+  "kid_fit": 1.3,
+  "demand": 8.03,
+  "competition": 3.9,
+  "score": 6.08,
+  "comp": {
+   "ok": true,
+   "median_views": 683362,
+   "max_views": 5557579,
+   "recent_100k_hits": 0,
+   "on_topic_results": 4,
+   "top": [
+    {
+     "title": "This Is How Your Body Turns Food Into Energy",
+     "views": 340254,
+     "age_y": 5.0
+    },
+    {
+     "title": "Energy Systems - ATP Energy In The Body - Adenosine Triphosphate - Glycolysis",
+     "views": 704623,
+     "age_y": 5.0
+    },
+    {
+     "title": "How the Human Body Creates Electricity",
+     "views": 355539,
+     "age_y": 5.0
+    }
+   ]
+  }
+ },
+ {
+  "q": "why do cats jump",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "mechanics",
+  "format": "why",
+  "kid_fit": 2.1,
+  "demand": 6.22,
+  "competition": 3.3,
+  "score": 6.07,
+  "comp": {
+   "ok": true,
+   "median_views": 165266,
+   "max_views": 3309961,
+   "recent_100k_hits": 0,
+   "on_topic_results": 3,
+   "top": [
+    {
+     "title": "Why Cat Jump on You? Cute Cat but Not Cute Action #cats #catvideos",
+     "views": 198,
+     "age_y": 5.0
+    },
+    {
+     "title": "Cats vs. Gravity | Science of Stupid",
+     "views": 2509280,
+     "age_y": 5.0
+    },
+    {
+     "title": "Four Point Landings | Science of Stupid",
+     "views": 460909,
+     "age_y": 5.0
+    }
+   ]
+  }
+ },
+ {
+  "q": "why does water expand when it freezes",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "thermodynamics",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
+  "q": "why does water put out fire",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 3,
+  "field": "chemistry",
+  "format": "why",
+  "kid_fit": 2.1,
+  "demand": 2.8,
+  "competition": 0.0,
+  "score": 5.95
  },
  {
   "q": "why do kids hate school",
@@ -2072,6 +2232,20 @@
   "score": 5.95
  },
  {
+  "q": "why do cats knead",
+  "sources": [
+   "yt_autocomplete"
+  ],
+  "ac_hits": 1,
+  "ac_best_rank": 0,
+  "field": "general",
+  "format": "why",
+  "kid_fit": 1.3,
+  "demand": 4.0,
+  "competition": 0.0,
+  "score": 5.95
+ },
+ {
   "q": "why do cats open their mouth when they smell",
   "sources": [
    "yt_autocomplete"
@@ -2093,20 +2267,6 @@
   "ac_hits": 1,
   "ac_best_rank": 0,
   "field": "general",
-  "format": "why",
-  "kid_fit": 1.3,
-  "demand": 4.0,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
-  "q": "why do cats react to voices",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "thermodynamics",
   "format": "why",
   "kid_fit": 1.3,
   "demand": 4.0,
@@ -2171,34 +2331,6 @@
  },
  {
   "q": "why do dogs itch",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "general",
-  "format": "why",
-  "kid_fit": 1.3,
-  "demand": 4.0,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
-  "q": "why do dogs like squeaky toys",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 3,
-  "field": "general",
-  "format": "why",
-  "kid_fit": 2.1,
-  "demand": 2.8,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
-  "q": "why do dogs mark their territory",
   "sources": [
    "yt_autocomplete"
   ],
@@ -2856,20 +2988,6 @@
   "score": 5.95
  },
  {
-  "q": "how do animals navigate",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "biology",
-  "format": "explain",
-  "kid_fit": 1.3,
-  "demand": 4.0,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
   "q": "how do animals obtain their nutrition",
   "sources": [
    "yt_autocomplete"
@@ -3078,99 +3196,5 @@
   "demand": 4.0,
   "competition": 0.0,
   "score": 5.95
- },
- {
-  "q": "why do birds stevie wonder",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "general",
-  "format": "why",
-  "kid_fit": 1.3,
-  "demand": 4.0,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
-  "q": "what is inside bottled water",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "general",
-  "format": "explain",
-  "kid_fit": 1.3,
-  "demand": 4.0,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
-  "q": "what is inside hair brush",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "general",
-  "format": "explain",
-  "kid_fit": 1.3,
-  "demand": 4.0,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
-  "q": "what is inside lightning mcqueen",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 1,
-  "ac_best_rank": 0,
-  "field": "electromagnetism",
-  "format": "explain",
-  "kid_fit": 1.3,
-  "demand": 4.0,
-  "competition": 0.0,
-  "score": 5.95
- },
- {
-  "q": "how hot air balloons work",
-  "sources": [
-   "yt_autocomplete"
-  ],
-  "ac_hits": 2,
-  "ac_best_rank": 0,
-  "field": "thermodynamics",
-  "format": "number",
-  "kid_fit": 2.1,
-  "demand": 6.97,
-  "competition": 4.2,
-  "score": 5.92,
-  "comp": {
-   "ok": true,
-   "median_views": 93611,
-   "max_views": 1361474,
-   "recent_100k_hits": 0,
-   "on_topic_results": 7,
-   "top": [
-    {
-     "title": "This Is How Hot Air Balloons Work | From Ice To Fire: The Science of Temperature | BBC Earth Science",
-     "views": 115402,
-     "age_y": 5.0
-    },
-    {
-     "title": "How Pilots Steer Hot Air Balloons? (It's Not What You Think)",
-     "views": 3599,
-     "age_y": 5.0
-    },
-    {
-     "title": "How Do Hot Air Balloons Stay Up?",
-     "views": 405910,
-     "age_y": 5.0
-    }
-   ]
-  }
  }
 ]
