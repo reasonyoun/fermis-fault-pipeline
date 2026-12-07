@@ -22,7 +22,7 @@ env:
   EP: episodes/l001-phantom-traffic
 jobs:
   prep:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       chunks: ${{ steps.c.outputs.chunks }}
     steps:
@@ -59,7 +59,7 @@ jobs:
           retention-days: 14
   render:
     needs: prep
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 120
     strategy:
       fail-fast: false
