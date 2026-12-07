@@ -6,7 +6,7 @@ timing.json = {"beats":[{"id","dur"}...]} (same file ff.produce writes). 'estima
 manifest = {"fps":15, "shots":[{"name","beats":[...],"start":s,"end":e (seconds),"frames":n,"marks":{beat:[f0,f1]}}]}
 Frame numbers inside a shot start at 1.
 """
-import json, sys, os, yaml
+import json, sys, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FPS = 15
@@ -26,6 +26,7 @@ SHOTS = [  # (shot name, beats)
 
 
 def durations(src):
+    import yaml
     spec = yaml.safe_load(open(os.path.join(HERE, "episode.yaml"), encoding="utf-8"))
     pad = {b["id"]: float(b.get("pad", 0.25)) for b in spec["beats"]}
     lead = {b["id"]: float(b.get("lead", 0.0)) for b in spec["beats"]}
