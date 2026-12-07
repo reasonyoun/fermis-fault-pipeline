@@ -53,13 +53,18 @@ beats:
     say: "Each fold doubles the stack. Seven folds, it's a notebook. Sixteen, taller than a giraffe. Twenty-seven, higher than Mount Everest, higher than jets fly."
   - id: moon
     blender: earth_moon_tower.py
+    surprise: true            # riser into the "past the Moon" reveal
     say: "Keep going, and at forty-two folds, the stack shoots past the Moon. Mia wins?"
   - id: stuck
+    sfx:
+      - {kind: impact, at: "stuck"}
     say: "So she tries. Easy, easy, harder... stuck. Every fold has to wrap around all the others, and the paper runs out."
   - id: record
     say: "A high school student, Britney Gallivan, worked out how much paper you really need, then folded one giant strip twelve times. A world record."
   - id: galaxy
     blender: galaxy_strip.py
+    sfx:
+      - {kind: appear, at: 0.0}   # strip starts unrolling at beat start
     say: "We used her math for Mia's Moon stack. The strip would be so long, light would need over a hundred thousand years to cross it. That's wider than our whole galaxy."
   - id: ending
     say: "Brother wins. But Mia already has a new bet. Want to guess it?"

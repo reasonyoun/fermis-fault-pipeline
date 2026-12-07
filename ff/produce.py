@@ -23,7 +23,7 @@ from pathlib import Path
 
 import yaml
 
-from . import captions, policy, tts
+from . import captions, policy, sfx, tts
 
 ROOT = Path(__file__).resolve().parent.parent
 CFG = yaml.safe_load((ROOT / "config" / "channel.yaml").read_text(encoding="utf-8"))
@@ -40,6 +40,7 @@ def main():
     ap.add_argument("--tts", default=None, help="override provider (e.g. espeak for a quick local test)")
     ap.add_argument("--draft", action="store_true", help="low-res fast render")
     ap.add_argument("--no-whisper", action="store_true")
+    ap.add_argument("--no-sfx", action="store_true", help="narration only (before/after comparisons)")
     ap.add_argument("--skip-policy", action="store_true", help="never use for anything that will be uploaded")
     args = ap.parse_args()
 
@@ -159,29 +160,27 @@ def main():
     inputs += ["-i", picture, "-i", narration]
     fc.append(f"[{last}][{mi}:v]overlay=format=auto[ov]")
     fc.append(f"[ov]ass={ass.as_posix()}:fontsdir=/usr/share/fonts,format=yuv420p[v]")
-    # whoosh at every beat change (synthesised, no licensing issues)
-    whoosh = out / "whoosh.wav"
-    run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anoisesrc=color=pink:d=0.45:a=0.5",
-         "-af", "highpass=f=400,lowpass=f=4000,afade=t=in:d=0.18,afade=t=out:st=0.18:d=0.27,volume=0.35,aresample=24000", whoosh])
+    # sound effects (ff/sfx.py): cuts, number reveals, script tags -> one SFX bus, ducked under the narration
     bl = {b["id"]: b.get("blender") for b in spec["beats"]}
     cuts = [starts[beats[i]["id"]] for i in range(1, len(beats))
             if not (bl[beats[i]["id"]] and bl[beats[i]["id"]] == bl[beats[i - 1]["id"]])]
     ni = mi + 1
-    inputs += ["-i", whoosh]
-    wi = ni + 1
-    if cuts:
-        fc.append(f"[{wi}:a]asplit={len(cuts)}" + "".join(f"[w{i}]" for i in range(len(cuts))))
-        for i, c in enumerate(cuts):
-            fc.append(f"[w{i}]adelay={int(max(0, c - 0.2) * 1000)}:all=1[wd{i}]")
-        fc.append(f"[{ni}:a]" + "".join(f"[wd{i}]" for i in range(len(cuts))) +
-                  f"amix=inputs={len(cuts) + 1}:duration=first:normalize=0[mixa]")
+    amain = f"{ni}:a"
+    sfx_credits = []
+    if not args.no_sfx:
+        salt = int(hashlib.sha1(spec["id"].encode()).hexdigest(), 16) % 997
+        bus, cues, sfx_credits = sfx.build(spec, beats, starts, cuts, words, total, out, salt)
+        print(f"sfx: {len(cues)} cues", ", ".join(f"{c['kind']}@{c['event']}" for c in cues))
+        inputs += ["-i", bus]
+        si = ni + 1
+        fc.append(f"[{ni}:a]aresample=48000,asplit=2[nar][key];"
+                  f"[{si}:a]aresample=48000[fx];[fx][key]sidechaincompress=threshold=0.05:ratio=4:attack=5:release=250[fxd];"
+                  f"[nar][fxd]amix=inputs=2:duration=first:normalize=0[mixa]")
         amain = "mixa"
-    else:
-        amain = f"{ni}:a"
     bgm = ep / "bgm.mp3"
     if bgm.exists():
         inputs += ["-i", bgm]
-        bi = wi + 1
+        bi = len([x for x in inputs if x == "-i"]) - 1
         fc.append(f"[{bi}:a]volume=0.12,aloop=loop=-1:size=2e9[m];[m][{amain}]sidechaincompress=threshold=0.03:ratio=8[d];"
                   f"[{amain}][d]amix=inputs=2:duration=first:normalize=0[am]")
         amain = "am"
@@ -193,8 +192,10 @@ def main():
 
     # 6. description for review
     src = "\n".join(f"- {s['title']}: {s['url']}" for s in spec.get("sources", []))
+    fx = sfx.credit_lines(sfx_credits)
+    fx_txt = ("\n\nSound effects (Openverse):\n" + "\n".join(fx)) if fx else ""
     (out / "description.txt").write_text(
-        f"{spec['title']}\n\n{spec.get('description', '').strip()}\n\nSources:\n{src}\n", encoding="utf-8")
+        f"{spec['title']}\n\n{spec.get('description', '').strip()}\n\nSources:\n{src}{fx_txt}\n", encoding="utf-8")
     shutil.copy(ep / "episode.yaml", out / "episode.yaml")
     print("DONE", final, f"{tts.duration(final):.1f}s")
 
