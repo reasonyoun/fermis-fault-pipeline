@@ -63,7 +63,15 @@ jobs:
       - name: Shorts
         if: ${{ github.event.inputs.shorts_narration_run != '' }}
         run: |
-          python3 ${{ github.event.inputs.shorts_script }} prep out/base.mp4 snarr sh
+          SH=${{ github.event.inputs.shorts_script }}
+          python3 $SH prep out/base.mp4 snarr sh lines
+          npm i --silent gsap@3.12.5
+          for k in a b; do
+            mkdir -p hfs_$k && cp node_modules/gsap/dist/gsap.min.js hfs_$k/
+            python3 hf/gen_captions.py sh/$k/lines.json hfs_$k 1080 1920
+            (cd hfs_$k && npx -y hyperframes@0.10.21 render --format webm --output ../sh/$k/captions_hf.webm 2>&1 | tail -3)
+          done
+          python3 $SH prep out/base.mp4 snarr sh mix
           for k in a b; do ffmpeg -y -loglevel error -i sh/*-short-$k.mp4 -vf "fps=1/4,scale=270:-1,tile=5x3" -frames:v 1 sh/sheet_$k.jpg; done
       - name: Push outputs
         run: |
