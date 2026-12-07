@@ -10,7 +10,7 @@ on:
         required: false
         default: ""
   push:
-    paths: ["episodes/**/episode.yaml", "episodes/**/scene.py"]
+    paths: ["episodes/s*/episode.yaml", "episodes/s*/scene.py"]
 jobs:
   render:
     runs-on: ubuntu-latest
