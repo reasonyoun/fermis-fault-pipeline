@@ -1,0 +1,3 @@
+
+
+globals()["shot_" + SHOT]()

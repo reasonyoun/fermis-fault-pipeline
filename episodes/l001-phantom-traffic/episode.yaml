@@ -95,6 +95,7 @@ beats:
 - id: hook
   say: Mia taps her brakes once, and a hundred cars behind her stop. How?
   pad: 0.5
+  lead: 5.0
 - id: turn1
   say: Here's the weird part. Mia never stopped. She just slowed down a little, then sped back up. No crash. No roadwork.
     Nothing on the road at all. And yet, two miles behind her, people are sitting still.
