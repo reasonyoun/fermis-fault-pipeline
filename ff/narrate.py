@@ -39,9 +39,10 @@ def main():
         print(f"[{k}] {b['id']}: {b['say'][:60]}", flush=True)
         raw = audio / f"{b['id']}.raw.wav"
         tts.synth(b["say"].strip(), raw, CFG["tts"], a.tts)
-        if b.get("voice") == "leo":
+        shift = {"leo": 1.09, "mia": 1.16}.get(b.get("voice"))
+        if shift:
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-af",
-                            "asetrate=24000*1.09,aresample=24000,atempo=0.9174", str(wav)], check=True)
+                            f"asetrate=24000*{shift},aresample=24000,atempo={1 / shift:.4f}", str(wav)], check=True)
             raw.unlink()
         else:
             raw.replace(wav)

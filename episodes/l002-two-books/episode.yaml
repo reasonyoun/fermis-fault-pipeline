@@ -1,0 +1,63 @@
+id: l002-two-books
+format: long
+field: physics + everyday life
+form: "mystery - two glue-free books, two wrong guesses, a test, self-squeezing friction, our numbers, a rope on a post"
+title: "Why You Can't Pull These 2 Books Apart"
+scenario: Mia and Leo shuffle the pages of two notebooks together, and nobody can pull them apart. Leo builds a test bench, then a rope on a harbor post shows the same trick.
+everyday_comparisons:
+  - a finger-trap toy: pull and it tightens
+  - a sailor holding a ship with a rope wrapped around a post
+  - two big flat posters peel apart easily, two interleaved books do not
+description: |
+  Two books, no glue, and nobody can pull them apart. Mia and Leo test why: not air, not extra paper, but a pull that turns itself into a squeeze.
+
+  We put the published model into our own little program (assumptions on screen). In our estimate, 100 interleaved sheets hold about 10 times more than "every page adds the same grip", and 200 sheets about 40,000 times more. A rope wrapped around a post works the same way: in our estimate one wrap holds about 7 times the pull, three wraps about 286 times.
+
+  Our numbers are estimates from a simplified model, not lab measurements. Do not hang anything heavy from books; try the notebook version with an adult.
+
+  Sources
+  1. Alarcon, H. et al. (2016). Self-amplification of solid friction in interleaved assemblies. Physical Review Letters 116, 015502. https://arxiv.org/abs/1508.03290
+  2. Physics Today Quick Study: Why can't you separate interleaved books? https://physicstoday.aip.org/quick-study/why-cant-you-separate-interleaved-books
+  3. MythBusters (2008), Phone Book Friction episode summary. https://en.wikipedia.org/wiki/MythBusters_(2008_season)
+  4. Science Buddies: Can you lift a car with two phone books? https://www.sciencebuddies.org/
+  5. Capstan equation (Euler-Eytelwein): holding force ratio e^(mu*theta). https://en.wikipedia.org/wiki/Capstan_equation
+
+  Made with paper-craft animation and code-drawn diagrams. Music is original. Narration voice is based on the creator's own voice.
+sources:
+  - {title: "Alarcon et al. 2016, PRL 116, 015502", url: "https://arxiv.org/abs/1508.03290"}
+  - {title: "Physics Today Quick Study: interleaved books", url: "https://physicstoday.aip.org/quick-study/why-cant-you-separate-interleaved-books"}
+  - {title: "MythBusters 2008 Phone Book Friction", url: "https://en.wikipedia.org/wiki/MythBusters_(2008_season)"}
+  - {title: "Science Buddies, phone book friction", url: "https://www.sciencebuddies.org/"}
+  - {title: "Capstan equation", url: "https://en.wikipedia.org/wiki/Capstan_equation"}
+facts:
+  - {claim: "Own estimate: mu 0.3, sheet 0.1 mm, d 50 mm: 100 sheets x10, 150 x291, 200 x41,638 vs linear guess; d 25 mm at 100 sheets x146", check: "own arithmetic", source: "sim/amplify.py"}
+  - {claim: "Capstan hold ratio exp(mu*2*pi*turns), mu 0.3: 1 turn x7, 2 turns x43, 3 turns x286", check: "own arithmetic"}
+  - {claim: "MythBusters: two 800-page books, people and two cars failed, a tank and carrier parted them", source: "MythBusters 2008"}
+beats:
+  - {id: hook1, say: "You could never pull these two books apart, and they have no glue. Why?", pad: 0.5, lead: 1.0}
+  - {id: hook2, say: "Grown-ups once tied two phone books to two cars. The books held. It took two army tanks to tear them apart.", pad: 0.5}
+  - {id: mia1, say: "That's just paper. Paper slides. Watch.", voice: mia, pad: 0.3}
+  - {id: wrong1, say: "Mia's guess makes sense. One sheet of paper on another barely grips. So a hundred pages should add a hundred tiny bits. Still small.", pad: 0.4}
+  - {id: leo1, say: "Maybe it's air. Like a suction cup.", voice: leo, pad: 0.3}
+  - {id: wrong2, say: "Air does push on every page. But there's air between the pages too, pushing back just as hard. They cancel out. And two big flat posters, which touch over a bigger area, peel apart easily.", pad: 0.4}
+  - {id: wrong3, say: "So it isn't air, and it isn't how much paper touches. And here's the weird part. Mia's guess is wrong. Not a little wrong. Wildly wrong.", pad: 0.5}
+  - {id: leo2, say: "Let's check. Same books, more and more pages shuffled together.", voice: leo, pad: 0.3}
+  - {id: test1, say: "Two pages. One coin, and the books slide apart. Twenty pages. A small handful of coins. They slide. A hundred pages.", pad: 0.3}
+  - {id: test2, say: "Leo pours in the whole jar. The bucket swings. And the books just hold on.", pad: 0.4}
+  - {id: leo3, say: "Now watch. Same hundred pages, but I pull out every other sheet.", voice: leo, pad: 0.3}
+  - {id: test3, say: "One coin, and they fall apart. Same paper, same friction, almost no grip. So the secret isn't the paper. It's the way the pages sit.", pad: 0.5}
+  - {id: why1, say: "Look from the side. The pages bunch up near the spine, so out in the middle they fan out at a slight angle.", pad: 0.3}
+  - {id: why2, say: "When you pull, every angled page tries to straighten. Straightening pushes it into its neighbors. Pushing harder means more friction.", pad: 0.3}
+  - {id: why3, say: "So pulling harder makes them squeeze harder, which makes them grip harder. The books fight back using your own strength.", pad: 0.3}
+  - {id: leo4, say: "It's like a finger trap. Pull, and it tightens.", voice: leo, pad: 0.3}
+  - {id: why4, say: "Scientists measured this in two thousand sixteen. The grip doesn't add up page by page. It snowballs.", pad: 0.5}
+  - {id: num1, say: "We put their formula into our own little program. Here's the fair guess, where every page adds the same grip. And here are real books. At a hundred sheets, they hold about ten times more.", pad: 0.3}
+  - {id: num2, say: "At two hundred sheets, it isn't ten times. It's tens of thousands of times. At that point the paper rips before it slips. That's what happened with the tanks. Pages tore.", pad: 0.4}
+  - {id: num3, say: "One more trick. Push the books closer, so the pages fan out at a sharper angle, and a hundred sheets jump from ten times to over a hundred times.", pad: 0.5}
+  - {id: sail1, say: "Here's where it gets useful. Sailors don't hold a boat with muscle. They wrap the rope around a post.", pad: 0.3}
+  - {id: sail2, say: "The boat pulls on the rope, and that pull presses the rope into the post. Pressing makes friction, and the friction does the holding. Every wrap squeezes a little more, the same snowball as the pages.", pad: 0.3}
+  - {id: sail3, say: "By our estimate, one wrap holds about seven times the pull. Two wraps, about forty. Three wraps, hundreds of times. That's how one sailor can hold a ship.", pad: 0.4}
+  - {id: sail4, say: "Knots, cranes, shoelaces. Lots of everyday things hold on like this: squeeze turns into grip, and grip turns into more squeeze.", pad: 0.5}
+  - {id: end1, say: "So two books don't hold because paper is strong. They hold because every pull gets turned into a squeeze.", pad: 0.6}
+  - {id: end2, say: "Try it with two notebooks, a few pages at a time, and ask an adult. Never hang anything heavy.", pad: 0.4}
+  - {id: mia2, say: "Okay. How do we get my homework back?", voice: mia, pad: 0.8}
