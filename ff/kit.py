@@ -21,7 +21,7 @@ import json
 import os
 
 from manim import (MovingCameraScene, always_redraw, ORIGIN, DOWN, LEFT, RIGHT, UP, UL, UR, Create, DecimalNumber, FadeIn, FadeOut, Line,
-                   Rectangle, Scene, Text, VGroup, ValueTracker, Write, config, rate_functions)
+                   Rectangle, Scene, Text, VGroup, ValueTracker, Write, config, rate_functions, ApplyMethod, Restore, Succession)
 
 BG = "#0E1116"
 INK = "#F2F4F8"
@@ -139,12 +139,14 @@ class Kid(VGroup):
         self.body_, self.head_, self.eyes_, self.mouth_, self.s = body, head, eyes, mouth, s
 
     def blink(self):
-        return Succession(self.eyes_.animate(run_time=0.08).stretch(0.1, 1),
-                          self.eyes_.animate(run_time=0.08).stretch(10, 1))
+        # ApplyMethod builds its target when it starts (not at construction), so step 2 sees step 1's result.
+        self.eyes_.save_state()
+        return Succession(ApplyMethod(self.eyes_.stretch, 0.1, 1, run_time=0.08),
+                          Restore(self.eyes_, run_time=0.08))
 
     def bounce(self, h=0.3):
-        return Succession(self.animate(run_time=0.15, rate_func=rate_functions.ease_out_quad).shift(UP * h * self.s),
-                          self.animate(run_time=0.2, rate_func=rate_functions.ease_in_quad).shift(DOWN * h * self.s))
+        return Succession(ApplyMethod(self.shift, UP * h * self.s, run_time=0.15, rate_func=rate_functions.ease_out_quad),
+                          ApplyMethod(self.shift, DOWN * h * self.s, run_time=0.2, rate_func=rate_functions.ease_in_quad))
 
 
 WHITE_ = "#FFFFFF"

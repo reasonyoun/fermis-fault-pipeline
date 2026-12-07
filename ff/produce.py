@@ -14,6 +14,7 @@ Nothing is uploaded. Output stays in the episode's out/ folder / CI artifact.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import shutil
@@ -97,16 +98,23 @@ def main():
     for scr, ids in runs:
         n = max(2, round(sum(durs[i] for i in ids) * FPS))
         frames = out / f"blender_{ids[0]}"
-        shutil.rmtree(frames, ignore_errors=True)
         bs = CFG.get("blender", {}).get("render_scale", 1.0)  # render smaller, upscale: ~2x faster on CPU
         bw, bh = int(W * bs) // 2 * 2, int(H * bs) // 2 * 2
+        clip = out / f"blender_{ids[0]}.mp4"
+        stamp = hashlib.sha1(((ROOT / "blender" / scr).read_bytes() + f"{n}|{bw}x{bh}|{W}x{H}".encode())).hexdigest()
+        stamp_f = out / f"blender_{ids[0]}.stamp"
+        if clip.exists() and stamp_f.exists() and stamp_f.read_text() == stamp:
+            print(f"blender {scr}: unchanged, reusing {clip.name}")
+            hero_clips.append((starts[ids[0]], clip))
+            continue
+        shutil.rmtree(frames, ignore_errors=True)
         cmd = ["blender", "-b", "-P", ROOT / "blender" / scr, "--", frames, str(bw), str(bh), str(n), "BLENDER_EEVEE"]
         if shutil.which("xvfb-run") and not os.environ.get("DISPLAY"):
             cmd = ["xvfb-run", "-a"] + cmd
         run(cmd, stdout=subprocess.DEVNULL)
-        clip = out / f"blender_{ids[0]}.mp4"
         run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", frames / "f_%04d.png",
              "-vf", f"scale={W}:{H}:flags=lanczos", "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", clip])
+        stamp_f.write_text(stamp)
         hero_clips.append((starts[ids[0]], clip))
 
     # 3b. Moving background (slow drifting gradient + grain) under everything
