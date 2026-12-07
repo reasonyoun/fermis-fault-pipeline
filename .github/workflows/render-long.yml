@@ -85,7 +85,12 @@ jobs:
       - name: Fetch Blender
         if: steps.bl.outputs.cache-hit != 'true'
         run: |
-          curl -sSL -o b.tar.xz https://download.blender.org/release/Blender4.0/blender-4.0.2-linux-x64.tar.xz
+          for u in https://download.blender.org/release https://mirrors.ocf.berkeley.edu/blender/release https://ftp.nluug.nl/pub/graphics/blender/release https://mirror.clarkson.edu/blender/release; do
+            for i in 1 2 3; do
+              curl -fsSL -o b.tar.xz "$u/Blender4.0/blender-4.0.2-linux-x64.tar.xz" && xz -t b.tar.xz && break 2
+              sleep $((i*10))
+            done
+          done
           tar xf b.tar.xz
       - name: Render ${{ matrix.chunk.shot }} ${{ matrix.chunk.a }}-${{ matrix.chunk.b }}
         env:
