@@ -47,6 +47,7 @@ def main(prep, clips, ovl, out, stage="mix"):
         k += 1
         inputs += ["-itsoffset", f"{starts[beats_[0]]:.3f}", "-i", mov]
         fc.append(f"[{last}][{k}:v]overlay=eof_action=pass:format=auto[o{k}]"); last = f"o{k}"
+    narr = prep / "narration.wav"
     # 3. captions: Whisper word timing per beat (decoded array), mapped onto the true script words
     words = []
     for b in timing:
