@@ -51,6 +51,17 @@ jobs:
       - name: Long stage 1 (stitch picture, Whisper word timing)
         if: ${{ github.event.inputs.redo_long == 'yes' }}
         run: python3 $EP/assemble.py prep clips ovl out lines
+      - name: Friction explainer (HyperFrames, opaque) replaces the side-view shot
+        if: ${{ github.event.inputs.redo_long == 'yes' && contains(github.event.inputs.episode, 'l002-two-books') }}
+        run: |
+          mkdir -p hffr && npm i --silent gsap@3.12.5 && cp node_modules/gsap/dist/gsap.min.js hffr/
+          read S D < <(python3 hf/gen_friction.py prep/timing.json hffr)
+          echo "friction span $S +$D"
+          cd hffr && npx -y hyperframes@0.10.21 render --output ../out/friction.mp4 2>&1 | tail -3 && cd ..
+          E=$(python3 -c "print($S+$D)")
+          ffmpeg -y -loglevel error -i out/base.mp4 -itsoffset $S -i out/friction.mp4 -filter_complex "[1:v]scale=1920:1080,fps=30[f];[0:v][f]overlay=enable='between(t,$S,$E)':eof_action=pass:format=auto[v]" -map "[v]" -map 0:a? -c:v libx264 -crf 17 -preset fast -c:a copy out/base_fr.mp4
+          mv out/base_fr.mp4 out/base.mp4
+          touch out/friction.done
       - name: HyperFrames animated captions (transparent)
         if: ${{ github.event.inputs.redo_long == 'yes' }}
         run: |

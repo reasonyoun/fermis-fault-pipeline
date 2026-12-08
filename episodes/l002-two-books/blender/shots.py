@@ -34,6 +34,7 @@ MIA_V = {"idle": dict(mood="smile", arm_l=40, arm_r=40), "o": dict(mood="o", arm
 LEO_V = {"idle": dict(mood="smile", arm_l=20, arm_r=20), "o": dict(mood="o", arm_l=20, arm_r=20), "grin": dict(mood="grin", arm_l=20, arm_r=20),
          "hold": dict(mood="smile", arm_l=60, arm_r=60), "happy": dict(mood="happy", arm_l=20, arm_r=20), "point": dict(mood="o", arm_l=20, arm_r=120)}
 
+BOOK_B_RATIO = 1013 / 1017
 NAVY, RED, CREAM, BLUE_P, PINK_P = "#2A3F8F", "#D9453F", "#FBF1DC", "#BFE0F7", "#F7C6CF"
 
 
@@ -108,11 +109,9 @@ def img_plane(path, cx, cz, w, h, g):
     return o
 
 
-def stack_img(gL, gR, cx, cz, width=4.8):
-    h = width * 883 / 1040
-    tex = os.path.join(HERE, "tex")
-    img_plane(os.path.join(tex, "books_L.png"), cx - width / 4, cz - 0.05, width / 2, h, gL)
-    img_plane(os.path.join(tex, "books_R.png"), cx + width / 4, cz - 0.05, width / 2, h, gR)
+def stack_img(gL, gR, cx, cz, width=4.2):
+    h = width * BOOK_B_RATIO
+    img_plane(os.path.join(HERE, "tex", "books_B.png"), cx, cz - 0.05, width, h, gL)
 
 
 def stack(gL, gR, cx, cz, vertical, n, y0=0.0, half=1.7, spine=4.4, T=1.1, interleave=True, real=False):

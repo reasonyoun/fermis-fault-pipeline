@@ -41,6 +41,8 @@ def main(prep, clips, ovl, out, stage="mix"):
     segs = {m.group(1): [x.strip(" \"'") for x in m.group(2).split(",")] for m in re.finditer(r'@seg\("([a-z_0-9]+)",\s*([^)]*)\)', (HERE / "scene.py").read_text())}
     inputs = ["-i", base]; fc = []; last = "0:v"; k = 0
     for name, beats_ in segs.items():
+        if name == "cap_side" and (out / "friction.done").exists():
+            continue
         mov = next(iter(glob.glob(str(ovl / f"**/{name}.mov"), recursive=True)), None)
         if not mov:
             print("no overlay for", name); continue
