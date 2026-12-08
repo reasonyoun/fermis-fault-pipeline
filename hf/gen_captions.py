@@ -26,15 +26,22 @@ vertical = H > W
 fs = 64 if vertical else 56
 bottom = int(H * (0.30 if vertical else 0.075))
 els, js = [], []
+prev_end = -1.0
 for k, l in enumerate(lines):
+    s0 = max(l["s"] - 0.08, prev_end + 0.02)
+    e0 = l["e"] + 0.25
+    if k + 1 < len(lines):
+        e0 = min(e0, lines[k + 1]["s"] - 0.1)
+    e0 = max(e0, l["e"] + 0.04)
+    prev_end = e0
     ws = "".join(f'<span class="w" id="w{k}_{j}">{html.escape(w["w"])}</span>' for j, w in enumerate(l["words"]))
-    els.append(f'<div class="cap clip" id="c{k}" data-start="{max(0, l["s"] - 0.08 - t0):.3f}" data-duration="{(l["e"] - l["s"] + 0.35):.3f}" data-track-index="{k % 2 + 1}">{ws}</div>')
-    s = l["s"] - 0.08 - t0; e = l["e"] + 0.25 - t0
-    js.append(f'tl.fromTo("#c{k}",{{opacity:0,y:26,scale:.86}},{{opacity:1,y:0,scale:1,duration:.22,ease:"back.out(2.2)"}},{max(0, s):.3f});')
+    els.append(f'<div class="cap clip" id="c{k}" data-start="{max(0, s0 - t0):.3f}" data-duration="{(e0 - s0):.3f}" data-track-index="{k % 2 + 1}">{ws}</div>')
+    s = s0 - t0; e = e0 - t0
+    js.append(f'tl.fromTo("#c{k}",{{opacity:0,y:26,scale:.86}},{{opacity:1,y:0,scale:1,duration:.2,ease:"back.out(2.2)"}},{max(0, s):.3f});')
     for j, w in enumerate(l["words"]):
         ws_, we_ = w["s"] - t0, w["e"] - t0
         js.append(f'tl.to("#w{k}_{j}",{{color:"#FFC233",duration:.06}},{max(0, ws_):.3f});tl.to("#w{k}_{j}",{{color:"#FFFFFF",duration:.12}},{max(0, we_):.3f});')
-    js.append(f'tl.to("#c{k}",{{opacity:0,y:14,duration:.16,ease:"power2.in"}},{max(0, e - .16):.3f});')
+    js.append(f'tl.to("#c{k}",{{opacity:0,y:14,duration:.12,ease:"power2.in"}},{max(0, e - .12):.3f});')
 (out / "index.html").write_text(f"""<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width={W}, height={H}">
 <script src="./gsap.min.js"></script>
 <style>*{{margin:0;padding:0;box-sizing:border-box}}html,body{{width:{W}px;height:{H}px;overflow:hidden;background:transparent}}

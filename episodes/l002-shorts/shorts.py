@@ -17,15 +17,15 @@ from ff import captions, sfx
 W, H = 1080, 1920
 # beat -> picture. ("shot", offset_s, crop_x 0..1)  or  ("split", (top shot, off), (bottom shot, off))
 PIC = {
-    "a_hook": ("harbor_a", 0.0, 0.42), "a_1": ("harbor_a", 3.0, 0.42), "a_2": ("harbor_b", 0.0, 0.36), "a_3": ("harbor_b", 12.0, 0.36),
-    "a_end": ("harbor_b", 24.0, 0.36), "a_mia": ("harbor_b", 26.0, 0.2), "a_leo": ("end", 6.0, 0.8),
-    "b_hook": ("side", 0.0, 0.5), "b_1": ("bench", 16.0, 0.72), "b_2": ("side", 14.0, 0.5), "b_3": ("closer", 4.0, 0.5),
-    "b_end": ("end", 0.0, 0.5), "b_leo": ("weird", 0.0, 0.5),
+    "a_hook": ("harbor_a", 0.0, -1), "a_1": ("harbor_a", 3.0, -1), "a_2": ("harbor_b", 0.0, -1), "a_3": ("harbor_b", 12.0, -1),
+    "a_end": ("harbor_b", 24.0, -1), "a_mia": ("harbor_b", 26.0, -1), "a_leo": ("end", 6.0, -1),
+    "b_hook": ("side", 0.0, -1), "b_1": ("bench", 16.0, 0.72), "b_2": ("side", 14.0, -1), "b_3": ("closer", 4.0, -1),
+    "b_end": ("end", 0.0, -1), "b_leo": ("weird", 0.0, -1),
 }
 SHORTS = {"a": ["a_hook", "a_1", "a_2", "a_3", "a_end", "a_mia", "a_leo"], "b": ["b_hook", "b_1", "b_2", "b_3", "b_end", "b_leo"]}
-LABELS = {"a": [("a_3", "a_3", "1 wrap  ×7   ·   2 wraps  ×43   ·   3 wraps  ×286", "0x2A3F8F", 0)],
+LABELS = {"a": [("a_3", "a_3", "1 wrap ×7  ·  2 wraps ×43  ·  3 wraps ×286", "0x2A3F8F", 0)],
           "b": [("b_3", "b_3", "100 sheets:  ×10  →  ×146  (our estimate)", "0xD9453F", 0)]}
-FONT = "/usr/share/fonts/truetype/inter/Inter-Bold.ttf"
+FONT = "/usr/share/fonts/opentype/inter/Inter-Black.otf"
 
 
 def run(*a):
@@ -42,12 +42,18 @@ def cut(base, man, shot, off, d, out, crop=None, size=None):
     L = s["end"] - s["start"]
     st = s["start"] + max(0.0, min(off, L - d))
     avail = min(d, L)
-    vf = []
-    if crop is not None:
-        vf.append(f"crop=ih*{size[0]}/{size[1]}:ih:(iw-ih*{size[0]}/{size[1]})*{crop}:0")
-    vf.append(f"scale={size[0]}:{size[1]}:flags=lanczos")
-    vf.append(f"tpad=stop_mode=clone:stop_duration={max(0.0, d - avail) + 0.1:.2f}")
-    run("ffmpeg", "-y", "-loglevel", "error", "-ss", f"{st:.3f}", "-t", f"{avail:.3f}", "-i", base, "-vf", ",".join(vf), "-t", f"{d:.3f}",
+    pad = f"tpad=stop_mode=clone:stop_duration={max(0.0, d - avail) + 0.1:.2f}"
+    if crop is not None and crop < 0:       # fit: whole 16:9 picture in the middle, blurred copy behind
+        fc = (f"[0:v]split[a][b];[a]scale={size[0]}:{size[1]}:force_original_aspect_ratio=increase,crop={size[0]}:{size[1]},boxblur=40:8[bg];"
+              f"[b]scale={size[0]}:-2:flags=lanczos[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,{pad}[o]")
+        extra = ["-filter_complex", fc, "-map", "[o]"]
+    else:
+        vf = []
+        if crop is not None:
+            vf.append(f"crop=ih*{size[0]}/{size[1]}:ih:(iw-ih*{size[0]}/{size[1]})*{crop}:0")
+        vf += [f"scale={size[0]}:{size[1]}:flags=lanczos", pad]
+        extra = ["-vf", ",".join(vf)]
+    run("ffmpeg", "-y", "-loglevel", "error", "-ss", f"{st:.3f}", "-t", f"{avail:.3f}", "-i", base, *extra, "-t", f"{d:.3f}",
         "-r", "30", "-c:v", "libx264", "-crf", "14", "-pix_fmt", "yuv420p", "-an", str(out))
 
 
@@ -103,8 +109,8 @@ def main(prep, base, narr, out, stage="mix"):
         vf = ["eq=contrast=1.1:saturation=1.25"] + ([] if hf.exists() else [f"ass={ass}:fontsdir=/usr/share/fonts"])
         for a, bb, text, col, row in LABELS.get(key, []):
             t0 = starts[a]; t1 = starts[bb] + next(x["dur"] for x in beats if x["id"] == bb)
-            y = 40 if row == 0 else H // 2 + 40
-            vf.append(f"drawtext=fontfile={FONT}:text='{text}':fontsize=52:fontcolor=white:box=1:boxcolor={col}@0.92:boxborderw=22:x=(w-text_w)/2:y={y}:enable='between(t,{t0:.2f},{t1:.2f})'")
+            y = 560 if row == 0 else H // 2 + 40
+            vf.append(f"drawtext=fontfile={FONT}:text='{text}':fontsize=40:fontcolor=white:box=1:boxcolor={col}@0.92:boxborderw=22:x=(w-text_w)/2:y={y}:enable='between(t,{t0:.2f},{t1:.2f})'")
         if stage == "lines":
             continue
         cuts = [starts[i] for i in ids[1:]]
