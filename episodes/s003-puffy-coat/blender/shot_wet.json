@@ -13,5 +13,6 @@
   "type": "push",
   "amount": 0.3
  },
- "props": "props_coat.py"
+ "props": "props_coat.py",
+ "lens": 20
 }

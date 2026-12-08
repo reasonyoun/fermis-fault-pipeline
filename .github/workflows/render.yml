@@ -59,12 +59,30 @@ jobs:
           fi
       - name: Produce
         env:
+          FF_HF_CAPTIONS: "1"
           FF_SAMPLES: "24"
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: |
           for ep in ${{ steps.eps.outputs.list }}; do
             [ -f "$ep/episode.yaml" ] && python -m ff.produce "$ep" ${{ github.event.inputs.tts && format('--tts {0}', github.event.inputs.tts) || '' }}
+          done
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: Paper-label captions (HyperFrames, Whisper word timing) burned onto the picture
+        run: |
+          npm i --silent gsap@3.12.5
+          for ep in ${{ steps.eps.outputs.list }}; do
+            id=$(basename $ep); o="$ep/out"
+            [ -f "$o/$id.nocap.mp4" ] || continue
+            W=$(ffprobe -v error -select_streams v:0 -show_entries stream=width -of csv=p=0 "$o/$id.nocap.mp4")
+            H=$(ffprobe -v error -select_streams v:0 -show_entries stream=height -of csv=p=0 "$o/$id.nocap.mp4")
+            rm -rf hfcap && mkdir hfcap && cp node_modules/gsap/dist/gsap.min.js hfcap/
+            python3 hf/gen_captions.py "$o/lines.json" hfcap $W $H
+            (cd hfcap && npx -y hyperframes@0.10.21 render --format webm --output "$GITHUB_WORKSPACE/$o/captions_hf.webm" 2>&1 | tail -5)
+            ffmpeg -y -loglevel error -i "$o/$id.nocap.mp4" -c:v libvpx-vp9 -i "$o/captions_hf.webm" \
+              -filter_complex "[0:v][1:v]overlay=format=auto:eof_action=pass,format=yuv420p[v]" -map "[v]" -map 0:a \
+              -c:v libx264 -preset medium -crf 18 -c:a copy "$o/$id.mp4"
           done
       - name: Upload to YouTube (private) + record id
         if: ${{ github.event.inputs.upload != 'no' }}

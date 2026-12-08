@@ -189,9 +189,12 @@ def main():
     ass, srt = out / "captions.ass", out / f"{spec['id']}.srt"
     captions.write_ass(lines, ass, W, H)
     captions.write_srt(lines, srt)
+    hf = os.environ.get("FF_HF_CAPTIONS") == "1"   # paper-label captions (HyperFrames) are burned in by the workflow
+    if hf:
+        (out / "lines.json").write_text(json.dumps(lines), encoding="utf-8")
 
     # 5. compose: bg -> hero clips -> manim overlay -> captions ; audio: narration + whooshes (+ BGM)
-    final = out / f"{spec['id']}.mp4"
+    final = out / (f"{spec['id']}.nocap.mp4" if hf else f"{spec['id']}.mp4")
     inputs = ["-i", bg]
     fc, last = [], "0:v"
     for k, (st, clip) in enumerate(hero_clips, start=1):
@@ -201,7 +204,7 @@ def main():
     mi = len(hero_clips) + 1
     inputs += ["-i", picture, "-i", narration]
     fc.append(f"[{last}][{mi}:v]overlay=format=auto[ov]")
-    fc.append(f"[ov]ass={ass.as_posix()}:fontsdir=/usr/share/fonts,format=yuv420p[v]")
+    fc.append("[ov]format=yuv420p[v]" if hf else f"[ov]ass={ass.as_posix()}:fontsdir=/usr/share/fonts,format=yuv420p[v]")
     # sound effects (ff/sfx.py): cuts, number reveals, script tags -> one SFX bus, ducked under the narration
     bl = {b["id"]: b.get("blender") for b in spec["beats"]}
     cuts = [starts[beats[i]["id"]] for i in range(1, len(beats))

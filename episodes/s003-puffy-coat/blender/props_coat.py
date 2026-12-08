@@ -76,13 +76,13 @@ elif SCENE == "pockets":
     for i in range(3):   # a few heat dots that make it slowly through the pocket wall
         cut(circ(-0.55 + i * 0.35, 1.0 + i * 0.5, 0.04), 1.5, "#FF8A4D", thick=0.005, tilt=0)
 elif SCENE == "squash":
-    cut(rrect(0, 1.6, 4.2, 3.0, 0.02), 2.4, "#E9E2F3", tilt=0)
+    cut(rrect(0, 1.6, 9.0, 8.0, 0.02), 2.4, "#E9E2F3", tilt=0)
     coat(-0.75, 1.6, 1.0, 1.2, "#F46B6B", "#FF8F8F", rows=5, puff=1.0)
     coat(0.75, 1.15, 1.0, 0.3, "#F46B6B", "#FF8F8F", rows=5, puff=0.35, sleeves=False)
     arrows_heat(-1.2, -0.3, 2.45, 3)
     arrows_heat(0.3, 1.4, 1.65, 8, size=0.04)
 elif SCENE == "bulbs":
-    cut(rrect(0, 1.6, 4.2, 3.0, 0.02), 2.4, "#1E2440", tilt=0)
+    cut(rrect(0, 1.6, 9.0, 8.0, 0.02), 2.4, "#1E2440", tilt=0)
     def bulb(x, z, s=1.0):
         cut(circ(x, z, 0.16 * s), 1.4, "#FFE680", thick=0.01)
         cut(rrect(x, z - 0.2 * s, 0.1 * s, 0.1 * s, 0.01), 1.45, "#8A8A99", thick=0.006)
@@ -94,7 +94,7 @@ elif SCENE == "bulbs":
     cut(rrect(0.6, 1.1, 1.5, 0.06, 0.02), 1.5, "#FFFFFF")
     K.point("BulbGlow", (0, 0.5, 2.0), 40, K.hexc("#FFE0A0"), 0.1)
 elif SCENE == "wet":
-    cut(rrect(0, 1.6, 4.2, 3.0, 0.02), 2.4, "#CFE0EE", tilt=0)
+    cut(rrect(0, 1.6, 9.0, 8.0, 0.02), 2.4, "#CFE0EE", tilt=0)
     coat(0, 1.5, 1.5, 1.7, "#4A78B8", "#5C8CCC", rows=5, puff=0.55)
     for i in range(16):   # raindrops
         x, z = rnd.uniform(-1.9, 1.9), rnd.uniform(0.3, 3.0)

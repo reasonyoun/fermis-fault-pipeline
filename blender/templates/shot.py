@@ -51,6 +51,8 @@ if "world" in S:
 
 # camera preset + move
 cam = bpy.data.objects[S.get("camera", "CAM_wide")]; sc.camera = cam
+if "lens" in S:   # shorter lens = wider view (9:16 frames only see about +-1 unit at the default 38mm)
+    cam.data.lens = S["lens"]
 mv = S.get("move", {"type": "static"}); a = mv.get("amount", 0.5)
 d = {"push": (0, a, 0), "pull": (0, -a, 0), "pan": (a, 0, 0), "rise": (0, 0, a)}.get(mv.get("type"), None)
 if d and N > 1:

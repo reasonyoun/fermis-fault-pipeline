@@ -163,3 +163,19 @@ def bubble(text: str, size=40, width_max=5.0, tail=DOWN + LEFT):
     tip = Polygon(c + LEFT * 0.18, c + RIGHT * 0.18, c + DOWN * 0.4 + (LEFT * 0.25 if tail[0] < 0 else RIGHT * 0.25),
                   fill_color=WHITE_, fill_opacity=1, stroke_width=0)
     return VGroup(box, tip, t.move_to(box))
+
+
+def card(text: str, size: float = 46, color: str = "#22252E", accent: str | None = None, pad=(0.5, 0.3)):
+    """Paper label card (cream, dark ink, optional accent underline) - replaces bare outlined text for top labels.
+    Text may hold two lines separated by '\\n'; keeps inside the safe width."""
+    lines = text.split("\n")
+    t = VGroup(*[Text(l, font=FONT, font_size=size, color=color, weight="BOLD") for l in lines]).arrange(DOWN, buff=0.12)
+    box = RoundedRectangle(width=t.width + pad[0] * 2, height=t.height + pad[1] * 2, corner_radius=0.22,
+                           fill_color="#FFF6E0", fill_opacity=1, stroke_color="#FFFFFF", stroke_width=4)
+    shadow = box.copy().set_fill("#3C2814", 0.35).set_stroke(width=0).shift(DOWN * 0.07)
+    g = VGroup(shadow, box, t.move_to(box))
+    if accent:
+        t[-1].set_color(accent)
+    if g.width > config.frame_width * 0.86:
+        g.scale_to_fit_width(config.frame_width * 0.86)
+    return g
