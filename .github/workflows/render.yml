@@ -13,8 +13,6 @@ on:
         description: "'no' = render only, skip the YouTube upload"
         required: false
         default: ""
-  push:
-    paths: ["episodes/s*/episode.yaml", "episodes/s*/scene.py"]
 permissions:
   contents: write
 jobs:
@@ -83,11 +81,21 @@ jobs:
           git commit -m "uploaded: record video ids [skip ci]" || echo "nothing to record"
           git pull --rebase -q origin main || true
           git push || true
+      - name: Collect deliverables (small artifact: final mp4 only, not intermediates)
+        if: always()
+        run: |
+          mkdir -p deliver
+          for ep in ${{ steps.eps.outputs.list }}; do
+            id=$(basename $ep)
+            for f in "$ep/out/$id.mp4" "$ep/out/$id.srt" "$ep/out/description.txt" "$ep/thumbnail.png"; do
+              [ -f "$f" ] && cp "$f" "deliver/$id.$(basename "$f" | sed "s/^$id\\.//")" || true
+            done
+          done
+          ls -la deliver
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: episodes-${{ github.run_number }}
-          path: |
-            episodes/*/out/*.mp4
-            episodes/*/out/*.srt
-            episodes/*/out/description.txt
+          name: final-${{ github.run_number }}
+          path: deliver/*
+          if-no-files-found: warn
           retention-days: 30
