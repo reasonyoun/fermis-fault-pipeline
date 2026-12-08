@@ -1,0 +1,109 @@
+"""L003 assembly (runs in Actions after narrate-long).
+
+  python3 episodes/l003-only-chocolate/build.py <long|a|b> <narration_dir> <out_dir> [--workers 4] [--est]
+
+narration_dir = the narration-* artifacts of the matching narrate-long run (one <beat>.wav per beat).
+Steps: pad beats -> narration.wav + timing.json -> Whisper(large-v3)+WhisperX word timing -> frames (Skia) with paper-label
+captions -> SFX bus + original BGM -> one mp4 (-14 LUFS) + srt + description. Nothing is uploaded.
+"""
+import json, os, re, subprocess, sys
+from pathlib import Path
+import yaml
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(HERE))
+import render
+from ff import captions, sfx, bgm
+CFG = yaml.safe_load((ROOT / "config" / "channel.yaml").read_text(encoding="utf-8"))
+
+MOOD = {"hook": "playful", "deal": "playful", "guess": "curious", "fill": "playful", "day1": "playful", "day2": "curious", "day3": "curious",
+        "day5": "curious", "vc": "curious", "ship": "warm", "end": "warm",
+        "a_hook": "curious", "a_1": "curious", "a_2": "curious", "a_3": "playful", "a_4": "playful", "a_mia": "warm", "a_leo": "warm",
+        "b_hook": "curious", "b_1": "curious", "b_2": "curious", "b_3": "curious", "b_4": "playful", "b_end": "warm", "b_mia": "warm"}
+
+
+def run(*a):
+    print("+", " ".join(map(str, a))[:260], flush=True)
+    subprocess.run(list(map(str, a)), check=True)
+
+
+def dur(p):
+    return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)]).decode())
+
+
+def main(key, narr, out, workers=4):
+    narr, out = Path(narr), Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    beats, shot_defs, W, H, vert = render.episode(key)
+    spec_all = yaml.safe_load(((HERE if key == "long" else HERE.parent / "l003-shorts") / "episode.yaml").read_text(encoding="utf-8"))
+    # 1. narration: lead/pad, concat
+    timing, parts = [], []
+    for b in beats:
+        lead, pad = float(b.get("lead", 0.0)), float(b.get("pad", 0.25))
+        full = out / f"{b['id']}.full.wav"
+        run("ffmpeg", "-y", "-loglevel", "error", "-i", narr / f"{b['id']}.wav", "-af", f"adelay={int(lead * 1000)}:all=1,apad=pad_dur={pad}", "-ar", "24000", "-ac", "1", full)
+        timing.append({"id": b["id"], "say": b["say"].strip(), "dur": dur(full), "pad": pad, "lead": lead}); parts.append(full)
+    (out / "list.txt").write_text("".join(f"file '{p.resolve()}'\n" for p in parts))
+    run("ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", out / "list.txt", "-c", "copy", out / "narration.wav")
+    (out / "timing.json").write_text(json.dumps({"beats": timing}, indent=1))
+    span, total = render.beat_spans(beats, str(out / "timing.json"))
+    starts = {k: v[0] for k, v in span.items()}
+    print("narration total", round(total, 2), "s", flush=True)
+    # 2. word timing (Whisper large-v3 + WhisperX alignment, mapped onto the true script words)
+    words = []
+    for b in timing:
+        t0 = starts[b["id"]]
+        try:
+            heard = captions.whisper_words_np(out / f"{b['id']}.full.wav", CFG["captions"]["short_whisper_model"], t0)
+            words += captions.align_script(b["say"], heard, t0 + b["lead"], t0 + b["dur"] - b["pad"])
+        except Exception as e:  # noqa: BLE001
+            print("whisper failed", b["id"], repr(e)[:200])
+            w = captions.proportional_words([{"say": b["say"], "dur": b["dur"] - b["lead"], "pad": b["pad"]}])
+            words += [dict(x, s=x["s"] + t0 + b["lead"], e=x["e"] + t0 + b["lead"]) for x in w]
+    lines = captions.group(words, 4)
+    (out / "lines.json").write_text(json.dumps(lines), encoding="utf-8")
+    captions.write_srt(lines, out / f"{spec_all['id']}{'' if key == 'long' else '-short-' + key}.srt")
+    # 3. picture
+    pic = out / "picture.mp4"
+    render.render_video(key, span, total + 0.6, str(pic), lines, workers=workers)
+    # 4. audio
+    shots = render.plan(beats, span, shot_defs)
+    cuts = [s["start"] for s in shots[1:]]
+    spec = {"beats": beats}
+    bus, cues, credits = sfx.build(spec, timing, starts, cuts, words, total, out, salt=29 if key == "long" else 31 if key == "a" else 37)
+    secs = []
+    for b in timing:
+        m = MOOD.get(b["id"]) or MOOD.get(re.sub(r"[a-f]?\d*$", "", b["id"])) or MOOD.get(re.sub(r"\d+$", "", b["id"])) or (secs[-1][2] if secs else "playful")
+        a = starts[b["id"]]; e = a + b["dur"]
+        if secs and secs[-1][2] == m: secs[-1] = (secs[-1][0], e, m)
+        else: secs.append((a, e, m))
+    music = bgm.build(secs, total, out / "bgm.wav")
+    fc = ("[1:a]aresample=48000,asplit=3[nar][key][key2];[2:a]aresample=48000[fx];"
+          "[3:a]aresample=48000,aecho=0.7:0.5:70:0.2,loudnorm=I=-27:TP=-3[bg0];"
+          "[bg0][key2]sidechaincompress=threshold=0.02:ratio=4:attack=15:release=500[bg];"
+          "[fx][key]sidechaincompress=threshold=0.05:ratio=2.5:attack=5:release=250[fxd];"
+          "[nar][fxd][bg]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5[a];"
+          "[0:v]eq=contrast=1.05:saturation=1.12,format=yuv420p[v]")
+    name = spec_all["id"] if key == "long" else f"l003-short-{key}"
+    final = out / f"{name}.mp4"
+    run("ffmpeg", "-y", "-loglevel", "error", "-i", pic, "-i", out / "narration.wav", "-i", bus, "-i", music, "-filter_complex", fc, "-map", "[v]", "-map", "[a]",
+        "-t", f"{total:.3f}", "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", final)
+    # 5. text outputs
+    if key == "long":
+        src = "\n".join(f"- {s['title']}: {s['url']}" for s in spec_all.get("sources", []))
+        fx = sfx.credit_lines(credits)
+        (out / "description.txt").write_text(f"{spec_all['title']}\n\n{spec_all['description'].strip()}\n" + (("\nSound effects:\n" + "\n".join(fx) + "\n") if fx else ""), encoding="utf-8")
+    else:
+        sh = spec_all["shorts"][key]
+        (out / f"{name}.txt").write_text(f"{sh['title']}\n\n{sh['description']}\n\n{sh['hashtags']}\n", encoding="utf-8")
+    run("ffmpeg", "-y", "-loglevel", "error", "-i", final, "-vf", "fps=1/%d,scale=%d:-1,tile=5x4" % (max(2, int(total // 20)), 384 if not vert else 216), "-frames:v", "1", out / f"sheet_{key}.jpg")
+    print("DONE", final, round(dur(final), 2), "s", round(final.stat().st_size / 1e6, 1), "MB")
+
+
+if __name__ == "__main__":
+    a = [x for x in sys.argv[1:] if not x.startswith("--")]
+    w = int(sys.argv[sys.argv.index("--workers") + 1]) if "--workers" in sys.argv else 4
+    if "--workers" in sys.argv:
+        a = [x for x in a if x != str(w)]
+    main(a[0], a[1], a[2], w)

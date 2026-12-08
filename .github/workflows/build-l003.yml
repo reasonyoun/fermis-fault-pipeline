@@ -1,0 +1,53 @@
+name: build-l003
+on:
+  workflow_dispatch:
+    inputs:
+      key: {description: "long | a | b", required: true, default: "long"}
+      narration_run: {description: "finished narrate-long run id for this key", required: true}
+      branch_suffix: {description: "output branch suffix", required: false, default: "v1"}
+env:
+  FF_WHISPER: large-v3
+  FF_WHISPERX: "1"
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: System deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-inter libegl1 libgl1 libfontconfig1
+      - name: Python deps
+        run: |
+          pip install pyyaml numpy soundfile requests pillow skia-python faster-whisper
+          pip install -U av
+          pip install whisperx || echo 'whisperx install failed, using whisper timing'
+      - uses: actions/download-artifact@v4
+        with: {pattern: "narration-*", merge-multiple: true, path: narr, run-id: "${{ github.event.inputs.narration_run }}", github-token: "${{ github.token }}"}
+      - name: Build
+        run: python3 episodes/l003-only-chocolate/build.py ${{ github.event.inputs.key }} narr out --workers 4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: l003-${{ github.event.inputs.key }}
+          path: |
+            out/*.mp4
+            out/*.srt
+            out/*.txt
+            out/*.jpg
+          retention-days: 14
+      - name: Push outputs branch (small files, mp4 split in 90 MB parts)
+        run: |
+          git config user.name "render-bot"; git config user.email "render-bot@users.noreply.github.com"
+          BR=outputs-l003-${{ github.event.inputs.key }}-${{ github.event.inputs.branch_suffix }}
+          mkdir -p o
+          cp out/*.srt out/*.jpg out/lines.json out/timing.json o/ 2>/dev/null || true
+          cp out/description.txt out/l003-short-*.txt o/ 2>/dev/null || true
+          for f in out/l003*.mp4; do split -b 90M -d "$f" "o/$(basename $f).part"; done
+          git checkout --orphan $BR
+          git rm -rf . -q
+          git add -f o && git commit -qm "l003 outputs ${{ github.event.inputs.key }}" && git push -f origin $BR
