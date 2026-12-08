@@ -26,3 +26,6 @@ Guess-first hook → situation → "try it" moment → the surprise/why → our 
 4. **Move the picture**: every beat ≤18 spoken words (~6 s), and each beat gets a new camera angle or move (dolly, orbit, push-in, slow-mo) — no static holds.
 5. **Description**: 1–2 short story lines on top (≤450 chars); sources go at the very bottom (added automatically).
 Mia & Leo situation comedy stays the signature — retention tricks must not replace it.
+
+## Smooth pixel edges (user 2026-12-08 22:48 KST: "too jaggy")
+Dot style B keeps its detail but edges are anti-aliased: `FF_SOFT=1` (default) renders at 1/3 res (`FF_DIV`) with AA and a Mitchell upscale. `FF_SOFT=0` restores the old hard 1/4-res look. Videos already uploaded are left as they are.

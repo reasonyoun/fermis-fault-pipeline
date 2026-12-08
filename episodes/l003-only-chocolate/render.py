@@ -121,7 +121,7 @@ class Renderer:
     def __init__(s, W_, H_, shots, span, lines=None, vertical=False, black_tail=None):
         s.W, s.H, s.shots, s.span, s.lines, s.vertical = W_, H_, shots, span, lines or [], vertical
         s.px = art.PIXEL[0]
-        s.surf = skia.Surface(W_ // 4, H_ // 4) if s.px else skia.Surface(W_, H_)
+        s.surf = skia.Surface(W_ // art.DIV, H_ // art.DIV) if s.px else skia.Surface(W_, H_)
         s.big = skia.Surface(W_, H_) if s.px else None
         s.c = s.surf.getCanvas()
         s.ctx = {sh["name"]: make_ctx(sh, span, W_, H_, vertical) for sh in shots}
@@ -134,7 +134,7 @@ class Renderer:
                 sh = x; break
         c.save(); c.clear(skia.Color(0, 0, 0)); c.resetMatrix()
         art.DEFER[0] = [] if s.px else None
-        if s.px: c.scale(0.25, 0.25)
+        if s.px: c.scale(1.0 / art.DIV, 1.0 / art.DIV)
         sh["fn"](c, t - sh["start"], s.ctx[sh["name"]])
         c.restore()
         finish(c, s.W, s.H, 0.28)
@@ -144,11 +144,11 @@ class Renderer:
             return s.surf.makeImageSnapshot()
         img = s.surf.makeImageSnapshot()
         bc = s.big.getCanvas()
-        bc.drawImageRect(img, skia.Rect.MakeWH(s.W, s.H), skia.SamplingOptions(skia.FilterMode.kNearest, skia.MipmapMode.kNone))
+        bc.drawImageRect(img, skia.Rect.MakeWH(s.W, s.H), skia.SamplingOptions(skia.CubicResampler.Mitchell()) if art.SOFT_EDGES else skia.SamplingOptions(skia.FilterMode.kNearest, skia.MipmapMode.kNone))
         # crisp text on top of the pixel picture: queued scene text, then the paper-label captions
         queued, art.DEFER[0] = art.DEFER[0], None
         for (txt, x, y, size, paint, m) in queued:
-            bc.save(); bc.setMatrix(skia.Matrix.Scale(4, 4)); bc.concat(m)
+            bc.save(); bc.setMatrix(skia.Matrix.Scale(art.DIV, art.DIV)); bc.concat(m)
             bc.drawString(txt, x, y, art.font_aa(size), paint)
             bc.restore()
         if captions and s.lines:

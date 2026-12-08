@@ -21,6 +21,10 @@ def typeface():
 
 
 PIXEL = [os.environ.get("FF_PIXEL", "1") != "0"]   # 2026-12-08: all videos use pixel-art look C (hi-bit): low-res, no AA, hard shadows, dark outlines
+# 2026-12-08 user: "too jaggy" -> keep the detail, soften the lines. FF_SOFT=1 (default): anti-aliased edges, lower pixel divisor
+# (more detail, finer stair-steps) and a smooth upscale. FF_SOFT=0 restores the old hard 1/4-res look.
+SOFT_EDGES = os.environ.get("FF_SOFT", "1") != "0"
+DIV = int(os.environ.get("FF_DIV", "3" if SOFT_EDGES else "4"))
 OUTLINE = "#5B4037"   # style B (soft 16-bit): warm brown outlines, slightly creamy colours
 SOFT = "#F6E7CF"
 
@@ -89,7 +93,7 @@ PAL = dict(cream="#FFF1D6", cream2="#F6DFB4", kraft="#C99A62", kraft2="#A87A45",
 
 # ---------------------------------------------------------------- paints
 def P(color, style="fill", w=1.0, a=255, shader=None, blur=0.0):
-    p = skia.Paint(AntiAlias=not PIXEL[0])
+    p = skia.Paint(AntiAlias=(not PIXEL[0]) or SOFT_EDGES)
     if PIXEL[0]:
         blur = 0.0
         if shader is not None and not isinstance(color, str):
