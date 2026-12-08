@@ -108,6 +108,13 @@ def top_caption(s, fill=AMBER, ink=INK, size=42, y=3.1):
     return g.move_to(UP * y)
 
 
+def img(name, h=2.6, pos=ORIGIN, tilt=0.0):
+    """2D paper-craft prop (PNG made for this episode), with a soft shadow."""
+    im = ImageMobject(os.path.join(HERE, "props2d", name + ".png")).set_height(h * 1.9)
+    im.rotate(tilt).move_to(pos)
+    return im
+
+
 def pop(s, g, t=0.3):
     s.play(FadeIn(g, scale=0.85), run_time=t, rate_func=rate_functions.ease_out_back)
 
@@ -134,6 +141,7 @@ def _(s):
 def _(s):
     s.at_word("hook2", "two army tanks")
     pop(s, top_caption("2 cars: failed.   2 tanks: it came apart.", AMBER, INK, 40, 3.2))
+    pop(s, img("toy_tank", 1.7, [5.2, 1.5, 0], 0.05))
 
 
 @seg("cap_wrong", "mia1", "wrong1")
@@ -141,6 +149,7 @@ def _(s):
     s.at_word("wrong1", "a hundred pages")
     g = top_caption("1 page = a tiny bit of grip", BLUE, INK, 42, 3.3)
     pop(s, g)
+    pop(s, img("book_cover", 1.8, [-5.4, 1.4, 0], -0.08))
     bars = VGroup(*[Rectangle(width=0.16, height=0.18, fill_color=GREEN, fill_opacity=1, stroke_width=0) for _ in range(20)]).arrange(RIGHT, buff=0.07).move_to(UP * 2.2)
     s.play(LaggedStart(*[FadeIn(b, scale=0.6) for b in bars], lag_ratio=0.12), run_time=2.0)
     s.at_word("wrong1", "still small")
@@ -282,6 +291,7 @@ def _(s):
     pop(s, top_caption("Sailors don't hold a boat with muscle", "#FFFFFF", INK, 40, 3.3))
     s.at_word("sail1", "wrap the rope")
     pop(s, paper_box("They wrap the rope around a post", AMBER, INK, 40).move_to(UP * 2.35))
+    pop(s, img("post_rope", 2.0, [5.4, -0.2, 0], 0.04))
 
 
 @seg("cap_wraps", "sail2", "sail3")
