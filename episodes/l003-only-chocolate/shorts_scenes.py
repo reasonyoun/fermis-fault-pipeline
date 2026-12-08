@@ -235,11 +235,12 @@ def b_scurvy(c, t, X):
 
 @vshot("b", "b_shelf", ["b_4"])
 def b_shelf(c, t, X):
+    sp0 = eio(prog(t, .6, 2.6))
     factory_wall(c, X.W, X.H, t, dark=True)
     plank(c, 30, 1050, 820)
     for i, k in enumerate(("energy", "protein", "iron")):
-        nbox(c, 180 + i * 360, 820, k, LEVEL[k], s=1.2)
-    nbox(c, 360, 1380, "calcium", LEVEL["calcium"], s=1.2); nbox(c, 720, 1380, "fiber", LEVEL["fiber"], s=1.2)
+        nbox(c, 180 + i * 360, 820, k, LEVEL[k], s=1.2, name_a=1 - 0.85 * sp0)
+    nbox(c, 360, 1380, "calcium", LEVEL["calcium"], s=1.2, name_a=1 - 0.85 * sp0); nbox(c, 720, 1380, "fiber", LEVEL["fiber"], s=1.2, name_a=1 - 0.85 * sp0)
     plank(c, 30, 1050, 1380)
     sp = eio(prog(t, .6, 2.6))
     cx_, cy_ = 900, 1100

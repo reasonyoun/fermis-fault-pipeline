@@ -120,7 +120,7 @@ def s_day2(c, t, X):
             with T(c, 400, 560, 1.0 + 0.0, rot=-3):
                 paper(c, rrect_path(-150 * big, -190 * big, 300 * big, 380 * big, 14), "#FFFDF4", depth=14)
                 if big > .9:
-                    text(c, "ADULTS · MANY STUDIES", 0, -140, 28, "#2A2230")
+                    text(c, "ADULTS", 0, -150, 34, "#2A2230"); text(c, "MANY STUDIES", 0, -112, 30, "#2A2230")
                     for q in range(5): c.drawRect(skia.Rect.MakeXYWH(-110, -100 + q * 34, 220, 8), P("#B9B2A8"))
                     c.drawCircle(70, 130, 42, P("#4DA844")); text(c, "✓", 70, 152, 60, "#FFFFFF") if False else None
         label(c, "dozens of studies, put together", 520, 90, 40, a=int(255 * eout(prog(u, .3, .7))))
@@ -247,7 +247,7 @@ def s_two(c, t, X):
     # panel A
     pa = (110, 90, 800, 560); pb = (1010, 90, 800, 560)
     for (px, py, pw, ph), snacks, name in ((pa, [0.12], "TOOTH A · ONE BIG MEAL"), (pb, [.12, .26, .4, .54, .68, .82], "TOOTH B · NIBBLES ALL DAY")):
-        wave_panel(c, px, py - (1 - show) * 700, pw, ph, snacks, now, name, show_labels=False)
+        wave_panel(c, px, py - (1 - show) * 700, pw, ph, snacks, now, None if t > f_[0] + .4 else name, show_labels=False)
     # teeth below
     chalkB = eio(prog(now, .45, 1.0)) * 1.0; cav = eio(prog(now, .85, 1.0)) * .9
     tooth(c, 510, 900 - (1 - show) * 700, .85, chalk=0.0, t=t)
@@ -297,7 +297,7 @@ def s_empty(c, t, X):
         # six boxes fit in 1920 at s=.84, jars omitted
         for i, k in enumerate(ORDER):
             x = 190 + i * 308
-            nbox(c, x, 860, k, LEVEL[k], s=1.3 if k == "vitc" else 1.25, tilt=(wob(t, 8, 2.5) if (k == "vitc" and u > 3.0) else 0))
+            nbox(c, x, 860, k, LEVEL[k], name_a=(1.0 if k == "vitc" else 1 - 0.85 * eio(prog(u, 1.0, 4.2))), s=1.3 if k == "vitc" else 1.25, tilt=(wob(t, 8, 2.5) if (k == "vitc" and u > 3.0) else 0))
         # spotlight closing in on the orange box
         sp = eio(prog(u, 1.0, 4.2))
         cx_, cy_ = 190 + 5 * 308, 700
@@ -563,8 +563,9 @@ def s_end(c, t, X):
         c.drawRect(skia.Rect.MakeWH(X.W, X.H), P("#FFE8B8", shader=rgrad(X.W / 2, X.H / 2, 1200, "#FFF6DC", "#F0C77E")))
         k = eback(prog(u, 0, .6))
         kid(c, 560, 1100, 1.5, "leo", "big", arm_l=(20, 0), arm_r=(150, 1), look=(.4, -.2))
-        nbox(c, 1180, 980, "vitc", 0.0, s=2.0 * k, tilt=wob(t, 1.2, 3), name=True)
-        label(c, "which other food has ZERO vitamin C?", 1180, 130, 56, a=int(255 * eout(prog(u, 0.3, .8))))
+        nbox(c, 1180, 980, "vitc", 0.0, s=2.0 * k, tilt=wob(t, 1.2, 3), name=t < L - 1.7)
+        if t < L - 1.7:
+            label(c, "which other food has ZERO vitamin C?", 1180, 130, 56, a=int(255 * eout(prog(u, 0.3, .8))))
         # cut to black + end card in the final second
         if t > L - 1.6:
             f = prog(t, L - 1.6, L - 1.2)

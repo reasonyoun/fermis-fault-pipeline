@@ -10,7 +10,7 @@ ORDER = ["energy", "iron", "protein", "calcium", "fiber", "vitc"]
 LEVEL = {"energy": 1.0, "iron": 0.97, "protein": 0.76, "calcium": 0.5, "fiber": 0.46, "vitc": 0.0}
 
 
-def nbox(c, x, y, kind, level, s=1.0, glow=0.0, dim=0.0, tilt=0.0, name=True):
+def nbox(c, x, y, kind, level, s=1.0, glow=0.0, dim=0.0, tilt=0.0, name=True, name_a=1.0):
     """Nutrient parts-box, bottom-centre at (x,y), 170 x 240 at s=1."""
     ic, fc, nm = NUT[kind]
     with T(c, x, y, s, rot=tilt):
@@ -37,7 +37,7 @@ def nbox(c, x, y, kind, level, s=1.0, glow=0.0, dim=0.0, tilt=0.0, name=True):
             # empty: cobweb corner + dust
             c.drawLine(-58, -152, -20, -132, P("#CFC6B8", "stroke", 2)); c.drawLine(-58, -152, -34, -110, P("#CFC6B8", "stroke", 2)); c.drawLine(-58, -138, -36, -130, P("#CFC6B8", "stroke", 1.6))
         if name:
-            text(c, nm, 0, -12, 30 if len(nm) < 8 else 26, "#3B2616", minsz=26)
+            text(c, nm, 0, -12, 30 if len(nm) < 8 else 26, "#3B2616", a=int(255 * clamp(name_a * (1 - dim * 0.8))))
         if dim > 0:
             c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-85, -240, 170, 240), 18, 18), P("#1B2230", a=int(150 * dim)))
 
