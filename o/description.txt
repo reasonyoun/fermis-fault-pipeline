@@ -1,0 +1,26 @@
+What If You Only Ate Chocolate for 7 Days?
+
+Mia bets she can eat only chocolate for a week. Leo says: not you, a cardboard twin. What fills up, what overflows, and which box stays completely empty?
+
+This is a pretend experiment. Nobody should eat only chocolate. Real bodies need lots of different foods, so ask a grown-up or a doctor about what you eat.
+
+Our own model (one day of only milk chocolate for a 9 to 13 year old, about 1,800 calories) shows energy and iron nearly covered, protein about three quarters, calcium and fiber about half, vitamin C at zero, and sugar and saturated fat well over the daily limits. These are estimates from a simplified model, not medical advice.
+
+Sources
+1. USDA FoodData Central, Candies, milk chocolate (FDC 167587). https://fdc.nal.usda.gov/
+2. NIH Office of Dietary Supplements, Vitamin C fact sheet. https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/
+3. Mantantzis et al. (2019). The effect of sugar on mood and alertness: a meta-analysis. Neuroscience & Biobehavioral Reviews. https://pubmed.ncbi.nlm.nih.gov/30951762/
+4. Healthdirect Australia: Scurvy. https://www.healthdirect.gov.au/scurvy
+5. WHO (2015). Guideline: Sugars intake for adults and children. https://www.who.int/publications/i/item/9789241549028
+6. UK Government: Delivering better oral health, chapter 10 (sugar and tooth decay). https://www.gov.uk/government/publications/delivering-better-oral-health-an-evidence-based-toolkit-for-prevention
+
+Made with paper-craft animation and code-drawn diagrams. Music is original. Narration voice is based on the creator's own voice.
+
+Sound effects:
+- "Pop, High, A (H1).wav" by InspectorJ, CC BY 4.0 (https://freesound.org/people/InspectorJ/sounds/411642)
+- "Swosh swoosh whoosh air sound, free, high quality" by qubodup, CC0 (https://freesound.org/people/qubodup/sounds/60026)
+- "Swipe Whoosh" by qubodup, CC0 (https://freesound.org/people/qubodup/sounds/60007)
+- "Deep Whoosh #1" by Kinoton, CC0 (https://freesound.org/people/Kinoton/sounds/351256)
+- "Pop, Low, A (H1).wav" by InspectorJ, CC BY 4.0 (https://freesound.org/people/InspectorJ/sounds/411639)
+- "Scary Hits & Risers 001" by Xinematix, CC0 (https://freesound.org/people/Xinematix/sounds/396161)
+- "Pop 2" by greenvwbeetle, CC0 (https://freesound.org/people/greenvwbeetle/sounds/244654)
