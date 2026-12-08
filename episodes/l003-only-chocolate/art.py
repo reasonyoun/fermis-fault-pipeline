@@ -25,9 +25,24 @@ OUTLINE = "#5B4037"   # style B (soft 16-bit): warm brown outlines, slightly cre
 SOFT = "#F6E7CF"
 
 
+DEFER = [None]   # pixel mode: text is queued here and drawn crisp at full resolution after the pixel picture is upscaled
+
+
+def font_aa(size):
+    return skia.Font(typeface(), size)
+
+
+def draw_str(c, s, x, y, f, paint, size=None):
+    """drawString; in pixel mode the text is deferred so letters stay clean (only the pictures are pixel art)."""
+    if PIXEL[0] and DEFER[0] is not None and size is not None:
+        DEFER[0].append((s, x, y, size, paint, c.getTotalMatrix()))
+    else:
+        c.drawString(s, x, y, f, paint)
+
+
 def font(size):
     f = skia.Font(typeface(), size)
-    if PIXEL[0]:
+    if PIXEL[0] and DEFER[0] is None:
         f.setEdging(skia.Font.Edging.kAlias); f.setSubpixel(False); f.setHinting(skia.FontHinting.kFull)
     return f
 
@@ -193,28 +208,24 @@ def line(c, pts, color, w=6, a=255, smooth=True):
 
 
 def text(c, s, x, y, size, color="#2A2230", align="c", a=255, shadow=0, stroke=None, sw=0, minsz=40):
-    if PIXEL[0]:
-        size = max(size, minsz)
-    f = font(size)
+    f = font_aa(size)
     w = f.measureText(s)
     if align == "c": x -= w / 2
     elif align == "r": x -= w
     if shadow:
-        c.drawString(s, x + shadow * .5, y + shadow, f, P("#000000", a=int(a * .35)))
+        draw_str(c, s, x + shadow * .5, y + shadow, f, P("#000000", a=int(a * .35)), size)
     if stroke:
-        c.drawString(s, x, y, f, P(stroke, "stroke", sw))
-    c.drawString(s, x, y, f, P(color, a=a))
+        draw_str(c, s, x, y, f, P(stroke, "stroke", sw), size)
+    draw_str(c, s, x, y, f, P(color, a=a), size)
     return w
 
 
 def label(c, s, cx, cy, size=44, color="#FFF6E0", ink="#22252E", rot=-1.0, pad=(26, 12), a=255):
     """Cream paper label with text (same look as the captions)."""
-    if PIXEL[0]:
-        size = max(size, 40)
-    f = font(size); w = f.measureText(s)
+    f = font_aa(size); w = f.measureText(s)
     c.save(); c.translate(cx, cy); c.rotate(0 if PIXEL[0] else rot)
     paper(c, rrect_path(-w / 2 - pad[0], -size * .78 - pad[1], w + 2 * pad[0], size * 1.0 + 2 * pad[1], 14), color, depth=6, alpha=a)
-    c.drawString(s, -w / 2, 0, f, P(ink, a=a))
+    draw_str(c, s, -w / 2, 0, f, P(ink, a=a), size)
     c.restore()
 
 

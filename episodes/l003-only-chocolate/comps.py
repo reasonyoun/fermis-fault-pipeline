@@ -4,7 +4,7 @@ from art import *
 
 NUT = {  # key: (icon fn, fill colour, name)
     "energy": (icon_flame, "#FF8A3D", "ENERGY"), "protein": (icon_brick, "#D2623E", "PROTEIN"), "fiber": (icon_broom, "#E8C25C", "FIBER"),
-    "calcium": (icon_bone, "#EADFC4", "CALCIUM"), "iron": (icon_nail, "#8E9AA8", "IRON"), "vitc": (icon_orange, "#FF9A2E", "VIT. C"),
+    "calcium": (icon_bone, "#EADFC4", "CALCIUM"), "iron": (icon_nail, "#8E9AA8", "IRON"), "vitc": (icon_orange, "#FF9A2E", "VITAMIN C"),
 }
 ORDER = ["energy", "iron", "protein", "calcium", "fiber", "vitc"]
 LEVEL = {"energy": 1.0, "iron": 0.97, "protein": 0.76, "calcium": 0.5, "fiber": 0.46, "vitc": 0.0}

@@ -67,12 +67,12 @@ def paper_mia(c, x, y, s=1.0, door=0.0, t=0.0, slump=0.0, look=(0, 0), bob=0.0, 
 
 
 def speech(c, x, y, s, w, tail=(0, 40), size=40, a=1.0, color="#FFFFFF"):
-    f = font(size); tw = f.measureText(s); w = max(w, tw + 56)
+    f = font_aa(size); tw = f.measureText(s); w = max(w, tw + 56)
     def fn():
         p = poly_path([(x - 14, y + 30), (x + 14, y + 30), (x + tail[0], y + 30 + tail[1])])
         paper(c, rrect_path(x - w / 2, y - 40, w, 70, 24), color, depth=8)
         paper(c, p, color, depth=0, shadow=False, edge=False)
-        c.drawString(s, x - tw / 2, y + 12, f, P("#22252E"))
+        draw_str(c, s, x - tw / 2, y + 12, f, P("#22252E"), size)
     with_alpha(c, a, fn)
 
 

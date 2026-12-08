@@ -133,20 +133,30 @@ class Renderer:
             if x["start"] <= t < x["end"]:
                 sh = x; break
         c.save(); c.clear(skia.Color(0, 0, 0)); c.resetMatrix()
+        art.DEFER[0] = [] if s.px else None
         if s.px: c.scale(0.25, 0.25)
         sh["fn"](c, t - sh["start"], s.ctx[sh["name"]])
         c.restore()
         finish(c, s.W, s.H, 0.28)
-        if captions and s.lines:
-            c.save()
-            if s.px: c.scale(0.25, 0.25)
-            draw_caption(c, t, s.lines, s.W, s.H, s.vertical)
-            c.restore()
-        img = s.surf.makeImageSnapshot()
         if not s.px:
-            return img
+            if captions and s.lines:
+                draw_caption(c, t, s.lines, s.W, s.H, s.vertical)
+            return s.surf.makeImageSnapshot()
+        img = s.surf.makeImageSnapshot()
         bc = s.big.getCanvas()
         bc.drawImageRect(img, skia.Rect.MakeWH(s.W, s.H), skia.SamplingOptions(skia.FilterMode.kNearest, skia.MipmapMode.kNone))
+        # crisp text on top of the pixel picture: queued scene text, then the paper-label captions
+        queued, art.DEFER[0] = art.DEFER[0], None
+        for (txt, x, y, size, paint, m) in queued:
+            bc.save(); bc.setMatrix(skia.Matrix.Scale(4, 4)); bc.concat(m)
+            bc.drawString(txt, x, y, art.font_aa(size), paint)
+            bc.restore()
+        if captions and s.lines:
+            art.PIXEL[0] = False
+            try:
+                bc.save(); bc.resetMatrix(); draw_caption(bc, t, s.lines, s.W, s.H, s.vertical); bc.restore()
+            finally:
+                art.PIXEL[0] = True
         return s.big.makeImageSnapshot()
 
 
