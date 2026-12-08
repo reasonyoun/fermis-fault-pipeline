@@ -9,6 +9,8 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+import os
+
 
 def whisper_words(wav: Path, model_name: str, refine: bool = False) -> list[dict]:
     """Word timing. refine=True: transcribe with `model_name` (e.g. large-v3), then re-time every word with CTC
@@ -149,9 +151,35 @@ def whisper_words_np(wav, model_name: str, offset: float = 0.0) -> list[dict]:
     from faster_whisper import WhisperModel
     raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(wav), "-f", "f32le", "-ac", "1", "-ar", "16000", "-"])
     audio = np.frombuffer(raw, dtype=np.float32)
+    model_name = os.environ.get("FF_WHISPER") or model_name
     model = _model(model_name)
     segs, _ = model.transcribe(audio, word_timestamps=True, language="en", vad_filter=False, beam_size=5)
-    return [{"w": w.word.strip(), "s": w.start + offset, "e": w.end + offset} for s in segs for w in s.words]
+    segs = list(segs)
+    words = [{"w": w.word.strip(), "s": w.start + offset, "e": w.end + offset} for s in segs for w in s.words]
+    if os.environ.get("FF_WHISPERX"):
+        try:
+            return _wx_align(audio, segs, offset) or words
+        except Exception as e:  # keep the Whisper timing if forced alignment is unavailable
+            print("whisperx align failed:", repr(e)[:200])
+    return words
+
+
+_WX = {}
+
+
+def _wx_align(audio, segs, offset):
+    """WhisperX wav2vec2 forced alignment of the transcribed text onto the audio (tighter word edges than Whisper's own)."""
+    import whisperx
+    if "m" not in _WX:
+        _WX["m"] = whisperx.load_align_model(language_code="en", device="cpu")
+    model, meta = _WX["m"]
+    seg = [{"text": s.text, "start": s.start, "end": s.end} for s in segs]
+    res = whisperx.align(seg, model, meta, audio, "cpu", return_char_alignments=False)
+    out = []
+    for w in res["word_segments"]:
+        if "start" in w and "end" in w:
+            out.append({"w": w["word"].strip(), "s": w["start"] + offset, "e": w["end"] + offset})
+    return out
 
 
 _M = {}

@@ -13,6 +13,8 @@ on:
       redo_long: {description: "re-assemble the long video (e.g. caption timing fix)", required: false, default: "yes"}
 env:
   EP: ${{ github.event.inputs.episode || 'episodes/l001-phantom-traffic' }}
+  FF_WHISPER: large-v3
+  FF_WHISPERX: "1"
 jobs:
   post:
     runs-on: ubuntu-24.04
@@ -29,6 +31,8 @@ jobs:
           sudo apt-get install -y -qq ffmpeg fonts-inter
           pip install pyyaml numpy soundfile requests faster-whisper
           pip install -U av
+          pip install whisperx || echo 'whisperx install failed, using whisper timing'
+          python -c 'import faster_whisper, av; print("ok")'
       - uses: actions/download-artifact@v4
         with: {name: prep, path: prep, run-id: "${{ github.event.inputs.render_run }}", github-token: "${{ github.token }}"}
       - name: Long-form re-assemble (captions timing)
