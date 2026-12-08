@@ -1,0 +1,67 @@
+id: s003-puffy-coat
+format: short
+field: physics + everyday life (heat)
+form: two-coats bus-stop test -> squash it -> own calculation in light bulbs -> twist (the coat makes no heat)
+news_hook:
+  issue: 'HQ 2026-12-08 briefing: winter-clothing makers hurt by a warm December (community-post item, unverified, so NOT stated in the script)'
+  note: 'Briefing was Korean-politics heavy; only this seasonal item fit an English, non-political science channel. The script makes no news claim.'
+title: How Can a Coat Full of Air Keep You Warm? 🧥
+description: 'Mia''s puffy coat vs Leo''s thin one at a freezing bus stop. Who shivers first? 🥶
+
+  Trapped still air is a terrible heat carrier. Our math: 2 cm of air leaks about one light bulb of body heat. Squash it flat and it is ten bulbs. Wet? Water carries heat 23x better than air.
+
+  '
+scenario: A freezing bus stop on a winter morning. Mia (8) in her puffy coat and Leo in his thin jacket wait for the school bus and argue who will get cold first.
+core_message: A coat makes no heat; its trapped air just slows your own heat from leaving.
+everyday_comparisons:
+- a puffy coat is mostly tiny pockets of still air, like a bubble-wrap blanket
+- squash it flat and the heat leak is ten times bigger, like ten light bulbs instead of one
+- water carries heat about 23 times faster than air, so a soaked coat feels like winter inside
+- the coat is not the heater, you are, like a thermos that keeps your hot cocoa hot
+facts:
+- claim: Insulation works by trapping still air in tiny pockets; air is a poor heat conductor; wind and wet remove the effect; wet down loses loft and can't trap air
+  source: PBS NewsHour (physics of winter jackets); OpenOregon Body Physics (down jackets, wet clothing)
+- claim: Thermal conductivity at about 25 °C is about 0.026 W/(m·K) for air and about 0.606 W/(m·K) for water
+  source: Engineering ToolBox (thermal conductivity table)
+- claim: 0.606 / 0.0262 ≈ 23 -> water conducts heat about 23 times better than still air
+  check: own arithmetic
+- claim: Conduction through a flat layer q = k × ΔT / L. With k = 0.026, ΔT = 33 − (−7) = 40 K, L = 0.02 m -> q = 0.026×40/0.02 = 52 W per m². For L = 0.002 m (squashed) q = 520 W per m², ten times more. Times a body surface of about 1.8 m² -> about 94 W (one bulb) vs about 940 W (ten bulbs). Simplified, conduction only.
+  check: own arithmetic
+- claim: A resting adult body makes roughly 80–100 W of heat (basal metabolic rate), about one old 100-watt bulb
+  source: Wikipedia — Basal metabolic rate
+sources:
+- title: 'PBS NewsHour — Old physics, new materials: the science behind how winter jackets keep you warm'
+  url: https://www.pbs.org/newshour/science/old-physics-new-materials-the-science-behind-how-winter-jackets-keep-you-warm
+- title: 'OpenOregon Body Physics — Down jackets (wet insulation, trapped air)'
+  url: https://openoregon.pressbooks.pub/bodyphysics/chapter/down-jackets/
+- title: 'Engineering ToolBox — Thermal conductivity of common materials (air 0.026, water 0.606 W/m·K)'
+  url: https://www.engineeringtoolbox.com/thermal-conductivity-d_429.html
+- title: 'Wikipedia — Basal metabolic rate (resting human about 80–100 W)'
+  url: https://en.wikipedia.org/wiki/Basal_metabolic_rate
+beats:
+- id: hook
+  blender: shot_bus.json
+  say: "How can a coat full of air stop you freezing? Mia and Leo are about to find out."
+- id: stop
+  blender: shot_bus.json
+  say: "Freezing bus stop. Mia's coat is puffy, Leo's is thin. Who shivers first?"
+  pad: 0.4
+- id: pockets
+  blender: shot_pockets.json
+  say: "Puffy means pockets. Each pocket traps still air, and still air is terrible at passing heat along."
+- id: squash
+  blender: shot_squash.json
+  say: "Now squash Mia's coat flat. Same fluff, no pockets. Ten times more heat slips out."
+- id: math
+  blender: shot_bulbs.json
+  say: "Our math: a fluffy coat lets about one light bulb of heat leak. Flat? Ten bulbs."
+- id: wet
+  blender: shot_wet.json
+  say: "And if it gets soaked? Water carries heat twenty-three times better than air. Wet coat, cold coat."
+- id: twist
+  blender: shot_twist.json
+  say: "The twist: the coat makes no heat. Mia is the heater. The coat just slows her heat leaving."
+- id: ending
+  blender: shot_end.json
+  say: "Leo's thin coat lost. So Mia lent him one fluffy glove. Sharing air pockets!"
+  pad: 0.6

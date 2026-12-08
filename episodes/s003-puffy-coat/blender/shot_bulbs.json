@@ -1,0 +1,17 @@
+{
+ "world": [
+  "#3A3046",
+  0.35
+ ],
+ "stills": true,
+ "scene": "bulbs",
+ "camera": "CAM_wide",
+ "wall": "#1E2440",
+ "floor": "#1E2440",
+ "kids": [],
+ "move": {
+  "type": "rise",
+  "amount": 0.3
+ },
+ "props": "props_coat.py"
+}

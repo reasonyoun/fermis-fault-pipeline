@@ -1,0 +1,17 @@
+{
+ "world": [
+  "#3A3046",
+  0.35
+ ],
+ "stills": true,
+ "scene": "squash",
+ "camera": "CAM_wide",
+ "wall": "#E9E2F3",
+ "floor": "#E9E2F3",
+ "kids": [],
+ "move": {
+  "type": "pull",
+  "amount": 0.3
+ },
+ "props": "props_coat.py"
+}
