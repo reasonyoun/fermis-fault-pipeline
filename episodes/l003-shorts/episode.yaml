@@ -1,0 +1,27 @@
+id: l003-shorts
+format: shorts-pair
+note: Two independent vertical Shorts for l003-only-chocolate. Own hook, question, order and ending (not trims). Visuals are redrawn vertically.
+shorts:
+  a:
+    title: "Snack on Chocolate 5 Times a Day? Your Teeth Hate This"
+    description: "Germs on your teeth turn sugar into acid, and your mouth stays sour for a while after every snack. Snack once and the acid comes in one wave. Snack all day and the waves pile up with no calm in between. It's not only how much sugar, it's how often. Pretend experiment with paper characters; ask a dentist about your teeth.\n\nSources: UK Government, Delivering better oral health, chapter 10, https://www.gov.uk/government/publications/delivering-better-oral-health-an-evidence-based-toolkit-for-prevention . Full video: What If You Only Ate Chocolate for 7 Days?"
+    hashtags: "#shorts #science #teeth"
+  b:
+    title: "Food for 3 Months at Sea, and Their Teeth Still Fell Out"
+    description: "Long ago, sailors ate hard biscuits and salted meat with almost no vitamin C. Your body can't make it, and it needs it to keep making the stretchy threads that hold gums and skin together. After weeks to months: scurvy. Pretend paper characters; this is not medical advice.\n\nSources: NIH Office of Dietary Supplements, Vitamin C, https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/ ; Healthdirect Australia, Scurvy, https://www.healthdirect.gov.au/scurvy . Full video: What If You Only Ate Chocolate for 7 Days?"
+    hashtags: "#shorts #science #history"
+beats:
+  - {id: a_hook, say: "If you snack on chocolate five times a day, your teeth spend hours under attack. Here's why.", pad: 0.35}
+  - {id: a_1, say: "Germs on your teeth eat sugar and make acid. The acid softens the hard outside of the tooth.", pad: 0.3}
+  - {id: a_2, say: "After every snack, your mouth stays sour for a long while. Then spit washes it back to safe.", pad: 0.3}
+  - {id: a_3, say: "Snack once, and you get one wave, then a calm. Snack all day, and the waves pile up, and the calm never comes.", pad: 0.3}
+  - {id: a_4, say: "So it's not how much you eat. It's how often.", pad: 0.4}
+  - {id: a_mia, say: "Chocolate at dinner. Only at dinner.", voice: mia, pad: 0.3}
+  - {id: a_leo, say: "Good. I'm hiding the snack jar.", voice: leo, pad: 0.7}
+  - {id: b_hook, say: "You have food for three months at sea, and your teeth still fall out. Why?", pad: 0.35}
+  - {id: b_1, say: "Sailors long ago ate hard biscuits and salted meat. Lots of food, but no fresh fruit.", pad: 0.3}
+  - {id: b_2, say: "That means no vitamin C. Your body can't make it, and it needs it to spin the threads that hold your gums together.", pad: 0.3}
+  - {id: b_3, say: "After weeks to months, the old threads wore out. Gums swelled and bled, and teeth got loose. The sickness was called scurvy.", pad: 0.3}
+  - {id: b_4, say: "Now look at a chocolate-only shelf. The same empty orange box.", pad: 0.3}
+  - {id: b_end, say: "Then a sailor got an orange, and his gums turned pink again. The missing part was just a piece of fruit.", pad: 0.4}
+  - {id: b_mia, say: "Pass me an orange.", voice: mia, pad: 0.7}

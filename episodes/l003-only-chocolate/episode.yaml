@@ -1,0 +1,75 @@
+id: l003-only-chocolate
+format: long
+field: body + everyday life
+form: "pretend week - a cardboard twin, nutrient boxes that fill, sugar that sours the mouth, one empty box"
+title: "What If You Only Ate Chocolate for 7 Days?"
+core_message: "Chocolate is great fuel, but your body is a building crew that needs many kinds of parts. The scary part isn't what's too much. It's what's missing."
+scenario: Mia bets she can live on chocolate for a week. Leo tests it on a cardboard twin instead, and the shelf of nutrient boxes shows what fills up and what stays empty.
+everyday_comparisons:
+  - a factory with a shelf of parts boxes
+  - a pile of sugar cubes taller than a knee
+  - a paper lantern held together by stretchy string
+description: |
+  Mia bets she can eat only chocolate for a week. Leo says: not you, a cardboard twin. What fills up, what overflows, and which box stays completely empty?
+
+  This is a pretend experiment. Nobody should eat only chocolate. Real bodies need lots of different foods, so ask a grown-up or a doctor about what you eat.
+
+  Our own model (one day of only milk chocolate for a 9 to 13 year old, about 1,800 calories) shows energy and iron nearly covered, protein about three quarters, calcium and fiber about half, vitamin C at zero, and sugar and saturated fat well over the daily limits. These are estimates from a simplified model, not medical advice.
+
+  Sources
+  1. USDA FoodData Central, Candies, milk chocolate (FDC 167587). https://fdc.nal.usda.gov/
+  2. NIH Office of Dietary Supplements, Vitamin C fact sheet. https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/
+  3. Mantantzis et al. (2019). The effect of sugar on mood and alertness: a meta-analysis. Neuroscience & Biobehavioral Reviews. https://pubmed.ncbi.nlm.nih.gov/30951762/
+  4. Healthdirect Australia: Scurvy. https://www.healthdirect.gov.au/scurvy
+  5. WHO (2015). Guideline: Sugars intake for adults and children. https://www.who.int/publications/i/item/9789241549028
+  6. UK Government: Delivering better oral health, chapter 10 (sugar and tooth decay). https://www.gov.uk/government/publications/delivering-better-oral-health-an-evidence-based-toolkit-for-prevention
+
+  Made with paper-craft animation and code-drawn diagrams. Music is original. Narration voice is based on the creator's own voice.
+sources:
+  - {title: "USDA FoodData Central, milk chocolate FDC 167587", url: "https://fdc.nal.usda.gov/"}
+  - {title: "NIH ODS Vitamin C fact sheet", url: "https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/"}
+  - {title: "Mantantzis et al. 2019, sugar mood and alertness meta-analysis", url: "https://pubmed.ncbi.nlm.nih.gov/30951762/"}
+  - {title: "Healthdirect Australia, Scurvy", url: "https://www.healthdirect.gov.au/scurvy"}
+  - {title: "WHO 2015 sugars intake guideline", url: "https://www.who.int/publications/i/item/9789241549028"}
+  - {title: "UK Government, Delivering better oral health ch.10", url: "https://www.gov.uk/government/publications/delivering-better-oral-health-an-evidence-based-toolkit-for-prevention"}
+facts:
+  - {claim: "Own model: one day (1,800 kcal) of only milk chocolate is about 336 g; fills energy 100%, iron 99%, protein 76%, calcium 49%, fiber 46%, vitamin C 0%; sugar 3.9x and saturated fat 3.1x the limit", check: "own arithmetic", source: "l003-only-chocolate sim/fill_boxes.py"}
+  - {claim: "Meta-analysis of 31 studies, adults: sugar did not improve mood and raised fatigue and lowered alertness within an hour", source: "Mantantzis 2019"}
+  - {claim: "Plaque acid recovers in about 30 to 60 minutes after sugar; frequent snacking raises decay risk", source: "UK Government oral health toolkit"}
+  - {claim: "Humans cannot make vitamin C; scurvy appears after weeks to months of almost none; one week would not cause it", source: "NIH ODS, Healthdirect"}
+beats:
+  - {id: hook1, say: "What if you ate only chocolate for seven days? You'd get plenty of energy, and zero of the thing sailors lost their teeth without.", pad: 0.6, lead: 0.5, surprise: true}
+  - {id: deal1, say: "One week. Only chocolate. Breakfast, lunch, and dinner.", voice: mia, pad: 0.3}
+  - {id: deal2, say: "Deal. But not you. Her. Paper Mia. Whatever happens, happens to cardboard.", voice: leo, pad: 0.3}
+  - {id: deal3, say: "Inside Paper Mia, Leo builds a little factory. Your body works like one. It burns fuel to keep going, and it uses parts to fix and build itself, every single day.", pad: 0.4}
+  - {id: guess1, say: "Easy. Chocolate is just sugar. So everything except the flame box stays empty, right?", voice: mia, pad: 0.3}
+  - {id: guess2, say: "That's what most people guess. And it's wrong in a surprising way. Leo drops a whole day of chocolate into the funnel, and the pieces sort themselves into the boxes.", pad: 0.4}
+  - {id: fill1, say: "The flame box, for energy, fills all the way up. The nail box, for iron, is almost full. The brick box, for protein, gets most of the way. The bone box and the broom box, for calcium and fiber, fill about halfway.", pad: 0.4}
+  - {id: fill2, say: "See? Chocolate is basically healthy!", voice: mia, pad: 0.3}
+  - {id: fill3, say: "Not so fast. Look at the end of the shelf.", pad: 0.5}
+  - {id: day1a, say: "Day one. The sugar jar blows past its line. Not a little. About four times over. And the heavy kind of fat does the same.", pad: 0.3}
+  - {id: day1b, say: "Here is one day of that sugar, as sugar cubes. The pile ends up taller than Paper Mia's knees.", pad: 0.3}
+  - {id: day1c, say: "Whoa. That's taller than my knees!", voice: mia, pad: 0.4}
+  - {id: day2a, say: "At least I'd be super hyper. Sugar rush!", voice: mia, pad: 0.3}
+  - {id: day2b, say: "Here's the other surprise. When scientists combined dozens of studies with grown-ups, sugar didn't make people happier or more awake. Within about an hour, they felt more tired, and less alert.", pad: 0.3}
+  - {id: day2c, say: "So the sugar rush is more like a sugar nap.", voice: leo, pad: 0.5}
+  - {id: day3a, say: "Day three. Meanwhile, something is happening to Paper Mia's teeth. Germs on your teeth eat sugar too, and they make acid. That acid softens the hard outside of the tooth.", pad: 0.3}
+  - {id: day3b, say: "After each snack, your mouth stays sour for a while, often half an hour or more. Then spit washes it back to safe.", pad: 0.3}
+  - {id: day3c, say: "Let's test it. Same chocolate. Two teeth.", voice: leo, pad: 0.3}
+  - {id: day3d, say: "Tooth A gets one big chocolate meal. One acid wave, then a long calm. Tooth B gets chocolate nibbles all day, and its waves never drain. Tooth B turns chalky.", pad: 0.3}
+  - {id: day3e, say: "Same chocolate. Different teeth.", voice: leo, pad: 0.3}
+  - {id: day3f, say: "It's not only how much sugar. It's how often. Eat only chocolate, and you're snacking all day. Your teeth never get their calm water.", pad: 0.5}
+  - {id: day5a, say: "Days five, six, and seven. Back to the shelf. Every box has something in it, except one. The orange box. Completely empty.", pad: 0.3, surprise: true}
+  - {id: day5b, say: "This is the scary part. Not the box that's too full. The box that's empty.", pad: 0.3}
+  - {id: vc0, say: "Vitamin C?", voice: mia, pad: 0.3}
+  - {id: vc1, say: "Chocolate has none. Zero. And your body can't make vitamin C. It has to come from food, like oranges, strawberries, peppers, or broccoli.", pad: 0.4}
+  - {id: vc2, say: "Look inside your gums and skin. They're like a brick wall, held together by stretchy threads, like the string in a paper lantern. Your body is always spinning new threads to replace old ones. And the little worker who spins them needs vitamin C.", pad: 0.3}
+  - {id: vc3, say: "So no vitamin C, no new threads.", voice: mia, pad: 0.3}
+  - {id: vc4, say: "Right. Old threads wear out, and nothing replaces them. The wall starts to sag.", pad: 0.5}
+  - {id: ship1, say: "Hundreds of years ago, sailors on long trips ate hard biscuits and salted meat, with almost no vitamin C. After weeks to months, they got a sickness called scurvy. They felt weak and tired, their gums swelled and bled, and some lost their teeth.", pad: 0.4}
+  - {id: ship2, say: "So after seven days, Paper Mia gets scurvy?", voice: leo, pad: 0.3}
+  - {id: ship3, say: "No. That's the sneaky part. Your body keeps a small backup supply, so one week wouldn't do it. You'd just feel tired, and think, I'm fine. The empty box doesn't hurt. It quietly runs your backup tank down.", pad: 0.4}
+  - {id: end1, say: "So, what if you only ate chocolate? You'd never run out of fuel. But your body isn't a fuel tank. It's a building crew, and a crew needs every kind of part.", pad: 0.4}
+  - {id: end2, say: "Fine. Chocolate is dessert. Not dinner.", voice: mia, pad: 0.3}
+  - {id: end3, say: "This was a pretend experiment. Real bodies need lots of different foods, so ask a grown-up or a doctor about what you eat.", pad: 0.4}
+  - {id: end4, say: "Now, which other food has zero vitamin C?", voice: leo, pad: 0.9}
