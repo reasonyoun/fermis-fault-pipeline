@@ -1,17 +1,56 @@
-# 매일 쇼츠 자동 흐름 (업로드 직전까지)
+# 매일 영상 자동 흐름 v2 (사용자 승인 한 번 → 업로드)
 
-실행 주체: 프로젝트 스레드 'Automate shorts up to upload' (PC 연결 스레드, 매일 11:27 KST 예약으로 깨움).
-끝 지점: 검수용 미리보기 mp4가 `/mnt/project-files/daily/<id>/` 와 PC `클로드 브라우저 접속\Fermis Fault\renders\<id>\` 에 있고, 사용자에게 보고된 상태. 업로드·공개는 사용자 승인 뒤에만.
+갱신 2026-12-08 (사용자 지시 반영: 도트 B, '만약에', Gemini 장면, 썸네일 4안, 힙한 문구, 학습 노트).
+실행 주체: 프로젝트 스레드 'Automate shorts up to upload'(PC 연결 스레드). 매일 11:27 KST 예약이 깨운다.
+끝 지점 = 사용자에게 **영상 + 썸네일 4안 + 제목·설명 + 승인 카드**를 보여 준 상태. 사용자가 승인(+썸네일 선택)하면 같은 스레드가 Aside로 Fermi's Fault에 업로드한다. 승인 전에는 업로드·공개하지 않는다.
 
-1. 준비: 프로젝트 메모리, 이 저장소 최신(`git pull`), `docs/STYLE.md`, `ff/policy.py`, 최근 `episodes/*/episode.yaml` 확인(겹침 방지).
-2. 주제: **'만약에(What if)' 시리즈**(사용자 2026-12-08 09:45 KST). 제목·훅은 "만약 ~라면?" 형태, 예: 7일 동안 초콜릿만 먹으면? / 남극 얼음이 전부 녹으면? 11시 브리핑에서 연결할 이슈가 있으면 훅으로 쓰고, 없으면 자체 '만약에' 아이디어. YPP 반복 판정을 피하려 편마다 전개·계산·결말은 다르게(같은 틀에 소재만 교체 금지). 정치·실존인물 의혹 제외.
-3. 대본: 출처 3+, 직접 계산, 미아·레오 상황극. **확정 전 youtube-agent 스킬(yt-script 훅 채점, yt-package 제목/썸네일 검수) 필수.** `python -m ff.policy` 통과.
-4. 2D 에셋(Gemini): `episode.yaml`의 `props2d:` 목록(파일명 + Gemini 프롬프트: 종이공예 톤, 투명 배경 느낌, 흰/단색 배경 시트)으로 Aside 내장 브라우저의 Gemini(Pro, 이성윤)에서 생성, Downloads를 거치지 않고 화면에서 직접 가져와 `episodes/<id>/props2d/*.png`로 저장(배경 제거 후 투명 PNG). 사용자 승인 불필요. 한도 차면 초기화 시각 뒤 재시도, 그래도 안 되면 에셋 없이(3D 소품) 렌더하고 보고에 표기.
-5. scene.py/blender shot에서 props2d 이미지를 쓴다(그래픽은 3D와 2D 섞기, 자막 스타일 B).
-6. main에 push 후 Actions `render-episode`를 workflow_dispatch(`episode=episodes/<id>`, `upload=no`). push만으로는 렌더가 돌지 않는다.
-7. 30분 뒤부터 45·60분 간격으로만 확인(`gh api repos/reasonyoun/fermis-fault-pipeline/actions/runs`). 실패하면 로그를 읽고 고쳐 최대 2회 재시도.
-8. 받기(PC에 gh 설치·로그인 완료): `pwsh -NoProfile -File "C:\Users\leesu\Desktop\클로드 브라우저 접속\Fermis Fault\tools\get_render.ps1" -RunId <run id> -Artifact final-<run번호> -CleanTemp` → `renders\sNNN\`에 mp4·srt·description.txt. 클라우드로는 device_stage_files → /mnt/project-files/daily/<id>/. (이 PC 명령은 PC 연결 스레드가 Remote Control 세션으로 실행)
-9. 검수: ffprobe(길이·해상도·오디오), 컨택트시트 몇 장 확인, 정책 체크리스트. 문제 있으면 고쳐 6으로.
-10. 보고: 사용자에게 영상·제목·설명·훅 점수·출처 첨부 + 결재함에 '업로드 승인 요청'(threadUrl 포함). 업로드는 승인 뒤(YT 업로드 Secrets가 생기면 `upload=` 공란으로 비공개 업로드까지).
+## 0. 시작 전 (매번)
+- 메모리 `/channel_private/MEMORY.md`, `pipeline.md`, `production-lessons.md` 읽기. 저장소 `git pull`, `docs/STYLE.md`, `ff/policy.py`, 최근 `episodes/*/episode.yaml`(겹침 방지).
+- 연결 확인: Aside(내장 브라우저, Gemini Pro 이성윤) → 안 되면 Chrome → 앱 내 브라우저 순으로 **묻지 말고 먼저 시도**. 전부 안 되면 Gemini 없이(코드 도트) 진행하고 보고에 표기.
+- 그림체는 시작 전에 확인: **도트 B**(16비트, 크림 종이 톤, 디더 음영). 렌더러 스위치 `FF_PIXEL=1`.
 
-PC가 꺼져 있으면 4·8을 건너뛰고(에셋 없이 렌더) 아티팩트 위치만 보고한 뒤, PC가 켜지는 날 이어서 받는다.
+## 1. 주제 — '만약에(What if)' 시리즈
+- 형태: "만약 ~라면?"(영어 제목은 What If …). 11시 브리핑에서 훅으로 쓸 이슈가 있으면 연결, 없으면 자체 아이디어.
+- 편마다 질문·전개·계산·결말 다르게(YPP 반복 판정 회피). 정치·실존인물 의혹·확인 안 된 주장 제외. 아이도 이해할 소재.
+
+## 2. 대본 (판단 = Claude)
+- 출처 3+(1차 출처 확인), 직접 계산 기록(`sim/`), 숫자는 지양하고 상황극·실생활 비교.
+- **미아·레오가 직접 실험하는 장면** 필수. 원리 설명은 디테일 높은 기하 도형(힘: 빨강 누름·파랑 당김·노랑 마찰).
+- **확정 전 youtube-agent 스킬 필수**: yt-script 훅 채점, yt-package 제목·썸네일 검수. 결과를 `check.md`로 저장. `python -m ff.policy` 통과.
+- 분량은 복제 목소리 속도 기준(롱폼 5분 목표는 단어 수를 L003 4:23 실측 비율로 환산해 더 길게).
+- 훅은 0~3초에 반전·핵심, 자막 구 단위, 한 편 한 메시지. 쇼츠 기본, 롱폼은 주 1~2편.
+
+## 3. 장면 에셋 — Gemini 도트
+- 핵심 장면·소품은 Aside의 Gemini에서 생성(승인 불필요). **캐릭터 시트(미아·레오)를 참고 이미지로 함께 넣어** 외형 통일. 화면에서 직접 가져와 `episodes/<id>/props2d/*.png`(Downloads 거치지 않음).
+- 구조가 중요한 사물(겹친 책 등)은 먼저 구조가 맞는지 확인하고 틀리면 도해로. 한도 차면 초기화 시각 뒤 재시도, 안 되면 코드 도트로 대체.
+- 글자(자막·라벨·썸네일)는 **도트 금지, 일반 폰트**. 렌더러가 픽셀 위에 선명하게 덧그림.
+
+## 4. 렌더 (Actions)
+1. `episodes/<id>/` 에 episode.yaml + 장면 코드(L003 `art/comps/scenes/build.py` 구조 재사용, 장면 타이밍은 비트 길이 **비율**로).
+2. main push → `narrate-long`(복제 목소리) → `build-<id>`(WhisperX+large-v3 싱크, 종이 라벨+노란 형광펜 자막, 화면 아래 빈 띠, SFX/BGM, -14 LUFS). 롱폼·쇼츠 동시 실행.
+3. 확인은 30분 뒤부터 45~60분 간격. 실패 시 로그 읽고 최대 2회 수정.
+4. 받기: `device_stage_files`/`get_render.ps1` → `/mnt/project-files/daily/<id>/` 와 PC `Fermis Fault\renders\<id>\`.
+
+## 5. 검수
+- ffprobe(길이·해상도·오디오), 컨택트시트로 **장면 끝까지 나왔는지·자막이 얼굴 안 가리는지·어두운 장면의 글자 알파** 확인.
+- 정책 체크리스트(진정성, 출처, 실사 AI 없음). 문제 있으면 4로.
+
+## 6. 패키지 (자동 작성)
+- **썸네일 4안**(안전 여백 안에 글자·얼굴, 강조어 노란 글씨+남색 박스, 일반 폰트).
+- **영어 제목·설명 힙한 톤**(이모지 OK, 사실·출처·계산 유지, 설명란 맨 아래 출처). 제목 2안.
+- 롱폼 + 쇼츠 파일별 `upload/` 폴더에 텍스트 저장.
+
+## 7. 보고 + 승인 (사용자 손 한 번)
+- 채팅에 영상·썸네일 4안·제목·설명·훅 점수 첨부 + `post_widget` 카드로 **썸네일 선택 + 업로드 승인**. 결재함에도 요청(threadUrl 포함).
+- 승인 즉시 업로드 → 공개 시점은 카드 옵션(바로/예약).
+
+## 8. 업로드 (승인 뒤, Aside)
+- 채널 전환 확인(**Fermi's Fault** UCpNe6CMr7V1FpD4ZqFn9Jhw, 같은 계정의 SUNGYOUN2 아님). Studio에서 **중복 확인 먼저**(Aside 140초 타임아웃이어도 PC에서 계속 진행될 수 있음).
+- 파일은 artifact 페이지(publish_files)에 올려 Aside가 받게 함. 제목·설명·썸네일·AI 사용 '예'·예약 공개 설정. Google 재인증은 사용자가 직접.
+
+## 9. 마무리
+- `production-lessons.md` 에 교훈 추가(편 / 피드백 / 원인 / 다음부터), 메모리 갱신.
+
+## 조건·한계 (솔직하게)
+- PC와 Claude 앱이 켜져 있어야 Gemini(3)·PC 받기(4)·업로드(8)가 된다. 꺼져 있으면 에셋·다운로드는 건너뛰고(코드 도트로 렌더) 상황 보고.
+- 편마다 고유 장면 코드는 Claude가 무인으로 짜야 하는 부분이라 렌더 실패·어색한 장면이 나올 수 있다 → 5 검수에서 걸러 사용자에게 보여 줌. 사용자 피드백은 학습 노트로 누적.
