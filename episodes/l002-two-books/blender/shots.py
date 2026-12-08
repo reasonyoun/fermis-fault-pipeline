@@ -90,8 +90,35 @@ def room(wall="#F3E2C4", table="#C99A63", tz=1.0, x0=-14, x1=14):
     piece(rrect(0, tz + 0.04, x1 - x0, 0.12, 0), -0.3, "#E6BE88", thick=0.18)       # table top edge
 
 
-def stack(gL, gR, cx, cz, vertical, n, y0=0.0, half=1.7, spine=4.4, T=1.1, interleave=True):
+def img_plane(path, cx, cz, w, h, g):
+    """upright textured plane (alpha) facing the camera, bottom edge at z=cz"""
+    bpy.ops.mesh.primitive_plane_add(size=1)
+    o = bpy.context.active_object
+    o.scale = (w, h, 1); o.rotation_euler = (math.radians(90), 0, 0); o.location = (cx, -0.3, cz + h / 2)
+    m = bpy.data.materials.new("img"); m.use_nodes = True; m.blend_method = "BLEND"
+    nt = m.node_tree; nt.nodes.clear()
+    tex = nt.nodes.new("ShaderNodeTexImage"); tex.image = bpy.data.images.load(path)
+    em = nt.nodes.new("ShaderNodeEmission"); tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+    mix = nt.nodes.new("ShaderNodeMixShader"); outn = nt.nodes.new("ShaderNodeOutputMaterial")
+    nt.links.new(tex.outputs["Color"], em.inputs["Color"]); nt.links.new(tex.outputs["Alpha"], mix.inputs[0])
+    nt.links.new(tr.outputs[0], mix.inputs[1]); nt.links.new(em.outputs[0], mix.inputs[2]); nt.links.new(mix.outputs[0], outn.inputs[0])
+    o.data.materials.append(m)
+    if g is not None:
+        o.parent = g
+    return o
+
+
+def stack_img(gL, gR, cx, cz, width=4.8):
+    h = width * 883 / 1040
+    tex = os.path.join(HERE, "tex")
+    img_plane(os.path.join(tex, "books_L.png"), cx - width / 4, cz - 0.05, width / 2, h, gL)
+    img_plane(os.path.join(tex, "books_R.png"), cx + width / 4, cz - 0.05, width / 2, h, gR)
+
+
+def stack(gL, gR, cx, cz, vertical, n, y0=0.0, half=1.7, spine=4.4, T=1.1, interleave=True, real=False):
     """two books face to face. u = long axis (book L/A at u<0, book R/B at u>0), v = stack axis (up). Covers, page blocks, sheets."""
+    if real:
+        return stack_img(gL, gR, cx, cz)
     def X(u, v):
         return (cx + v, cz - u) if vertical else (cx + u, cz + v)
 
@@ -139,7 +166,7 @@ def finish():
 def desk_scene(cam_a, cam_b=None, kid_s=3.2):
     room(); lights()
     gL, gR = grp("bookL"), grp("bookR")
-    stack(gL, gR, 0, 1.0, False, 22, spine=3.3, half=1.3, T=1.5)
+    stack(gL, gR, 0, 1.0, False, 22, spine=3.3, half=1.3, T=1.5, real=True)
     mia, leo = kids(s=kid_s)
     return gL, gR, mia, leo
 
@@ -183,7 +210,7 @@ def shot_air():
 def shot_weird():
     room(); lights()
     gL, gR = grp("bookL"), grp("bookR")
-    stack(gL, gR, 0, 1.0, False, 22, spine=2.4, half=1.0, T=1.2)
+    stack(gL, gR, 0, 1.0, False, 22, spine=2.4, half=1.0, T=1.2, real=True)
     mia = P.AnimeRig("mia", -1.8, 1.6, 3.8, {"o": MIA_V["o"], "grin": MIA_V["grin"], "idle": MIA_V["idle"]})
     leo = P.AnimeRig("leo", 1.8, 1.6, 3.8, {"o": LEO_V["o"], "grin": LEO_V["grin"], "idle": LEO_V["idle"]})
     mia.show(1, "idle"); leo.show(1, "idle")
@@ -228,7 +255,7 @@ def shot_tow():
     piece(rrect(0, 0.6, 40, 1.2, 0), 1.0, "#9ACD7A", thick=0.2)
     piece(rrect(0, 0.45, 40, 0.9, 0), -0.4, "#7BB45F", thick=0.2)
     gL, gR = grp("bookL"), grp("bookR")
-    stack(gL, gR, 0, 1.25, False, 22, spine=3.1, half=1.2, T=1.5)
+    stack(gL, gR, 0, 1.25, False, 22, spine=3.1, half=1.2, T=1.5, real=True)
     piece(rrect(0, 0.95, 8.4, 0.6, 0.08), 0.6, "#B98A5C", thick=0.15); piece(rrect(-3.4, 0.5, 0.5, 0.5, 0), 0.6, "#8A6240"); piece(rrect(3.4, 0.5, 0.5, 0.5, 0), 0.6, "#8A6240")
     asm = {}
     for side, sgn in (("L", -1), ("R", 1)):
