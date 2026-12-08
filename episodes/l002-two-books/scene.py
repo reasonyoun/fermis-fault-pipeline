@@ -93,7 +93,16 @@ class Seg(Scene):
 
 
 def top_caption(s, fill=AMBER, ink=INK, size=42, y=3.1):
-    g = paper_box(s, fill, ink, size)
+    """Paper-label caption: cream card, dark ink, a coloured highlighter bar behind the text and a tape strip."""
+    big = fill in (RED, NAVY)
+    t = T(s, size, WHITE if big else INK)
+    pad_x, pad_y = 0.6, 0.34
+    w, h = t.width + 2 * pad_x, t.height + 2 * pad_y
+    card = RoundedRectangle(width=w, height=h, corner_radius=0.12, fill_color=PAPER, fill_opacity=1, stroke_color="#FFFFFF", stroke_width=4)
+    sh = RoundedRectangle(width=w, height=h, corner_radius=0.12, fill_color="#3C2814", fill_opacity=0.35, stroke_width=0).shift(DOWN * 0.1 + RIGHT * 0.04)
+    hl = RoundedRectangle(width=t.width + 0.3, height=t.height + 0.22, corner_radius=0.06, fill_color=fill, fill_opacity=1, stroke_width=0).move_to(t).rotate(-0.02)
+    tape = Rectangle(width=0.9, height=0.3, fill_color=fill, fill_opacity=0.85, stroke_width=0).rotate(0.35).move_to(card.get_corner(UL) + RIGHT * 0.15 + DOWN * 0.02)
+    g = VGroup(sh, card, hl, t, tape).rotate(-0.02)
     if g.width > FW * 0.9:
         g.scale_to_fit_width(FW * 0.9)
     return g.move_to(UP * y)

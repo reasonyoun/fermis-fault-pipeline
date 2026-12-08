@@ -40,16 +40,19 @@ for k, l in enumerate(lines):
     js.append(f'tl.fromTo("#c{k}",{{opacity:0,y:26,scale:.86}},{{opacity:1,y:0,scale:1,duration:.2,ease:"back.out(2.2)"}},{max(0, s):.3f});')
     for j, w in enumerate(l["words"]):
         ws_, we_ = w["s"] - t0, w["e"] - t0
-        js.append(f'tl.to("#w{k}_{j}",{{color:"#FFC233",duration:.06}},{max(0, ws_):.3f});tl.to("#w{k}_{j}",{{color:"#FFFFFF",duration:.12}},{max(0, we_):.3f});')
+        js.append(f'tl.set("#w{k}_{j}",{{"--on":1}},{max(0, ws_):.3f});tl.call(()=>document.getElementById("w{k}_{j}").classList.add("on"),null,{max(0, ws_):.3f});tl.call(()=>document.getElementById("w{k}_{j}").classList.remove("on"),null,{max(0, we_):.3f});')
     js.append(f'tl.to("#c{k}",{{opacity:0,y:14,duration:.12,ease:"power2.in"}},{max(0, e - .12):.3f});')
 (out / "index.html").write_text(f"""<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width={W}, height={H}">
 <script src="./gsap.min.js"></script>
 <style>*{{margin:0;padding:0;box-sizing:border-box}}html,body{{width:{W}px;height:{H}px;overflow:hidden;background:transparent}}
 #root{{position:relative;width:{W}px;height:{H}px;font-family:'Inter','Helvetica Neue',Arial,sans-serif}}
 .cap{{position:absolute;left:50%;bottom:{bottom}px;transform:translateX(-50%);white-space:nowrap;opacity:0;
- background:#1F2A55;border-radius:22px;padding:14px 34px 18px;font-weight:800;font-size:{fs}px;color:#fff;letter-spacing:.01em;
- box-shadow:0 7px 0 rgba(0,0,0,.28);border:3px solid rgba(255,255,255,.14)}}
-.w{{display:inline-block;margin:0 .14em}}</style></head><body>
+ background:#FFF6E0;border-radius:16px;padding:14px 44px 18px;font-weight:900;font-size:{fs}px;color:#22252E;
+ box-shadow:0 10px 0 rgba(60,40,20,.35),inset 0 0 0 5px #fff;rotate:-1deg}}
+.w{{display:inline-block;margin:0 .14em;position:relative;z-index:1}}
+.w.on::before{{transform:rotate(-1.5deg) scaleX(1)}}
+.w::before{{content:"";position:absolute;left:-.12em;right:-.12em;top:.1em;bottom:-.02em;background:#FFC233;border-radius:.1em;
+ transform:rotate(-1.5deg) scaleX(0);transform-origin:left;z-index:-1;transition:none}}</style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{dur:.3f}" data-width="{W}" data-height="{H}">
 {chr(10).join(els)}
 </div>
