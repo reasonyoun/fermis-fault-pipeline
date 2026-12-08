@@ -54,8 +54,7 @@
 ## PC가 꺼진 날 (결제 없이 클라우드만, 사용자 2026-12-08 20:11 KST)
 - 주제: 결재함 아티팩트(slug d4ca7cf2-…)의 11시 브리핑을 읽는다(PC 파일 불필요). 대본·렌더·검수는 클라우드.
 - 장면: Gemini(Aside)가 없으니 **코드로 그린 도트 B**(L003 `art/comps/scenes` 방식)로 렌더. Gemini API 결제는 하지 않는다. 보고에 '코드 도트' 표기.
-- 업로드: Aside 대신 **Actions `upload-approved`**(YouTube Data API, 무료). 사용자가 승인한 뒤에만 `build_run`·`artifact`·`mp4`·`title`·`desc_file`·`key` 입력으로 실행, 기본 `private`. 토큰은 Fermi's Fault 채널 기준(YT_* Secrets, 설정은 docs/YOUTUBE_UPLOAD.md).
-- 한계: 심사(audit) 안 받은 API 프로젝트는 업로드가 **비공개로 잠긴다** → 공개 전환은 Studio에서 한 번(Aside 또는 사용자). 심사 신청(무료, 수 주)을 통과하면 API만으로 공개·예약 가능.
+- 업로드: **API·구글 클라우드는 쓰지 않는다**(사용자 2026-12-08 20:14 KST). 업로드는 승인 후 **PC와 Claude 앱이 켜져 있을 때만 Aside로**. PC가 꺼진 날은 렌더·검수·보고까지 하고, 승인 영상은 PC가 켜질 때 업로드한다.
 
 ## 조건·한계 (솔직하게)
 - PC와 Claude 앱이 켜져 있어야 Gemini(3)·PC 받기(4)·업로드(8)가 된다. 꺼져 있으면 에셋·다운로드는 건너뛰고(코드 도트로 렌더) 상황 보고.
