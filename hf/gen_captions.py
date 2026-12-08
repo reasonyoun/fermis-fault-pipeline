@@ -23,7 +23,7 @@ if t1 is None:
 lines = [l for l in lines if l["e"] > t0 and l["s"] < t1]
 dur = t1 - t0
 vertical = H > W
-fs = 64 if vertical else 56
+fs = 84 if vertical else 56
 bottom = int(H * (0.30 if vertical else 0.075))
 els, js = [], []
 prev_end = -1.0
@@ -46,7 +46,7 @@ for k, l in enumerate(lines):
 <script src="./gsap.min.js"></script>
 <style>*{{margin:0;padding:0;box-sizing:border-box}}html,body{{width:{W}px;height:{H}px;overflow:hidden;background:transparent}}
 #root{{position:relative;width:{W}px;height:{H}px;font-family:'Inter','Helvetica Neue',Arial,sans-serif}}
-.cap{{position:absolute;left:50%;bottom:{bottom}px;transform:translateX(-50%);white-space:nowrap;opacity:0;
+.cap{{position:absolute;left:50%;bottom:{bottom}px;transform:translateX(-50%);white-space:{'normal' if vertical else 'nowrap'};max-width:{int(W*0.9)}px;text-align:center;opacity:0;
  background:#FFF6E0;border-radius:16px;padding:14px 44px 18px;font-weight:900;font-size:{fs}px;color:#22252E;
  box-shadow:0 10px 0 rgba(60,40,20,.35),inset 0 0 0 5px #fff;rotate:-1deg}}
 .w{{display:inline-block;margin:0 .14em;position:relative;z-index:1}}

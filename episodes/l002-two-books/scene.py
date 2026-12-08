@@ -30,6 +30,8 @@ def T(s, size=40, color=INK, weight="BOLD", **kw):
 
 
 def paper_box(content, fill=AMBER, ink=INK, size=40, pad=(0.55, 0.32), shadow=True, radius=0.22):
+    if isinstance(content, str):
+        return top_caption(content, fill, ink, size, 0)
     t = content if not isinstance(content, str) else T(content, size, ink)
     box = RoundedRectangle(width=t.width + 2 * pad[0], height=t.height + 2 * pad[1], corner_radius=radius, fill_color=fill, fill_opacity=1,
                            stroke_color="#00000022", stroke_width=2)
@@ -105,7 +107,7 @@ def top_caption(s, fill=AMBER, ink=INK, size=42, y=3.1):
     g = VGroup(sh, card, hl, t, tape).rotate(-0.02)
     if g.width > FW * 0.9:
         g.scale_to_fit_width(FW * 0.9)
-    return g.move_to(UP * y)
+    return g.move_to(UP * min(y, 3.2))
 
 
 def img(name, h=2.6, pos=ORIGIN, tilt=0.0):
@@ -290,7 +292,7 @@ def _(s):
     s.at_word("sail1", "muscle")
     pop(s, top_caption("Sailors don't hold a boat with muscle", "#FFFFFF", INK, 40, 3.3))
     s.at_word("sail1", "wrap the rope")
-    pop(s, paper_box("They wrap the rope around a post", AMBER, INK, 40).move_to(UP * 2.35))
+    pop(s, paper_box("They wrap the rope around a post", AMBER, INK, 40).move_to(UP * 2.1))
     pop(s, img("post_rope", 2.0, [5.4, -0.2, 0], 0.04))
 
 
@@ -299,7 +301,7 @@ def _(s):
     s.at_word("sail2", "boat pulls")
     pop(s, c := top_caption("pull  →  squeeze  →  friction", AMBER, INK, 44, 3.4))
     s.at_word("sail3", "one wrap")
-    pop(s, a := paper_box("1 wrap   ×7", BLUE, INK, 44).move_to(UP * 2.4 + RIGHT * 3.7))
+    pop(s, a := paper_box("1 wrap   ×7", BLUE, INK, 44).move_to(UP * 2.15 + RIGHT * 3.7))
     s.at_word("sail3", "two wraps")
     pop(s, b := paper_box("2 wraps   ×43", "#FFB38A", INK, 44).move_to(UP * 1.4 + RIGHT * 3.7))
     s.at_word("sail3", "three wraps")
