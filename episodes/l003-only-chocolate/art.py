@@ -20,8 +20,16 @@ def typeface():
     return _TF
 
 
+PIXEL = [os.environ.get("FF_PIXEL", "1") != "0"]   # 2026-12-08: all videos use pixel-art look C (hi-bit): low-res, no AA, hard shadows, dark outlines
+OUTLINE = "#5B4037"   # style B (soft 16-bit): warm brown outlines, slightly creamy colours
+SOFT = "#F6E7CF"
+
+
 def font(size):
-    return skia.Font(typeface(), size)
+    f = skia.Font(typeface(), size)
+    if PIXEL[0]:
+        f.setEdging(skia.Font.Edging.kAlias); f.setSubpixel(False); f.setHinting(skia.FontHinting.kFull)
+    return f
 
 
 # ---------------------------------------------------------------- colours / math
@@ -66,8 +74,16 @@ PAL = dict(cream="#FFF1D6", cream2="#F6DFB4", kraft="#C99A62", kraft2="#A87A45",
 
 # ---------------------------------------------------------------- paints
 def P(color, style="fill", w=1.0, a=255, shader=None, blur=0.0):
-    p = skia.Paint(AntiAlias=True)
+    p = skia.Paint(AntiAlias=not PIXEL[0])
+    if PIXEL[0]:
+        blur = 0.0
+        if shader is not None and not isinstance(color, str):
+            shader = None
+        elif shader is not None:
+            shader = None
     if isinstance(color, str):
+        if PIXEL[0] and color not in ("#000000", OUTLINE):
+            color = mix(color, SOFT, 0.10)
         p.setColor(col(color, a))
     else:
         p.setColor(color)
@@ -135,6 +151,12 @@ def paper(c, path, color, depth=7, edge=True, alpha=255, grad=True, shadow=True,
     """One layer of craft paper."""
     if CARDBOARD[0] and isinstance(color, str):
         color = tint(color)
+    if PIXEL[0]:
+        if shadow and depth > 0:
+            c.save(); c.translate(max(4, depth * 0.55), max(4, depth * 0.55)); c.drawPath(path, P("#000000", a=int(60 * alpha / 255))); c.restore()
+        c.drawPath(path, P(color, a=alpha))
+        c.drawPath(path, P(OUTLINE, "stroke", 5, a=alpha))
+        return
     if shadow and depth > 0:
         sp = P("#000000", a=int(70 * alpha / 255), blur=depth * 0.8)
         c.save(); c.translate(depth * 0.25, depth * 0.9); c.drawPath(path, sp); c.restore()
@@ -170,7 +192,9 @@ def line(c, pts, color, w=6, a=255, smooth=True):
     c.drawPath(path, P(color, "stroke", w, a=a))
 
 
-def text(c, s, x, y, size, color="#2A2230", align="c", a=255, shadow=0, stroke=None, sw=0):
+def text(c, s, x, y, size, color="#2A2230", align="c", a=255, shadow=0, stroke=None, sw=0, minsz=40):
+    if PIXEL[0]:
+        size = max(size, minsz)
     f = font(size)
     w = f.measureText(s)
     if align == "c": x -= w / 2
@@ -185,8 +209,10 @@ def text(c, s, x, y, size, color="#2A2230", align="c", a=255, shadow=0, stroke=N
 
 def label(c, s, cx, cy, size=44, color="#FFF6E0", ink="#22252E", rot=-1.0, pad=(26, 12), a=255):
     """Cream paper label with text (same look as the captions)."""
+    if PIXEL[0]:
+        size = max(size, 40)
     f = font(size); w = f.measureText(s)
-    c.save(); c.translate(cx, cy); c.rotate(rot)
+    c.save(); c.translate(cx, cy); c.rotate(0 if PIXEL[0] else rot)
     paper(c, rrect_path(-w / 2 - pad[0], -size * .78 - pad[1], w + 2 * pad[0], size * 1.0 + 2 * pad[1], 14), color, depth=6, alpha=a)
     c.drawString(s, -w / 2, 0, f, P(ink, a=a))
     c.restore()
@@ -224,6 +250,8 @@ def grain_shader(W, H):
 
 def finish(c, W, H, vig=0.30):
     """Paper grain + soft vignette over the whole frame."""
+    if PIXEL[0]:
+        return
     c.drawRect(skia.Rect.MakeWH(W, H), P("#000000", a=14, shader=grain_shader(W, H)))
     c.drawRect(skia.Rect.MakeWH(W, H), P("#000000", shader=skia.GradientShader.MakeRadial((W / 2, H / 2), max(W, H) * 0.75, [col("#000000", 0), col("#1b0f08", int(255 * vig))])))
 

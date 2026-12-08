@@ -120,7 +120,10 @@ def draw_caption(c, t, lines, W_, H_, vertical=False):
 class Renderer:
     def __init__(s, W_, H_, shots, span, lines=None, vertical=False, black_tail=None):
         s.W, s.H, s.shots, s.span, s.lines, s.vertical = W_, H_, shots, span, lines or [], vertical
-        s.surf = skia.Surface(W_, H_); s.c = s.surf.getCanvas()
+        s.px = art.PIXEL[0]
+        s.surf = skia.Surface(W_ // 4, H_ // 4) if s.px else skia.Surface(W_, H_)
+        s.big = skia.Surface(W_, H_) if s.px else None
+        s.c = s.surf.getCanvas()
         s.ctx = {sh["name"]: make_ctx(sh, span, W_, H_, vertical) for sh in shots}
 
     def frame(s, t, captions=True):
@@ -130,12 +133,21 @@ class Renderer:
             if x["start"] <= t < x["end"]:
                 sh = x; break
         c.save(); c.clear(skia.Color(0, 0, 0)); c.resetMatrix()
+        if s.px: c.scale(0.25, 0.25)
         sh["fn"](c, t - sh["start"], s.ctx[sh["name"]])
         c.restore()
         finish(c, s.W, s.H, 0.28)
         if captions and s.lines:
+            c.save()
+            if s.px: c.scale(0.25, 0.25)
             draw_caption(c, t, s.lines, s.W, s.H, s.vertical)
-        return s.surf.makeImageSnapshot()
+            c.restore()
+        img = s.surf.makeImageSnapshot()
+        if not s.px:
+            return img
+        bc = s.big.getCanvas()
+        bc.drawImageRect(img, skia.Rect.MakeWH(s.W, s.H), skia.SamplingOptions(skia.FilterMode.kNearest, skia.MipmapMode.kNone))
+        return s.big.makeImageSnapshot()
 
 
 def rgb_bytes(img):

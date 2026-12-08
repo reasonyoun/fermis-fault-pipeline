@@ -4,7 +4,7 @@ from art import *
 
 NUT = {  # key: (icon fn, fill colour, name)
     "energy": (icon_flame, "#FF8A3D", "ENERGY"), "protein": (icon_brick, "#D2623E", "PROTEIN"), "fiber": (icon_broom, "#E8C25C", "FIBER"),
-    "calcium": (icon_bone, "#EADFC4", "CALCIUM"), "iron": (icon_nail, "#8E9AA8", "IRON"), "vitc": (icon_orange, "#FF9A2E", "VITAMIN C"),
+    "calcium": (icon_bone, "#EADFC4", "CALCIUM"), "iron": (icon_nail, "#8E9AA8", "IRON"), "vitc": (icon_orange, "#FF9A2E", "VIT. C"),
 }
 ORDER = ["energy", "iron", "protein", "calcium", "fiber", "vitc"]
 LEVEL = {"energy": 1.0, "iron": 0.97, "protein": 0.76, "calcium": 0.5, "fiber": 0.46, "vitc": 0.0}
@@ -37,7 +37,7 @@ def nbox(c, x, y, kind, level, s=1.0, glow=0.0, dim=0.0, tilt=0.0, name=True):
             # empty: cobweb corner + dust
             c.drawLine(-58, -152, -20, -132, P("#CFC6B8", "stroke", 2)); c.drawLine(-58, -152, -34, -110, P("#CFC6B8", "stroke", 2)); c.drawLine(-58, -138, -36, -130, P("#CFC6B8", "stroke", 1.6))
         if name:
-            text(c, nm, 0, -14, 25 if len(nm) < 8 else 21, "#3B2616")
+            text(c, nm, 0, -12, 30 if len(nm) < 8 else 26, "#3B2616", minsz=26)
         if dim > 0:
             c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-85, -240, 170, 240), 18, 18), P("#1B2230", a=int(150 * dim)))
 
