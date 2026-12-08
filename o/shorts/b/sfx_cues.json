@@ -1,0 +1,58 @@
+[
+ {
+  "kind": "pop",
+  "start": 0.533,
+  "event": 0.544,
+  "why": "number 'two'",
+  "sound": "Pop 2"
+ },
+ {
+  "kind": "whoosh",
+  "start": 4.662,
+  "event": 5.07,
+  "why": "cut",
+  "sound": "Deep Whoosh #1"
+ },
+ {
+  "kind": "pop",
+  "start": 6.267,
+  "event": 6.256,
+  "why": "number 'two'",
+  "sound": "Pop, Low, A (H1).wav"
+ },
+ {
+  "kind": "whoosh",
+  "start": 9.942,
+  "event": 10.17,
+  "why": "cut",
+  "sound": "Swipe Whoosh"
+ },
+ {
+  "kind": "whoosh",
+  "start": 16.742,
+  "event": 17.15,
+  "why": "cut",
+  "sound": "Deep Whoosh #1"
+ },
+ {
+  "kind": "pop",
+  "start": 22.667,
+  "event": 22.676,
+  "why": "number 'hundred'",
+  "sound": "Pop, Low, A (H1).wav"
+ },
+ {
+  "kind": "whoosh",
+  "start": 26.222,
+  "event": 26.45,
+  "why": "cut",
+  "sound": "Swipe Whoosh"
+ },
+ {
+  "kind": "whoosh",
+  "start": 29.562,
+  "event": 29.97,
+  "why": "cut",
+  "sound": "Deep Whoosh #1"
+ }
+]

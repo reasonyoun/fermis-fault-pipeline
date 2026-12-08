@@ -1,0 +1,14 @@
+Wrap a Rope 3 Times and One Hand Holds a Boat
+
+Why can one wrap of rope around a post hold 7 times the pull, and three wraps hundreds of times? In our own simple model: 1 wrap about x7, 2 wraps about x43, 3 wraps about x286 (friction 0.3). Our numbers are estimates from a simplified model, not lab measurements.
+
+Source: Capstan equation (Euler-Eytelwein), https://en.wikipedia.org/wiki/Capstan_equation. Full video: Why You Can't Pull These 2 Books Apart.
+
+#shorts #physics #rope
+
+Sound effects:
+- "Pop, Low, A (H1).wav" by InspectorJ, CC BY 4.0 (https://freesound.org/people/InspectorJ/sounds/411639)
+- "Swipe Whoosh" by qubodup, CC0 (https://freesound.org/people/qubodup/sounds/60007)
+- "Deep Whoosh #1" by Kinoton, CC0 (https://freesound.org/people/Kinoton/sounds/351256)
+- "Swosh swoosh whoosh air sound, free, high quality" by qubodup, CC0 (https://freesound.org/people/qubodup/sounds/60026)
+- "Pop 2" by greenvwbeetle, CC0 (https://freesound.org/people/greenvwbeetle/sounds/244654)

@@ -1,0 +1,7 @@
+file '/home/runner/work/fermis-fault-pipeline/fermis-fault-pipeline/sh/a/a_hook.wav'
+file '/home/runner/work/fermis-fault-pipeline/fermis-fault-pipeline/sh/a/a_1.wav'
+file '/home/runner/work/fermis-fault-pipeline/fermis-fault-pipeline/sh/a/a_2.wav'
+file '/home/runner/work/fermis-fault-pipeline/fermis-fault-pipeline/sh/a/a_3.wav'
+file '/home/runner/work/fermis-fault-pipeline/fermis-fault-pipeline/sh/a/a_end.wav'
+file '/home/runner/work/fermis-fault-pipeline/fermis-fault-pipeline/sh/a/a_mia.wav'
+file '/home/runner/work/fermis-fault-pipeline/fermis-fault-pipeline/sh/a/a_leo.wav'

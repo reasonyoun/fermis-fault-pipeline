@@ -1,0 +1,102 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter Black,76,&H00FFFFFF,&H0000E6FF,&H2A2A1A10,&H00000000,-1,0,0,0,100,100,1,0,3,21,0,2,60,60,422,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.12,0:00:00.28,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}YOU{\c&H00FFFFFF&} PUSH TWO
+Dialogue: 0,0:00:00.28,0:00:00.54,Cap,,0,0,0,,YOU {\c&H0020B0FF&}PUSH{\c&H00FFFFFF&} TWO
+Dialogue: 0,0:00:00.54,0:00:00.72,Cap,,0,0,0,,YOU PUSH {\c&H0020B0FF&}TWO{\c&H00FFFFFF&}
+Dialogue: 0,0:00:00.72,0:00:01.01,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}BOOKS{\c&H00FFFFFF&} CLOSER,
+Dialogue: 0,0:00:01.01,0:00:01.65,Cap,,0,0,0,,BOOKS {\c&H0020B0FF&}CLOSER,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:01.65,0:00:01.75,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}AND{\c&H00FFFFFF&} THEY HOLD
+Dialogue: 0,0:00:01.75,0:00:01.89,Cap,,0,0,0,,AND {\c&H0020B0FF&}THEY{\c&H00FFFFFF&} HOLD
+Dialogue: 0,0:00:01.89,0:00:02.03,Cap,,0,0,0,,AND THEY {\c&H0020B0FF&}HOLD{\c&H00FFFFFF&}
+Dialogue: 0,0:00:02.03,0:00:02.32,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}FOURTEEN{\c&H00FFFFFF&} TIMES MORE.
+Dialogue: 0,0:00:02.32,0:00:02.56,Cap,,0,0,0,,FOURTEEN {\c&H0020B0FF&}TIMES{\c&H00FFFFFF&} MORE.
+Dialogue: 0,0:00:02.56,0:00:02.76,Cap,,0,0,0,,FOURTEEN TIMES {\c&H0020B0FF&}MORE.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:02.76,0:00:04.87,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}HOW?{\c&H00FFFFFF&}
+Dialogue: 0,0:00:05.27,0:00:05.63,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}SHUFFLE{\c&H00FFFFFF&} THE PAGES
+Dialogue: 0,0:00:05.63,0:00:05.71,Cap,,0,0,0,,SHUFFLE {\c&H0020B0FF&}THE{\c&H00FFFFFF&} PAGES
+Dialogue: 0,0:00:05.71,0:00:06.12,Cap,,0,0,0,,SHUFFLE THE {\c&H0020B0FF&}PAGES{\c&H00FFFFFF&}
+Dialogue: 0,0:00:06.12,0:00:06.26,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}OF{\c&H00FFFFFF&} TWO BOOKS
+Dialogue: 0,0:00:06.26,0:00:06.46,Cap,,0,0,0,,OF {\c&H0020B0FF&}TWO{\c&H00FFFFFF&} BOOKS
+Dialogue: 0,0:00:06.46,0:00:06.70,Cap,,0,0,0,,OF TWO {\c&H0020B0FF&}BOOKS{\c&H00FFFFFF&}
+Dialogue: 0,0:00:06.70,0:00:07.27,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}TOGETHER,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:07.56,0:00:07.68,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}AND{\c&H00FFFFFF&} THEY ALREADY
+Dialogue: 0,0:00:07.68,0:00:07.90,Cap,,0,0,0,,AND {\c&H0020B0FF&}THEY{\c&H00FFFFFF&} ALREADY
+Dialogue: 0,0:00:07.90,0:00:08.38,Cap,,0,0,0,,AND THEY {\c&H0020B0FF&}ALREADY{\c&H00FFFFFF&}
+Dialogue: 0,0:00:08.38,0:00:08.67,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}GRIP{\c&H00FFFFFF&} SURPRISINGLY HARD.
+Dialogue: 0,0:00:08.67,0:00:09.27,Cap,,0,0,0,,GRIP {\c&H0020B0FF&}SURPRISINGLY{\c&H00FFFFFF&} HARD.
+Dialogue: 0,0:00:09.27,0:00:09.52,Cap,,0,0,0,,GRIP SURPRISINGLY {\c&H0020B0FF&}HARD.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:10.37,0:00:10.51,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}THE{\c&H00FFFFFF&} PAGES FAN
+Dialogue: 0,0:00:10.51,0:00:11.02,Cap,,0,0,0,,THE {\c&H0020B0FF&}PAGES{\c&H00FFFFFF&} FAN
+Dialogue: 0,0:00:11.02,0:00:11.34,Cap,,0,0,0,,THE PAGES {\c&H0020B0FF&}FAN{\c&H00FFFFFF&}
+Dialogue: 0,0:00:11.34,0:00:11.50,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}OUT{\c&H00FFFFFF&} FROM EACH
+Dialogue: 0,0:00:11.50,0:00:11.72,Cap,,0,0,0,,OUT {\c&H0020B0FF&}FROM{\c&H00FFFFFF&} EACH
+Dialogue: 0,0:00:11.72,0:00:11.92,Cap,,0,0,0,,OUT FROM {\c&H0020B0FF&}EACH{\c&H00FFFFFF&}
+Dialogue: 0,0:00:11.92,0:00:12.45,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}SPINE{\c&H00FFFFFF&} AT AN
+Dialogue: 0,0:00:12.45,0:00:12.57,Cap,,0,0,0,,SPINE {\c&H0020B0FF&}AT{\c&H00FFFFFF&} AN
+Dialogue: 0,0:00:12.57,0:00:12.69,Cap,,0,0,0,,SPINE AT {\c&H0020B0FF&}AN{\c&H00FFFFFF&}
+Dialogue: 0,0:00:12.69,0:00:12.98,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}ANGLE.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:13.45,0:00:13.59,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}WHEN{\c&H00FFFFFF&} YOU PULL,
+Dialogue: 0,0:00:13.59,0:00:13.78,Cap,,0,0,0,,WHEN {\c&H0020B0FF&}YOU{\c&H00FFFFFF&} PULL,
+Dialogue: 0,0:00:13.78,0:00:14.19,Cap,,0,0,0,,WHEN YOU {\c&H0020B0FF&}PULL,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:14.42,0:00:14.80,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}EVERY{\c&H00FFFFFF&} ANGLED PAGE
+Dialogue: 0,0:00:14.80,0:00:15.10,Cap,,0,0,0,,EVERY {\c&H0020B0FF&}ANGLED{\c&H00FFFFFF&} PAGE
+Dialogue: 0,0:00:15.10,0:00:15.63,Cap,,0,0,0,,EVERY ANGLED {\c&H0020B0FF&}PAGE{\c&H00FFFFFF&}
+Dialogue: 0,0:00:15.63,0:00:15.95,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}SQUEEZES{\c&H00FFFFFF&} ITS NEIGHBORS.
+Dialogue: 0,0:00:15.95,0:00:16.03,Cap,,0,0,0,,SQUEEZES {\c&H0020B0FF&}ITS{\c&H00FFFFFF&} NEIGHBORS.
+Dialogue: 0,0:00:16.03,0:00:16.46,Cap,,0,0,0,,SQUEEZES ITS {\c&H0020B0FF&}NEIGHBORS.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:17.39,0:00:17.61,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}PUSH{\c&H00FFFFFF&} THE BOOKS
+Dialogue: 0,0:00:17.61,0:00:17.71,Cap,,0,0,0,,PUSH {\c&H0020B0FF&}THE{\c&H00FFFFFF&} BOOKS
+Dialogue: 0,0:00:17.71,0:00:17.95,Cap,,0,0,0,,PUSH THE {\c&H0020B0FF&}BOOKS{\c&H00FFFFFF&}
+Dialogue: 0,0:00:17.95,0:00:18.66,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}CLOSER,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:18.66,0:00:18.78,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}AND{\c&H00FFFFFF&} THE ANGLE
+Dialogue: 0,0:00:18.78,0:00:18.90,Cap,,0,0,0,,AND {\c&H0020B0FF&}THE{\c&H00FFFFFF&} ANGLE
+Dialogue: 0,0:00:18.90,0:00:19.16,Cap,,0,0,0,,AND THE {\c&H0020B0FF&}ANGLE{\c&H00FFFFFF&}
+Dialogue: 0,0:00:19.16,0:00:19.34,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}GETS{\c&H00FFFFFF&} SHARPER,
+Dialogue: 0,0:00:19.34,0:00:19.94,Cap,,0,0,0,,GETS {\c&H0020B0FF&}SHARPER,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:19.94,0:00:20.14,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}SO{\c&H00FFFFFF&} EACH PULL
+Dialogue: 0,0:00:20.14,0:00:20.37,Cap,,0,0,0,,SO {\c&H0020B0FF&}EACH{\c&H00FFFFFF&} PULL
+Dialogue: 0,0:00:20.37,0:00:20.63,Cap,,0,0,0,,SO EACH {\c&H0020B0FF&}PULL{\c&H00FFFFFF&}
+Dialogue: 0,0:00:20.63,0:00:20.95,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}SQUEEZES{\c&H00FFFFFF&} HARDER.
+Dialogue: 0,0:00:20.95,0:00:21.24,Cap,,0,0,0,,SQUEEZES {\c&H0020B0FF&}HARDER.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:21.85,0:00:21.97,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}IN{\c&H00FFFFFF&} OUR MODEL,
+Dialogue: 0,0:00:21.97,0:00:22.09,Cap,,0,0,0,,IN {\c&H0020B0FF&}OUR{\c&H00FFFFFF&} MODEL,
+Dialogue: 0,0:00:22.09,0:00:22.39,Cap,,0,0,0,,IN OUR {\c&H0020B0FF&}MODEL,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:22.39,0:00:22.68,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}A{\c&H00FFFFFF&} HUNDRED SHEETS
+Dialogue: 0,0:00:22.68,0:00:22.96,Cap,,0,0,0,,A {\c&H0020B0FF&}HUNDRED{\c&H00FFFFFF&} SHEETS
+Dialogue: 0,0:00:22.96,0:00:23.36,Cap,,0,0,0,,A HUNDRED {\c&H0020B0FF&}SHEETS{\c&H00FFFFFF&}
+Dialogue: 0,0:00:23.36,0:00:23.60,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}JUMP{\c&H00FFFFFF&} FROM ABOUT
+Dialogue: 0,0:00:23.60,0:00:23.78,Cap,,0,0,0,,JUMP {\c&H0020B0FF&}FROM{\c&H00FFFFFF&} ABOUT
+Dialogue: 0,0:00:23.78,0:00:24.00,Cap,,0,0,0,,JUMP FROM {\c&H0020B0FF&}ABOUT{\c&H00FFFFFF&}
+Dialogue: 0,0:00:24.00,0:00:24.36,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}TEN{\c&H00FFFFFF&} TIMES TO
+Dialogue: 0,0:00:24.36,0:00:24.89,Cap,,0,0,0,,TEN {\c&H0020B0FF&}TIMES{\c&H00FFFFFF&} TO
+Dialogue: 0,0:00:24.89,0:00:25.05,Cap,,0,0,0,,TEN TIMES {\c&H0020B0FF&}TO{\c&H00FFFFFF&}
+Dialogue: 0,0:00:25.05,0:00:25.21,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}ABOUT{\c&H00FFFFFF&} A HUNDRED
+Dialogue: 0,0:00:25.21,0:00:25.44,Cap,,0,0,0,,ABOUT {\c&H0020B0FF&}A{\c&H00FFFFFF&} HUNDRED
+Dialogue: 0,0:00:25.44,0:00:25.68,Cap,,0,0,0,,ABOUT A {\c&H0020B0FF&}HUNDRED{\c&H00FFFFFF&}
+Dialogue: 0,0:00:25.68,0:00:25.91,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}AND{\c&H00FFFFFF&} FORTY.
+Dialogue: 0,0:00:25.91,0:00:26.30,Cap,,0,0,0,,AND {\c&H0020B0FF&}FORTY.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:26.67,0:00:26.91,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}TRY{\c&H00FFFFFF&} IT WITH
+Dialogue: 0,0:00:26.91,0:00:26.99,Cap,,0,0,0,,TRY {\c&H0020B0FF&}IT{\c&H00FFFFFF&} WITH
+Dialogue: 0,0:00:26.99,0:00:27.20,Cap,,0,0,0,,TRY IT {\c&H0020B0FF&}WITH{\c&H00FFFFFF&}
+Dialogue: 0,0:00:27.20,0:00:27.30,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}AN{\c&H00FFFFFF&} ADULT,
+Dialogue: 0,0:00:27.30,0:00:27.80,Cap,,0,0,0,,AN {\c&H0020B0FF&}ADULT,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:27.80,0:00:27.96,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}AND{\c&H00FFFFFF&} NEVER HANG
+Dialogue: 0,0:00:27.96,0:00:28.26,Cap,,0,0,0,,AND {\c&H0020B0FF&}NEVER{\c&H00FFFFFF&} HANG
+Dialogue: 0,0:00:28.26,0:00:28.63,Cap,,0,0,0,,AND NEVER {\c&H0020B0FF&}HANG{\c&H00FFFFFF&}
+Dialogue: 0,0:00:28.63,0:00:28.97,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}ANYTHING{\c&H00FFFFFF&} HEAVY.
+Dialogue: 0,0:00:28.97,0:00:29.24,Cap,,0,0,0,,ANYTHING {\c&H0020B0FF&}HEAVY.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:29.97,0:00:31.00,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}OKAY.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:31.00,0:00:31.18,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}WHO{\c&H00FFFFFF&} HAS MY
+Dialogue: 0,0:00:31.18,0:00:31.35,Cap,,0,0,0,,WHO {\c&H0020B0FF&}HAS{\c&H00FFFFFF&} MY
+Dialogue: 0,0:00:31.35,0:00:31.41,Cap,,0,0,0,,WHO HAS {\c&H0020B0FF&}MY{\c&H00FFFFFF&}
+Dialogue: 0,0:00:31.41,0:00:31.78,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}NOTEBOOK?{\c&H00FFFFFF&}

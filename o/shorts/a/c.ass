@@ -1,0 +1,103 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter Black,76,&H00FFFFFF,&H0000E6FF,&H2A2A1A10,&H00000000,-1,0,0,0,100,100,1,0,3,21,0,2,60,60,422,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.18,0:00:00.28,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}YOU{\c&H00FFFFFF&} CAN HOLD
+Dialogue: 0,0:00:00.28,0:00:00.42,Cap,,0,0,0,,YOU {\c&H0020B0FF&}CAN{\c&H00FFFFFF&} HOLD
+Dialogue: 0,0:00:00.42,0:00:00.62,Cap,,0,0,0,,YOU CAN {\c&H0020B0FF&}HOLD{\c&H00FFFFFF&}
+Dialogue: 0,0:00:00.62,0:00:00.69,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}A{\c&H00FFFFFF&} BOAT WITH
+Dialogue: 0,0:00:00.69,0:00:00.89,Cap,,0,0,0,,A {\c&H0020B0FF&}BOAT{\c&H00FFFFFF&} WITH
+Dialogue: 0,0:00:00.89,0:00:01.09,Cap,,0,0,0,,A BOAT {\c&H0020B0FF&}WITH{\c&H00FFFFFF&}
+Dialogue: 0,0:00:01.09,0:00:01.23,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}ONE{\c&H00FFFFFF&} HAND,
+Dialogue: 0,0:00:01.23,0:00:01.75,Cap,,0,0,0,,ONE {\c&H0020B0FF&}HAND,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:01.75,0:00:01.85,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}IF{\c&H00FFFFFF&} YOU WRAP
+Dialogue: 0,0:00:01.85,0:00:01.99,Cap,,0,0,0,,IF {\c&H0020B0FF&}YOU{\c&H00FFFFFF&} WRAP
+Dialogue: 0,0:00:01.99,0:00:02.21,Cap,,0,0,0,,IF YOU {\c&H0020B0FF&}WRAP{\c&H00FFFFFF&}
+Dialogue: 0,0:00:02.21,0:00:02.32,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}THE{\c&H00FFFFFF&} ROPE THREE
+Dialogue: 0,0:00:02.32,0:00:02.56,Cap,,0,0,0,,THE {\c&H0020B0FF&}ROPE{\c&H00FFFFFF&} THREE
+Dialogue: 0,0:00:02.56,0:00:02.78,Cap,,0,0,0,,THE ROPE {\c&H0020B0FF&}THREE{\c&H00FFFFFF&}
+Dialogue: 0,0:00:02.78,0:00:02.98,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}TIMES.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:02.98,0:00:04.51,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}WHY?{\c&H00FFFFFF&}
+Dialogue: 0,0:00:04.89,0:00:05.07,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}PULL{\c&H00FFFFFF&} A ROPE
+Dialogue: 0,0:00:05.07,0:00:05.21,Cap,,0,0,0,,PULL {\c&H0020B0FF&}A{\c&H00FFFFFF&} ROPE
+Dialogue: 0,0:00:05.21,0:00:05.45,Cap,,0,0,0,,PULL A {\c&H0020B0FF&}ROPE{\c&H00FFFFFF&}
+Dialogue: 0,0:00:05.45,0:00:05.93,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}STRAIGHT,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:06.16,0:00:06.68,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}AND{\c&H00FFFFFF&} IT SLIDES
+Dialogue: 0,0:00:06.68,0:00:06.84,Cap,,0,0,0,,AND {\c&H0020B0FF&}IT{\c&H00FFFFFF&} SLIDES
+Dialogue: 0,0:00:06.84,0:00:07.39,Cap,,0,0,0,,AND IT {\c&H0020B0FF&}SLIDES{\c&H00FFFFFF&}
+Dialogue: 0,0:00:07.39,0:00:07.63,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}RIGHT{\c&H00FFFFFF&} THROUGH YOUR
+Dialogue: 0,0:00:07.63,0:00:07.87,Cap,,0,0,0,,RIGHT {\c&H0020B0FF&}THROUGH{\c&H00FFFFFF&} YOUR
+Dialogue: 0,0:00:07.87,0:00:08.03,Cap,,0,0,0,,RIGHT THROUGH {\c&H0020B0FF&}YOUR{\c&H00FFFFFF&}
+Dialogue: 0,0:00:08.03,0:00:08.28,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}HAND.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:08.93,0:00:09.17,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}WRAP{\c&H00FFFFFF&} IT AROUND
+Dialogue: 0,0:00:09.17,0:00:09.29,Cap,,0,0,0,,WRAP {\c&H0020B0FF&}IT{\c&H00FFFFFF&} AROUND
+Dialogue: 0,0:00:09.29,0:00:09.57,Cap,,0,0,0,,WRAP IT {\c&H0020B0FF&}AROUND{\c&H00FFFFFF&}
+Dialogue: 0,0:00:09.57,0:00:09.65,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}A{\c&H00FFFFFF&} POST,
+Dialogue: 0,0:00:09.65,0:00:10.17,Cap,,0,0,0,,A {\c&H0020B0FF&}POST,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:10.44,0:00:10.58,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}AND{\c&H00FFFFFF&} NOW THE
+Dialogue: 0,0:00:10.58,0:00:10.76,Cap,,0,0,0,,AND {\c&H0020B0FF&}NOW{\c&H00FFFFFF&} THE
+Dialogue: 0,0:00:10.76,0:00:10.88,Cap,,0,0,0,,AND NOW {\c&H0020B0FF&}THE{\c&H00FFFFFF&}
+Dialogue: 0,0:00:10.88,0:00:11.24,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}BOAT'S{\c&H00FFFFFF&} PULL PRESSES
+Dialogue: 0,0:00:11.24,0:00:11.58,Cap,,0,0,0,,BOAT'S {\c&H0020B0FF&}PULL{\c&H00FFFFFF&} PRESSES
+Dialogue: 0,0:00:11.58,0:00:11.96,Cap,,0,0,0,,BOAT'S PULL {\c&H0020B0FF&}PRESSES{\c&H00FFFFFF&}
+Dialogue: 0,0:00:11.96,0:00:12.11,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}THE{\c&H00FFFFFF&} ROPE INTO
+Dialogue: 0,0:00:12.11,0:00:12.47,Cap,,0,0,0,,THE {\c&H0020B0FF&}ROPE{\c&H00FFFFFF&} INTO
+Dialogue: 0,0:00:12.47,0:00:12.71,Cap,,0,0,0,,THE ROPE {\c&H0020B0FF&}INTO{\c&H00FFFFFF&}
+Dialogue: 0,0:00:12.71,0:00:12.83,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}THE{\c&H00FFFFFF&} POST.
+Dialogue: 0,0:00:12.83,0:00:13.18,Cap,,0,0,0,,THE {\c&H0020B0FF&}POST.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:13.67,0:00:14.07,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}PRESSING{\c&H00FFFFFF&} MAKES FRICTION,
+Dialogue: 0,0:00:14.07,0:00:14.36,Cap,,0,0,0,,PRESSING {\c&H0020B0FF&}MAKES{\c&H00FFFFFF&} FRICTION,
+Dialogue: 0,0:00:14.36,0:00:14.89,Cap,,0,0,0,,PRESSING MAKES {\c&H0020B0FF&}FRICTION,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:15.14,0:00:15.24,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}AND{\c&H00FFFFFF&} THE FRICTION
+Dialogue: 0,0:00:15.24,0:00:15.36,Cap,,0,0,0,,AND {\c&H0020B0FF&}THE{\c&H00FFFFFF&} FRICTION
+Dialogue: 0,0:00:15.36,0:00:15.71,Cap,,0,0,0,,AND THE {\c&H0020B0FF&}FRICTION{\c&H00FFFFFF&}
+Dialogue: 0,0:00:15.71,0:00:15.91,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}DOES{\c&H00FFFFFF&} THE HOLDING.
+Dialogue: 0,0:00:15.91,0:00:15.99,Cap,,0,0,0,,DOES {\c&H0020B0FF&}THE{\c&H00FFFFFF&} HOLDING.
+Dialogue: 0,0:00:15.99,0:00:16.30,Cap,,0,0,0,,DOES THE {\c&H0020B0FF&}HOLDING.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:17.09,0:00:17.40,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}EVERY{\c&H00FFFFFF&} WRAP SQUEEZES
+Dialogue: 0,0:00:17.40,0:00:17.76,Cap,,0,0,0,,EVERY {\c&H0020B0FF&}WRAP{\c&H00FFFFFF&} SQUEEZES
+Dialogue: 0,0:00:17.76,0:00:18.19,Cap,,0,0,0,,EVERY WRAP {\c&H0020B0FF&}SQUEEZES{\c&H00FFFFFF&}
+Dialogue: 0,0:00:18.19,0:00:18.46,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}MORE.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:19.01,0:00:19.19,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}IN{\c&H00FFFFFF&} OUR MODEL,
+Dialogue: 0,0:00:19.19,0:00:19.38,Cap,,0,0,0,,IN {\c&H0020B0FF&}OUR{\c&H00FFFFFF&} MODEL,
+Dialogue: 0,0:00:19.38,0:00:20.02,Cap,,0,0,0,,IN OUR {\c&H0020B0FF&}MODEL,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:20.02,0:00:20.18,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}ONE{\c&H00FFFFFF&} WRAP HOLDS
+Dialogue: 0,0:00:20.18,0:00:20.48,Cap,,0,0,0,,ONE {\c&H0020B0FF&}WRAP{\c&H00FFFFFF&} HOLDS
+Dialogue: 0,0:00:20.48,0:00:20.80,Cap,,0,0,0,,ONE WRAP {\c&H0020B0FF&}HOLDS{\c&H00FFFFFF&}
+Dialogue: 0,0:00:20.80,0:00:21.14,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}ABOUT{\c&H00FFFFFF&} SEVEN TIMES
+Dialogue: 0,0:00:21.14,0:00:21.53,Cap,,0,0,0,,ABOUT {\c&H0020B0FF&}SEVEN{\c&H00FFFFFF&} TIMES
+Dialogue: 0,0:00:21.53,0:00:21.93,Cap,,0,0,0,,ABOUT SEVEN {\c&H0020B0FF&}TIMES{\c&H00FFFFFF&}
+Dialogue: 0,0:00:21.93,0:00:22.03,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}THE{\c&H00FFFFFF&} PULL.
+Dialogue: 0,0:00:22.03,0:00:22.28,Cap,,0,0,0,,THE {\c&H0020B0FF&}PULL.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:22.71,0:00:22.88,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}TWO{\c&H00FFFFFF&} WRAPS,
+Dialogue: 0,0:00:22.88,0:00:23.52,Cap,,0,0,0,,TWO {\c&H0020B0FF&}WRAPS,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:23.52,0:00:23.75,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}ABOUT{\c&H00FFFFFF&} FORTY.
+Dialogue: 0,0:00:23.75,0:00:24.70,Cap,,0,0,0,,ABOUT {\c&H0020B0FF&}FORTY.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:24.70,0:00:24.98,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}THREE{\c&H00FFFFFF&} WRAPS,
+Dialogue: 0,0:00:24.98,0:00:25.52,Cap,,0,0,0,,THREE {\c&H0020B0FF&}WRAPS,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:25.52,0:00:25.79,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}ALMOST{\c&H00FFFFFF&} THREE HUNDRED.
+Dialogue: 0,0:00:25.79,0:00:26.15,Cap,,0,0,0,,ALMOST {\c&H0020B0FF&}THREE{\c&H00FFFFFF&} HUNDRED.
+Dialogue: 0,0:00:26.15,0:00:26.66,Cap,,0,0,0,,ALMOST THREE {\c&H0020B0FF&}HUNDRED.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:27.01,0:00:27.13,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}THE{\c&H00FFFFFF&} HARDER THE
+Dialogue: 0,0:00:27.13,0:00:27.45,Cap,,0,0,0,,THE {\c&H0020B0FF&}HARDER{\c&H00FFFFFF&} THE
+Dialogue: 0,0:00:27.45,0:00:27.51,Cap,,0,0,0,,THE HARDER {\c&H0020B0FF&}THE{\c&H00FFFFFF&}
+Dialogue: 0,0:00:27.51,0:00:27.80,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}BOAT{\c&H00FFFFFF&} PULLS,
+Dialogue: 0,0:00:27.80,0:00:28.46,Cap,,0,0,0,,BOAT {\c&H0020B0FF&}PULLS,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:28.46,0:00:28.60,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}THE{\c&H00FFFFFF&} HARDER THE
+Dialogue: 0,0:00:28.60,0:00:28.95,Cap,,0,0,0,,THE {\c&H0020B0FF&}HARDER{\c&H00FFFFFF&} THE
+Dialogue: 0,0:00:28.95,0:00:29.06,Cap,,0,0,0,,THE HARDER {\c&H0020B0FF&}THE{\c&H00FFFFFF&}
+Dialogue: 0,0:00:29.06,0:00:29.31,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}ROPE{\c&H00FFFFFF&} SQUEEZES.
+Dialogue: 0,0:00:29.31,0:00:29.86,Cap,,0,0,0,,ROPE {\c&H0020B0FF&}SQUEEZES.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:30.37,0:00:31.34,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}THREE{\c&H00FFFFFF&} WRAPS.
+Dialogue: 0,0:00:31.34,0:00:31.79,Cap,,0,0,0,,THREE {\c&H0020B0FF&}WRAPS.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:32.15,0:00:32.48,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}DONE.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:33.31,0:00:33.56,Cap,,0,0,0,,{\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H0020B0FF&}THAT'S{\c&H00FFFFFF&} IT?
+Dialogue: 0,0:00:33.56,0:00:33.77,Cap,,0,0,0,,THAT'S {\c&H0020B0FF&}IT?{\c&H00FFFFFF&}

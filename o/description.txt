@@ -1,0 +1,33 @@
+Why You Can't Pull These 2 Books Apart
+
+Two books, no glue, and nobody can pull them apart. Mia and Leo test why: not air, not extra paper, but a pull that turns itself into a squeeze.
+
+We put the published model into our own little program (assumptions on screen). In our estimate, 100 interleaved sheets hold about 10 times more than "every page adds the same grip", and 200 sheets about 40,000 times more. A rope wrapped around a post works the same way: in our estimate one wrap holds about 7 times the pull, three wraps about 286 times.
+
+Our numbers are estimates from a simplified model, not lab measurements. Do not hang anything heavy from books; try the notebook version with an adult.
+
+Sources
+1. Alarcon, H. et al. (2016). Self-amplification of solid friction in interleaved assemblies. Physical Review Letters 116, 015502. https://arxiv.org/abs/1508.03290
+2. Physics Today Quick Study: Why can't you separate interleaved books? https://physicstoday.aip.org/quick-study/why-cant-you-separate-interleaved-books
+3. MythBusters (2008), Phone Book Friction episode summary. https://en.wikipedia.org/wiki/MythBusters_(2008_season)
+4. Science Buddies: Can you lift a car with two phone books? https://www.sciencebuddies.org/
+5. Capstan equation (Euler-Eytelwein): holding force ratio e^(mu*theta). https://en.wikipedia.org/wiki/Capstan_equation
+
+Made with paper-craft animation and code-drawn diagrams. Music is original. Narration voice is based on the creator's own voice.
+
+Sources:
+- Alarcon et al. 2016, PRL 116, 015502: https://arxiv.org/abs/1508.03290
+- Physics Today Quick Study: interleaved books: https://physicstoday.aip.org/quick-study/why-cant-you-separate-interleaved-books
+- MythBusters 2008 Phone Book Friction: https://en.wikipedia.org/wiki/MythBusters_(2008_season)
+- Science Buddies, phone book friction: https://www.sciencebuddies.org/
+- Capstan equation: https://en.wikipedia.org/wiki/Capstan_equation
+
+Music: original, composed for this channel.
+
+Sound effects:
+- "Pop 2" by greenvwbeetle, CC0 (https://freesound.org/people/greenvwbeetle/sounds/244654)
+- "Deep Whoosh #1" by Kinoton, CC0 (https://freesound.org/people/Kinoton/sounds/351256)
+- "Pop, Low, A (H1).wav" by InspectorJ, CC BY 4.0 (https://freesound.org/people/InspectorJ/sounds/411639)
+- "Swipe Whoosh" by qubodup, CC0 (https://freesound.org/people/qubodup/sounds/60007)
+- "Pop, High, A (H1).wav" by InspectorJ, CC BY 4.0 (https://freesound.org/people/InspectorJ/sounds/411642)
+- "Swosh swoosh whoosh air sound, free, high quality" by qubodup, CC0 (https://freesound.org/people/qubodup/sounds/60026)
