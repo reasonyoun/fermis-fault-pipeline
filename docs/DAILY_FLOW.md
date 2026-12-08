@@ -2,7 +2,7 @@
 
 갱신 2026-12-08 (사용자 지시 반영: 도트 B, '만약에', Gemini 장면, 썸네일 4안, 힙한 문구, 학습 노트).
 실행 주체: 프로젝트 스레드 'Automate shorts up to upload'(PC 연결 스레드). 매일 11:27 KST 예약이 깨운다.
-끝 지점 = 사용자에게 **영상 + 썸네일 4안 + 제목·설명 + 승인 카드**를 보여 준 상태. 사용자가 승인(+썸네일 선택)하면 같은 스레드가 Aside로 Fermi's Fault에 업로드한다. 승인 전에는 업로드·공개하지 않는다.
+끝 지점 = 사용자에게 **영상 + 썸네일 4안 + 제목·설명 + 승인 카드**를 보여 준 상태. **자동화는 여기까지**(사용자 2026-12-08 20:14 KST). 업로드는 자동 흐름에 넣지 않고, 승인 뒤 PC가 켜져 있을 때 Aside로 따로 한다(아래 8).
 
 ## 0. 시작 전 (매번)
 - 메모리 `/channel_private/MEMORY.md`, `pipeline.md`, `production-lessons.md` 읽기. 저장소 `git pull`, `docs/STYLE.md`, `ff/policy.py`, 최근 `episodes/*/episode.yaml`(겹침 방지).
@@ -44,7 +44,7 @@
 - 채팅에 영상·썸네일 4안·제목·설명·훅 점수 첨부 + `post_widget` 카드로 **썸네일 선택 + 업로드 승인**. 결재함에도 요청(threadUrl 포함).
 - 승인 즉시 업로드 → 공개 시점은 카드 옵션(바로/예약).
 
-## 8. 업로드 (승인 뒤, Aside)
+## 8. 업로드 (자동 흐름 밖 — 승인 뒤, PC 켜진 상태에서 Aside로 따로)
 - 채널 전환 확인(**Fermi's Fault** UCpNe6CMr7V1FpD4ZqFn9Jhw, 같은 계정의 SUNGYOUN2 아님). Studio에서 **중복 확인 먼저**(Aside 140초 타임아웃이어도 PC에서 계속 진행될 수 있음).
 - 파일은 artifact 페이지(publish_files)에 올려 Aside가 받게 함. 제목·설명·썸네일·AI 사용 '예'·예약 공개 설정. Google 재인증은 사용자가 직접.
 
