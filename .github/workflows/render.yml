@@ -81,7 +81,7 @@ jobs:
           git commit -m "uploaded: record video ids [skip ci]" || echo "nothing to record"
           git pull --rebase -q origin main || true
           git push || true
-      - name: Collect deliverables (small artifact: final mp4 only, not intermediates)
+      - name: "Collect deliverables (small artifact, final mp4 only)"
         if: always()
         run: |
           mkdir -p deliver
