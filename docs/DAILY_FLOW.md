@@ -10,7 +10,7 @@
 5. scene.py/blender shot에서 props2d 이미지를 쓴다(그래픽은 3D와 2D 섞기, 자막 스타일 B).
 6. main에 push 후 Actions `render-episode`를 workflow_dispatch(`episode=episodes/<id>`, `upload=no`). push만으로는 렌더가 돌지 않는다.
 7. 30분 뒤부터 45·60분 간격으로만 확인(`gh api repos/reasonyoun/fermis-fault-pipeline/actions/runs`). 실패하면 로그를 읽고 고쳐 최대 2회 재시도.
-8. 받기: 렌더가 끝나면 작은 아티팩트 `final-<run번호>`(최종 mp4·srt·설명·썸네일만)를 PC의 gh로 받는다(스레드 'Download renders to PC automatically'가 만든 스크립트 사용).
+8. 받기: PC `...\클로드 브라우저 접속\Fermis Fault\tools\get_render.ps1`. `-RunId <id> -Artifact final-<run번호>`로 gh 직접 받기(PC에 gh 설치·로그인 필요, 결재함 대기), 아니면 PC 브라우저로 받은 Downloads의 최근 zip에서 꺼내는 기본 모드. 결과는 `renders\sNNN\`. 클라우드로는 device_stage_files → /mnt/project-files/daily/<id>/.
 9. 검수: ffprobe(길이·해상도·오디오), 컨택트시트 몇 장 확인, 정책 체크리스트. 문제 있으면 고쳐 6으로.
 10. 보고: 사용자에게 영상·제목·설명·훅 점수·출처 첨부 + 결재함에 '업로드 승인 요청'(threadUrl 포함). 업로드는 승인 뒤(YT 업로드 Secrets가 생기면 `upload=` 공란으로 비공개 업로드까지).
 
