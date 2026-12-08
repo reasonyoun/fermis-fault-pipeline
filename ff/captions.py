@@ -10,11 +10,57 @@ import re
 from pathlib import Path
 
 
-def whisper_words(wav: Path, model_name: str) -> list[dict]:
+def whisper_words(wav: Path, model_name: str, refine: bool = False) -> list[dict]:
+    """Word timing. refine=True: transcribe with `model_name` (e.g. large-v3), then re-time every word with CTC
+    forced alignment (wav2vec2, the same idea as WhisperX's align step); falls back to Whisper's own times."""
     from faster_whisper import WhisperModel
-    model = WhisperModel(model_name, device="cpu", compute_type="int8")
+    try:
+        model = WhisperModel(model_name, device="cpu", compute_type="int8")
+    except Exception as e:  # noqa: BLE001  (model download blocked etc.)
+        print(f"whisper {model_name} unavailable ({e}); using base.en")
+        model = WhisperModel("base.en", device="cpu", compute_type="int8")
     segs, _ = model.transcribe(str(wav), word_timestamps=True, language="en", vad_filter=False)
-    return [{"w": w.word.strip(), "s": w.start, "e": w.end} for s in segs for w in s.words]
+    words = [{"w": w.word.strip(), "s": w.start, "e": w.end} for s in segs for w in s.words]
+    if refine:
+        try:
+            words = forced_align(wav, words)
+        except Exception as e:  # noqa: BLE001
+            print("forced alignment failed, keeping Whisper word times:", e)
+    return words
+
+
+def forced_align(wav: Path, words: list[dict]) -> list[dict]:
+    import numpy as np
+    import soundfile as sf
+    import torch
+    import torchaudio
+    bundle = torchaudio.pipelines.WAV2VEC2_ASR_BASE_960H
+    model = bundle.get_model().eval()
+    dic = {c: i for i, c in enumerate(bundle.get_labels())}
+    audio, sr = sf.read(str(wav), dtype="float32")
+    if audio.ndim > 1:
+        audio = audio.mean(1)
+    wave = torch.from_numpy(np.ascontiguousarray(audio))[None]
+    if sr != bundle.sample_rate:
+        wave = torchaudio.functional.resample(wave, sr, bundle.sample_rate)
+    with torch.inference_mode():
+        emission = torch.log_softmax(model(wave)[0], dim=-1)
+    clean = [re.sub(r"[^A-Z']", "", w["w"].upper()) for w in words]
+    idx = [i for i, c in enumerate(clean) if c]
+    tokens = []
+    for n, i in enumerate(idx):
+        tokens += ([dic["|"]] if n else []) + [dic[ch] for ch in clean[i]]
+    aligned, scores = torchaudio.functional.forced_align(emission, torch.tensor([tokens], dtype=torch.int32), blank=0)
+    spans = [sp for sp in torchaudio.functional.merge_tokens(aligned[0], scores[0].exp()) if sp.token != dic["|"]]
+    ratio = wave.size(1) / emission.size(1) / bundle.sample_rate
+    out, k = [dict(w) for w in words], 0
+    for i in idx:
+        n = len(clean[i])
+        sp = spans[k:k + n]
+        k += n
+        if len(sp) == n:
+            out[i]["s"], out[i]["e"] = sp[0].start * ratio, sp[-1].end * ratio
+    return out
 
 
 def proportional_words(beats: list[dict]) -> list[dict]:

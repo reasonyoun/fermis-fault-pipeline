@@ -28,7 +28,7 @@ bottom = int(H * (0.17 if vertical else 0.075))   # vertical: low band under fac
 els, js = [], []
 prev_end = -1.0
 for k, l in enumerate(lines):
-    s0 = max(l["s"] - 0.08, prev_end + 0.02)
+    s0 = max(l["s"] - 0.03, prev_end + 0.02)
     e0 = l["e"] + 0.25
     if k + 1 < len(lines):
         e0 = min(e0, lines[k + 1]["s"] - 0.1)

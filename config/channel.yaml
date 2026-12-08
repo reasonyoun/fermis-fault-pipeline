@@ -39,7 +39,8 @@ blender:
   render_scale: 0.667   # 720x1280 for Shorts, upscaled; full res is ~7.5 s/frame on 4 CPU cores
 
 captions:
-  whisper_model: base.en
+  whisper_model: base.en          # long-form assemble scripts
+  short_whisper_model: large-v3   # shorts: large-v3 transcript + CTC forced alignment of each word
   max_words_per_line: 4   # phrase-level captions (user feedback 2026-12-08: word-by-word flicker is tiring)
 
 # --- Topic discovery ---------------------------------------------------

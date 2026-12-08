@@ -180,7 +180,7 @@ def main():
     words = None
     if not args.no_whisper:
         try:
-            words = captions.whisper_words(narration, CFG["captions"]["whisper_model"])
+            words = captions.whisper_words(narration, CFG["captions"].get("short_whisper_model", CFG["captions"]["whisper_model"]), refine=True)
         except Exception as e:  # noqa: BLE001
             print("whisper unavailable, using proportional timing:", e)
     if not words:
