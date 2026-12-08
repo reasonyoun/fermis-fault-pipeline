@@ -34,13 +34,13 @@ for k, l in enumerate(lines):
         e0 = min(e0, lines[k + 1]["s"] - 0.1)
     e0 = max(e0, l["e"] + 0.04)
     prev_end = e0
-    ws = "".join(f'<span class="w" id="w{k}_{j}">{html.escape(w["w"])}</span>' for j, w in enumerate(l["words"]))
+    ws = "".join(f'<span class="w"><i class="hl" id="h{k}_{j}"></i>{html.escape(w["w"])}</span>' for j, w in enumerate(l["words"]))
     els.append(f'<div class="cap clip" id="c{k}" data-start="{max(0, s0 - t0):.3f}" data-duration="{(e0 - s0):.3f}" data-track-index="{k % 2 + 1}">{ws}</div>')
     s = s0 - t0; e = e0 - t0
     js.append(f'tl.fromTo("#c{k}",{{opacity:0,y:26,scale:.86}},{{opacity:1,y:0,scale:1,duration:.2,ease:"back.out(2.2)"}},{max(0, s):.3f});')
     for j, w in enumerate(l["words"]):
         ws_, we_ = w["s"] - t0, w["e"] - t0
-        js.append(f'tl.set("#w{k}_{j}",{{"--on":1}},{max(0, ws_):.3f});tl.call(()=>document.getElementById("w{k}_{j}").classList.add("on"),null,{max(0, ws_):.3f});tl.call(()=>document.getElementById("w{k}_{j}").classList.remove("on"),null,{max(0, we_):.3f});')
+        js.append(f'tl.fromTo("#h{k}_{j}",{{scaleX:0}},{{scaleX:1,duration:.1,ease:"power2.out"}},{max(0, ws_):.3f});tl.to("#h{k}_{j}",{{opacity:0,duration:.1}},{max(0, we_):.3f});')
     js.append(f'tl.to("#c{k}",{{opacity:0,y:14,duration:.12,ease:"power2.in"}},{max(0, e - .12):.3f});')
 (out / "index.html").write_text(f"""<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width={W}, height={H}">
 <script src="./gsap.min.js"></script>
@@ -51,8 +51,7 @@ for k, l in enumerate(lines):
  box-shadow:0 10px 0 rgba(60,40,20,.35),inset 0 0 0 5px #fff;rotate:-1deg}}
 .w{{display:inline-block;margin:0 .14em;position:relative;z-index:1}}
 .w.on::before{{transform:rotate(-1.5deg) scaleX(1)}}
-.w::before{{content:"";position:absolute;left:-.12em;right:-.12em;top:.1em;bottom:-.02em;background:#FFC233;border-radius:.1em;
- transform:rotate(-1.5deg) scaleX(0);transform-origin:left;z-index:-1;transition:none}}</style></head><body>
+.hl{{position:absolute;left:-.12em;right:-.12em;top:.1em;bottom:-.02em;background:#FFC233;border-radius:.1em;transform:rotate(-1.5deg) scaleX(0);transform-origin:left;z-index:-1}}</style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{dur:.3f}" data-width="{W}" data-height="{H}">
 {chr(10).join(els)}
 </div>
