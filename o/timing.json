@@ -1,0 +1,53 @@
+{
+ "beats": [
+  {
+   "id": "b_hook",
+   "say": "You have food for three months at sea, and your teeth still fall out. Why?",
+   "dur": 5.07,
+   "pad": 0.35,
+   "lead": 0.0
+  },
+  {
+   "id": "b_1",
+   "say": "Sailors long ago ate hard biscuits and salted meat. Lots of food, but no fresh fruit.",
+   "dur": 6.62,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "b_2",
+   "say": "That means no vitamin C. Your body can't make it, and it needs it to spin the threads that hold your gums together.",
+   "dur": 7.58,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "b_3",
+   "say": "After weeks to months, the old threads wore out. Gums swelled and bled, and teeth got loose. The sickness was called scurvy.",
+   "dur": 8.26,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "b_4",
+   "say": "Now look at a chocolate-only shelf. The same empty orange box.",
+   "dur": 4.66,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "b_end",
+   "say": "Then a sailor got an orange, and his gums turned pink again. The missing part was just a piece of fruit.",
+   "dur": 6.8,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "b_mia",
+   "say": "Pass me an orange.",
+   "dur": 2.241833,
+   "pad": 0.7,
+   "lead": 0.0
+  }
+ ]
+}
