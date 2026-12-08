@@ -1,0 +1,53 @@
+{
+ "beats": [
+  {
+   "id": "a_hook",
+   "say": "If you snack on chocolate five times a day, your teeth spend hours under attack. Here's why.",
+   "dur": 6.11,
+   "pad": 0.35,
+   "lead": 0.0
+  },
+  {
+   "id": "a_1",
+   "say": "Germs on your teeth eat sugar and make acid. The acid softens the hard outside of the tooth.",
+   "dur": 6.14,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "a_2",
+   "say": "After every snack, your mouth stays sour for a long while. Then spit washes it back to safe.",
+   "dur": 6.22,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "a_3",
+   "say": "Snack once, and you get one wave, then a calm. Snack all day, and the waves pile up, and the calm never comes.",
+   "dur": 7.98,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "a_4",
+   "say": "So it's not how much you eat. It's how often.",
+   "dur": 3.88,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "a_mia",
+   "say": "Chocolate at dinner. Only at dinner.",
+   "dur": 3.222,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "a_leo",
+   "say": "Good. I'm hiding the snack jar.",
+   "dur": 2.836542,
+   "pad": 0.7,
+   "lead": 0.0
+  }
+ ]
+}
