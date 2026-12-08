@@ -3,7 +3,7 @@
     YT_CLIENT_ID=... YT_CLIENT_SECRET=... python ff/ytauth.py
 
 Shows a short code; open https://www.google.com/device on any device, sign in with the account that owns
-the channel, PICK THE "Fermi's Fault" channel when asked, press Allow. Needs only the Python standard library.
+the channel, PICK THE "Typemates" channel when asked, press Allow. Needs only the Python standard library.
 OAuth client type must be "TVs and Limited Input devices". Scope: youtube.upload only.
 """
 import json, os, time, urllib.parse, urllib.request

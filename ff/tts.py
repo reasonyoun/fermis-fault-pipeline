@@ -22,7 +22,7 @@ from pathlib import Path
 
 import requests
 
-CACHE = Path(os.environ.get("FF_CACHE", Path.home() / ".cache" / "fermis-fault"))
+CACHE = Path(os.environ.get("FF_CACHE", Path.home() / ".cache" / "typemates"))
 
 
 def _to_wav24k(src: Path, dst: Path) -> None:

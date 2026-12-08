@@ -60,7 +60,7 @@ RISER_GAP = 0.080
 MERGE = 0.150
 
 OK_LICENSES = {"cc0": None, "pdm": None, "by": "CC BY"}   # NC / ND / SA never requested
-UA = {"User-Agent": "fermis-fault-pipeline/1.0 (sfx fetch; open-source tooling)"}
+UA = {"User-Agent": "typemates-pipeline/1.0 (sfx fetch; open-source tooling)"}
 
 
 # ------------------------------------------------------------------ library
@@ -158,7 +158,7 @@ def band(y):
 def pick(kind, salt: int, lib):
     cands = [e for e in lib if e["kind"] == kind and (LIB_DIR / e["file"]).exists()]
     if not cands:
-        return synth(kind), {"kind": kind, "title": f"synthesised {kind}", "license": "own", "creator": "Fermi's Fault"}
+        return synth(kind), {"kind": kind, "title": f"synthesised {kind}", "license": "own", "creator": "Typemates"}
     e = cands[salt % len(cands)]          # rotate through the library so episodes don't all sound the same
     y, sr = sf.read(LIB_DIR / e["file"], dtype="float32")
     if y.ndim > 1:

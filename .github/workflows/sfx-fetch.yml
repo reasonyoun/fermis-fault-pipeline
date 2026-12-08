@@ -23,7 +23,7 @@ jobs:
         run: python -m ff.sfx fetch --per-kind ${{ github.event.inputs.per_kind || '3' }}
       - name: Commit library
         run: |
-          git config user.name "fermis-fault-bot"
+          git config user.name "typemates-bot"
           git config user.email "actions@users.noreply.github.com"
           git add assets/sfx
           git commit -m "sfx: library update $(date -u +%F) [skip ci]" || echo "nothing new"

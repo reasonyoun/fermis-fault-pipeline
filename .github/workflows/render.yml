@@ -46,7 +46,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: |
-            ~/.cache/fermis-fault
+            ~/.cache/typemates
             ~/.cache/huggingface
           key: models-v1
       - name: Which episodes
@@ -94,7 +94,7 @@ jobs:
           for ep in ${{ steps.eps.outputs.list }}; do
             [ -f "$ep/out/$(basename $ep).mp4" ] && python -m ff.upload "$ep" --privacy private
           done
-          git config user.name "fermis-fault-bot"; git config user.email "actions@users.noreply.github.com"
+          git config user.name "typemates-bot"; git config user.email "actions@users.noreply.github.com"
           git add episodes/*/UPLOADED.json 2>/dev/null || true
           git commit -m "uploaded: record video ids [skip ci]" || echo "nothing to record"
           git pull --rebase -q origin main || true

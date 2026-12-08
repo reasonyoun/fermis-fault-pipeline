@@ -2,7 +2,7 @@
 
     python -m ff.narrate episodes/l001-phantom-traffic --shard 0/4 [--tts chatterbox]
 
-Writes <episode>/out/audio/<beat>.wav (24 kHz mono, -14 LUFS). Beats with `voice: leo` get a slightly
+Writes <episode>/out/audio/<beat>.wav (24 kHz mono, -14 LUFS). Beats with `voice: <name>` get a slightly
 higher pitch (same cloned voice, light change). Existing files are kept so a re-run resumes.
 """
 from __future__ import annotations
@@ -39,7 +39,7 @@ def main():
         print(f"[{k}] {b['id']}: {b['say'][:60]}", flush=True)
         raw = audio / f"{b['id']}.raw.wav"
         tts.synth(b["say"].strip(), raw, CFG["tts"], a.tts)
-        shift = {"leo": 1.09, "mia": 1.16}.get(b.get("voice"))
+        shift = {}.get(b.get("voice"))
         if shift:
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-af",
                             f"asetrate=24000*{shift},aresample=24000,atempo={1 / shift:.4f}", str(wav)], check=True)

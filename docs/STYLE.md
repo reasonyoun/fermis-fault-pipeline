@@ -1,28 +1,25 @@
-# Fermi's Fault — script & screen rules
+# Typemates — script & screen rules
 
-Audience: a curious 10-year-old and their parent. If a kid can't retell it at dinner, rewrite it.
+Audience: English-speaking teens/young adults who like personality-type humor. Korean-style daily life (dating, group chats, office dinners, roommates) explained through a fixed sitcom cast.
 
-## Topic
-- Something a kid has seen, touched, eaten or wondered about (paper, pets, candy, rain, the Moon, their own body).
-- No jargon in the question. Plain words only.
+## Cast (fixed 6) — tendencies, never verdicts
+Junie (ENFP, just moved from Seoul, brings Korean type culture) · Theo (INTP, evidence-seeking skeptic) · Mara (ESTJ) · Kai (ISFP) · Noor (INFJ, owns café "Corner Cup", mediator) · Rex (ESTP, Theo's childhood friend, spills secrets). Mara×Kai roommates; Junie×Theo slow-burn. Other 10 types = guests.
+- Types are *tendencies*. No type is the one-sided villain; every character is right about something.
+- No MBTI / 16Personalities trademarks or characters in channel name, logo, art. Titles/tags use type codes only; "MBTI" only in explanatory context.
 
-## Story, not numbers (user rule 2026-12-07)
-- Every episode opens with a **situation**: a character, a place, a goal ("Mia bets her brother she can fold paper to the Moon").
-- Numbers are translated into **everyday things**: school buses, giraffes, football fields, pizzas, a classroom, Mount Everest, a plane's cruising height.
-- At most ~6 spoken numbers in a Short; never read a list of numbers. One "big reveal" number per episode.
-- On screen: objects and characters doing things. A number appears only when it is the punchline.
+## Shorts structure — rotate, never the same twice in a row
+1. Couple episode  2. Group-chat episode  3. Four-temperament episode  4. One-type POV mini drama  5. "Is this actually true?" episode
+Each episode gets its own question, development and ending. Same template with swapped topic = forbidden (YPP repetition risk).
 
-## Shape (vary it — never the same beat order twice in a row)
-Guess-first hook → situation → "try it" moment → the surprise/why → our own calculation, told through a comparison → twist → a last line that loops to the first.
+## Retention rules
+1. Hook in 0–3 s: situation + conflict in the first line (≤14 words).
+2. One core message per Short (`core_message:` ≤20 words), 40–60 s.
+3. Captions by phrase/sentence on a colored box, max 4 words per line; no word-by-word flicker.
+4. Every beat ≤18 spoken words; each beat a new camera angle or move.
+5. Description: 1–2 short story lines (≤450 chars), sources at the bottom. Young, hip tone OK; facts and sources stay accurate.
 
 ## Policy (always first)
-- ≥3 sources, our own calculation recorded in `facts`, no clickbait, no sensitive topics.
-- No realistic AI people. Characters are our own simple cartoon style.
-
-## Retention rules v2 (user feedback on s002, 2026-12-08; enforced by ff/policy.py for s003+)
-1. **Hook in 0–3 s**: the very first sentence (≤14 words) carries the most surprising number or a question. Never open with a news fact. The news hook goes one line *after* the hook.
-2. **One core message** per Short (`core_message:` in episode.yaml, ≤20 words). Everything else is a short side comparison.
-3. **Captions by phrase** (max 4 words per line, break on punctuation), not word-by-word flicker.
-4. **Move the picture**: every beat ≤18 spoken words (~6 s), and each beat gets a new camera angle or move (dolly, orbit, push-in, slow-mo) — no static holds.
-5. **Description**: 1–2 short story lines on top (≤450 chars); sources go at the very bottom (added automatically).
-Mia & Leo situation comedy stays the signature — retention tricks must not replace it.
+- Original dialogue and animation only: no slideshow, no narration-over-stills, no clip compilations, no reused endings.
+- No realistic AI people or real-person likeness. Characters are our own anime-3D cast.
+- ≥3 sources when a factual claim about type research is made; flag folk-psychology as "tendency".
+- Review the script with the youtube-agent skill, then `python -m ff.policy`, before rendering.

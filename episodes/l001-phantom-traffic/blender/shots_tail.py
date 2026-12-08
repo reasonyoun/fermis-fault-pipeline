@@ -1,3 +1,0 @@
-
-
-globals()["shot_" + SHOT]()

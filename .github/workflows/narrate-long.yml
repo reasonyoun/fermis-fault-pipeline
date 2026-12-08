@@ -35,7 +35,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: |
-            ~/.cache/fermis-fault
+            ~/.cache/typemates
             ~/.cache/huggingface
           key: models-v1
       - name: Narrate shard
