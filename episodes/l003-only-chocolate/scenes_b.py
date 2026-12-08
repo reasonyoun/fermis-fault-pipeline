@@ -426,7 +426,8 @@ def s_sailors(c, t, X):
                 c.drawLine(1440, 560, 1440 + 380 * k, 560 + 280 * k, P("#E8222A", "stroke", 18))
         sailor(c, 330, 905, 1.45, "tired", t)
     else:
-        u = t - seg2
+        k3 = max(0.5, (L - seg2) / 9.8)
+        u = (t - seg2) / k3
         dark_wall(c, X, t, "#2A3A5E")
         # sailor chest tank draining while weeks pass
         wk = eio(prog(u, .5, 7.0))

@@ -228,7 +228,7 @@ def shelf_pos(i): return 230 + i * 250
 @shot("shelf", ["guess1", "guess2", "fill1", "fill2", "fill3"])
 def s_shelf(c, t, X):
     g1 = X.b["guess1"]; g2 = X.b["guess2"]; f1 = X.b["fill1"]; f2 = X.b["fill2"]; f3 = X.b["fill3"]
-    pan = eio(prog(t, f3[0] + 0.2, f3[0] + 2.2))
+    pan = eio(prog(t, f3[0] + 0.05, f3[0] + 1.1))
     factory_wall(c, X.W, X.H, t)
     c.save(); c.translate(-pan * 820, 0)
     plank(c, 40, 3000, 760)
@@ -260,7 +260,7 @@ def s_shelf(c, t, X):
         nbox(c, x, 760 - (1 - enter) * 760, k, lvl, s=1.2, glow=glow, dim=dim)
     # jars
     jt = max(0.0, t - f3[0])
-    jv = eout(prog(t, f3[0] + 2.0, f3[0] + 6.0))
+    jv = eout(prog(t, f3[0] + 0.5, f3[0] + 3.6))
     sj = sugar_jar(c, 1930, 760, 1.05, level=3.9 * jv, t=t, spill=0.0) if t > f3[0] - 1.5 else None
     butter_tub(c, 2400, 760, 1.05, level=3.0 * jv, t=t) if t > f3[0] - 1.5 else None
     # funnel + falling pieces during guess2
@@ -301,9 +301,10 @@ def s_shelf(c, t, X):
     if t > f3[0] + .3:
         corner_leo(c, X, t, x=1700, s=.6, mouth="flat", arm_r=(170, 1), arm_l=(20, 0), look=(-.4, -.3))
     # caption-ish tags
-    if f3[0] + 4.0 < t:
-        rpaper(c, 760, 70, 400, 74, 18, "#E8503A", depth=8, alpha=int(255 * eout(prog(t, f3[0] + 4.0, f3[0] + 4.5))))
-        text(c, "TOO MUCH!", 960, 124, 50, "#FFFFFF", a=int(255 * eout(prog(t, f3[0] + 4.0, f3[0] + 4.5))))
+    if f3[0] + 2.0 < t:
+        al = int(255 * eout(prog(t, f3[0] + 2.0, f3[0] + 2.4)))
+        rpaper(c, 1100, 130, 400, 74, 18, "#E8503A", depth=8, alpha=al)
+        text(c, "TOO MUCH!", 1300, 184, 50, "#FFFFFF", a=al)
     # soft vignette to feel like spotlighting
     if focus is not None:
         c.drawRect(skia.Rect.MakeWH(X.W, X.H), P("#0B1220", a=40))
