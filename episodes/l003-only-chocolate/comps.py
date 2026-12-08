@@ -144,7 +144,7 @@ def cal_card(c, x, y, s, label_, pop=1.0, flip=0.0, color="#E8503A", sub=None):
         c.drawRect(skia.Rect.MakeXYWH(-190, -70, 380, 26), P(color))
         for rx in (-110, 110):
             c.drawRoundRect(skia.Rect.MakeXYWH(rx - 9, -156, 18, 56), 8, 8, P("#3A3A44"))
-        text(c, label_, 0, 62, 112 if len(label_) < 7 else 92 if len(label_) < 8 else 72, "#2A2230")
+        text(c, label_, 0, 62, 112 if len(label_) < 6 else 78, "#2A2230")
         if sub:
             text(c, sub, 0, 112, 34, "#8A7A66")
         c.restore()

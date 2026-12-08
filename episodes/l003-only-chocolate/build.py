@@ -23,6 +23,29 @@ MOOD = {"hook": "playful", "deal": "playful", "guess": "curious", "fill": "playf
         "b_hook": "curious", "b_1": "curious", "b_2": "curious", "b_3": "curious", "b_4": "playful", "b_end": "warm", "b_mia": "warm"}
 
 
+def group_phrases(words, mx=4):
+    """Phrase captions: break at punctuation, then split long phrases into balanced chunks of <= mx words (no 1-word orphans)."""
+    phrases, cur = [], []
+    for w in words:
+        cur.append(w)
+        if re.search(r"[.?!,;:]$", w["w"]):
+            phrases.append(cur); cur = []
+    if cur: phrases.append(cur)
+    merged = []
+    for p in phrases:                      # a 1-word phrase joins its neighbour
+        if len(p) == 1 and merged and len(merged[-1]) + 1 <= mx + 1 and not re.search(r"[.?!]$", merged[-1][-1]["w"]):
+            merged[-1] = merged[-1] + p
+        else:
+            merged.append(p)
+    lines = []
+    for p in merged:
+        n = -(-len(p) // mx)
+        k = -(-len(p) // n)
+        for i in range(0, len(p), k):
+            lines.append(p[i:i + k])
+    return [{"text": " ".join(x["w"] for x in l), "s": l[0]["s"], "e": l[-1]["e"], "words": l} for l in lines]
+
+
 def run(*a):
     print("+", " ".join(map(str, a))[:260], flush=True)
     subprocess.run(list(map(str, a)), check=True)
@@ -61,7 +84,7 @@ def main(key, narr, out, workers=4):
             print("whisper failed", b["id"], repr(e)[:200])
             w = captions.proportional_words([{"say": b["say"], "dur": b["dur"] - b["lead"], "pad": b["pad"]}])
             words += [dict(x, s=x["s"] + t0 + b["lead"], e=x["e"] + t0 + b["lead"]) for x in w]
-    lines = captions.group(words, 4)
+    lines = group_phrases(words, 4)
     (out / "lines.json").write_text(json.dumps(lines), encoding="utf-8")
     captions.write_srt(lines, out / f"{spec_all['id']}{'' if key == 'long' else '-short-' + key}.srt")
     # 3. picture

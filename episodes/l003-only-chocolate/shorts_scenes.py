@@ -230,7 +230,7 @@ def b_scurvy(c, t, X):
     mu = eio(prog(t, 1.4, 7.0))
     mouth_cutaway(c, X.W / 2, 1230, 1.28, swell=mu, bleed=mu, loose=eio(prog(t, 4.0, 7.5)), t=t)
     if t > 6.0:
-        label(c, "SCURVY", X.W / 2, 1560, 110, color="#FFE1DD", ink="#B21E2A", a=int(255 * eout(prog(t, 6.0, 6.4))))
+        label(c, "SCURVY", 760, 290, 100, color="#FFE1DD", ink="#B21E2A", a=int(255 * eout(prog(t, 6.0, 6.4))))
 
 
 @vshot("b", "b_shelf", ["b_4"])
