@@ -4,9 +4,21 @@ bright cut edge. Coordinates are plain pixels; scenes call these helpers with th
 import math, os, random
 import skia
 
-FONT_PATHS = ["/usr/share/fonts/opentype/inter/Inter-Black.otf", "/usr/share/fonts/truetype/inter/Inter-Black.ttf",
-              "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"]
+_ASSETS_FONTS = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "fonts"))
+FONT_PATHS = [
+    os.path.join(_ASSETS_FONTS, "Outfit-ExtraBold.ttf"),
+    "/usr/share/fonts/opentype/inter/Inter-Black.otf",
+    "/usr/share/fonts/truetype/inter/Inter-Black.ttf",
+    "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf",
+]
+DISPLAY_FONT_PATHS = [
+    os.path.join(_ASSETS_FONTS, "Fredoka-Bold.ttf"),
+    os.path.join(_ASSETS_FONTS, "Outfit-ExtraBold.ttf"),
+    "/usr/share/fonts/opentype/inter/Inter-Black.otf",
+    "/usr/share/fonts/truetype/inter/Inter-Black.ttf",
+]
 _TF = None
+_TF_DISPLAY = None
 
 
 def typeface():
@@ -20,6 +32,17 @@ def typeface():
     return _TF
 
 
+def display_typeface():
+    global _TF_DISPLAY
+    if _TF_DISPLAY is None:
+        for p in DISPLAY_FONT_PATHS:
+            if os.path.exists(p):
+                _TF_DISPLAY = skia.Typeface.MakeFromFile(p); break
+        if _TF_DISPLAY is None:
+            _TF_DISPLAY = typeface()
+    return _TF_DISPLAY
+
+
 PIXEL = [os.environ.get("FF_PIXEL", "1") != "0"]   # 2026-12-08: all videos use pixel-art look C (hi-bit): low-res, no AA, hard shadows, dark outlines
 # 2026-12-08 user: "too jaggy" -> keep the detail, soften the lines. FF_SOFT=1 (default): anti-aliased edges, lower pixel divisor
 # (more detail, finer stair-steps) and a smooth upscale. FF_SOFT=0 restores the old hard 1/4-res look.
@@ -27,27 +50,33 @@ SOFT_EDGES = os.environ.get("FF_SOFT", "1") != "0"
 DIV = int(os.environ.get("FF_DIV", "3" if SOFT_EDGES else "4"))
 OUTLINE = "#5B4037"   # style B (soft 16-bit): warm brown outlines, slightly creamy colours
 SOFT = "#F6E7CF"
+UI_INK = "#2E2520"
 
 
-DEFER = [None]   # pixel mode: text is queued here and drawn crisp at full resolution after the pixel picture is upscaled
+DEFER = [None]   # pixel mode: text & pill labels are queued here and drawn crisp at full resolution after the pixel picture is upscaled
 
 
-def font_aa(size):
-    return skia.Font(typeface(), size)
+def font_aa(size, display=False):
+    f = skia.Font(display_typeface() if display else typeface(), size)
+    f.setEdging(skia.Font.Edging.kAntiAlias)
+    f.setSubpixel(True)
+    return f
 
 
-def draw_str(c, s, x, y, f, paint, size=None):
+def draw_str(c, s, x, y, f, paint, size=None, display=False):
     """drawString; in pixel mode the text is deferred so letters stay clean (only the pictures are pixel art)."""
     if PIXEL[0] and DEFER[0] is not None and size is not None:
-        DEFER[0].append((s, x, y, size, paint, c.getTotalMatrix()))
+        DEFER[0].append(("str", s, x, y, size, paint, c.getTotalMatrix(), display))
     else:
         c.drawString(s, x, y, f, paint)
 
 
-def font(size):
-    f = skia.Font(typeface(), size)
+def font(size, display=False):
+    f = skia.Font(display_typeface() if display else typeface(), size)
     if PIXEL[0] and DEFER[0] is None:
         f.setEdging(skia.Font.Edging.kAlias); f.setSubpixel(False); f.setHinting(skia.FontHinting.kFull)
+    else:
+        f.setEdging(skia.Font.Edging.kAntiAlias); f.setSubpixel(True)
     return f
 
 
@@ -211,26 +240,74 @@ def line(c, pts, color, w=6, a=255, smooth=True):
     c.drawPath(path, P(color, "stroke", w, a=a))
 
 
-def text(c, s, x, y, size, color="#2A2230", align="c", a=255, shadow=0, stroke=None, sw=0, minsz=40):
-    f = font_aa(size)
+def text(c, s, x, y, size, color="#2A2230", align="c", a=255, shadow=0, stroke=None, sw=0, minsz=40, display=True):
+    f = font_aa(size, display=display)
     w = f.measureText(s)
     if align == "c": x -= w / 2
     elif align == "r": x -= w
     if shadow:
-        draw_str(c, s, x + shadow * .5, y + shadow, f, P("#000000", a=int(a * .35)), size)
+        sp = skia.Paint(AntiAlias=True, Color=col("#1A1412", int(a * 0.42)))
+        sp.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, max(2.0, shadow * 0.85)))
+        draw_str(c, s, x, y + shadow * 0.9, f, sp, size, display=display)
+        # Subtle crisp outline for hero display text so bright yellow/white pops over dark skies
+        if stroke is None and size >= 52:
+            op = skia.Paint(AntiAlias=True, Color=col(UI_INK, int(a * 0.88)), Style=skia.Paint.kStroke_Style,
+                            StrokeWidth=max(4.0, size * 0.065), StrokeJoin=skia.Paint.kRound_Join, StrokeCap=skia.Paint.kRound_Cap)
+            draw_str(c, s, x, y, f, op, size, display=display)
     if stroke:
-        draw_str(c, s, x, y, f, P(stroke, "stroke", sw), size)
-    draw_str(c, s, x, y, f, P(color, a=a), size)
+        op = skia.Paint(AntiAlias=True, Color=col(stroke, a), Style=skia.Paint.kStroke_Style,
+                        StrokeWidth=sw, StrokeJoin=skia.Paint.kRound_Join, StrokeCap=skia.Paint.kRound_Cap)
+        draw_str(c, s, x, y, f, op, size, display=display)
+    fp = skia.Paint(AntiAlias=True, Color=col(color, a))
+    draw_str(c, s, x, y, f, fp, size, display=display)
     return w
 
 
-def label(c, s, cx, cy, size=44, color="#FFF6E0", ink="#22252E", rot=-1.0, pad=(26, 12), a=255):
-    """Cream paper label with text (same look as the captions)."""
-    f = font_aa(size); w = f.measureText(s)
-    c.save(); c.translate(cx, cy); c.rotate(0 if PIXEL[0] else rot)
-    paper(c, rrect_path(-w / 2 - pad[0], -size * .78 - pad[1], w + 2 * pad[0], size * 1.0 + 2 * pad[1], 14), color, depth=6, alpha=a)
-    draw_str(c, s, -w / 2, 0, f, P(ink, a=a), size)
+def draw_label_fullres(c, s, cx, cy, size=44, color="#FFFDF7", ink="#241E1A", rot=0.0, pad=(34, 16), a=255, border=None):
+    """Crisp full-resolution craft-paper pill badge (soft drop shadow + crisp dark border + Fredoka Bold)."""
+    if a <= 1:
+        return
+    f = font_aa(size, display=True)
+    w = f.measureText(s)
+    m = f.getMetrics()
+    # Optical vertical centering using cap height / ascent-descent
+    cap_h = abs(m.fCapHeight) if m.fCapHeight else size * 0.72
+    bw = w + 2 * pad[0]
+    bh = max(size * 1.12, cap_h) + 2 * pad[1]
+    r = bh * 0.5
+    bcol = border or UI_INK
+
+    c.save()
+    c.translate(cx, cy)
+    if rot:
+        c.rotate(rot)
+    rect = skia.Rect.MakeXYWH(-bw / 2, -bh / 2, bw, bh)
+    rr = skia.RRect.MakeRectXY(rect, r, r)
+
+    # Soft layered craft-paper drop shadow
+    sp = skia.Paint(AntiAlias=True, Color=col("#261A12", int(a * 0.24)))
+    sp.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 10.0))
+    c.save(); c.translate(0, 7); c.drawRRect(rr, sp); c.restore()
+
+    # Pill fill + crisp dark espresso border
+    c.drawRRect(rr, skia.Paint(AntiAlias=True, Color=col(color, a)))
+    bp = skia.Paint(AntiAlias=True, Color=col(bcol, a), Style=skia.Paint.kStroke_Style, StrokeWidth=3.8)
+    c.drawRRect(rr, bp)
+
+    # Optically centered text
+    ty = cap_h * 0.5 - 1.0
+    c.drawString(s, -w / 2, ty, f, skia.Paint(AntiAlias=True, Color=col(ink, a)))
     c.restore()
+
+
+def label(c, s, cx, cy, size=44, color="#FFFDF7", ink="#241E1A", rot=0.0, pad=(34, 16), a=255, border=None):
+    """Crisp craft-paper pill label; deferred in pixel mode so both badge & text stay razor-sharp."""
+    if color == "#FFF6E0":
+        color = "#FFFDF7"
+    if PIXEL[0] and DEFER[0] is not None:
+        DEFER[0].append(("label", s, cx, cy, size, color, ink, 0.0, pad, a, border, c.getTotalMatrix()))
+    else:
+        draw_label_fullres(c, s, cx, cy, size, color, ink, rot, pad, a, border)
 
 
 def with_alpha(c, a, fn):
