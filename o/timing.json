@@ -1,0 +1,88 @@
+{
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Fall through a hole in the Earth, and you'd come out in forty minutes.",
+   "dur": 4.64,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "mia1",
+   "say": "Grandma lives in Brazil, far across the world. Let's dig a tunnel!",
+   "dur": 5.594458,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "leo1",
+   "say": "First, a paper Earth test. Marble, ready?",
+   "dur": 3.51725,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "fall1",
+   "say": "Let go, and the marble speeds up the whole way down.",
+   "dur": 2.98,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "fall2",
+   "say": "At the middle it flies fastest. Then Earth's pull slows it.",
+   "dur": 4.74,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "fall3",
+   "say": "It stops at the far side, like a swing reaching the top.",
+   "dur": 3.8,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "twist1",
+   "say": "Here's the twist. A short tunnel between two cities takes about forty minutes too.",
+   "dur": 5.02,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "twist2",
+   "say": "Short tunnels are gentle slopes, so it crawls. Long ones are steep, so it zooms.",
+   "dur": 6.5,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "twist3",
+   "say": "So the long way and the short way finish together!",
+   "dur": 3.195458,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "real1",
+   "say": "Real air and heat would stop you. Nobody has dug even close to the middle.",
+   "dur": 5.16,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "end1",
+   "say": "Fine, I'll take a plane. Grandma, save me some cheese bread!",
+   "dur": 4.564625,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "end2",
+   "say": "Save me some, too.",
+   "dur": 2.076542,
+   "pad": 0.9,
+   "lead": 0.0
+  }
+ ]
+}
