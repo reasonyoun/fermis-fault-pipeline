@@ -1,83 +1,40 @@
 [
  {
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "shorts": [
    {
     "q": "why isn't the ocean explored",
     "sources": [
      "yt_autocomplete"
     ],
-    "ac_hits": 13,
+    "ac_hits": 12,
     "ac_best_rank": 0,
     "field": "earth_science",
     "format": "why",
     "kid_fit": 1.3,
-    "demand": 9.94,
-    "competition": 1.5,
-    "score": 10.39,
+    "demand": 9.79,
+    "competition": 2.1,
+    "score": 9.64,
     "comp": {
      "ok": true,
-     "median_views": 879959,
-     "max_views": 3637473,
+     "median_views": 611435,
+     "max_views": 3670307,
      "recent_100k_hits": 0,
-     "on_topic_results": 0,
+     "on_topic_results": 1,
      "top": [
       {
        "title": "The Real Reason Why We Don't Explore The Oceans | Unveiled",
-       "views": 806927,
+       "views": 806963,
        "age_y": 5.0
       },
       {
        "title": "Why We Can't Truly Explore the Antarctic Ocean",
-       "views": 1281383,
+       "views": 1286545,
        "age_y": 5.0
       },
       {
-       "title": "Why We Can't Truly Explore The Deep Ocean",
-       "views": 79245,
-       "age_y": 5.0
-      }
-     ]
-    }
-   }
-  ]
- },
- {
-  "date": "2026-12-10",
-  "shorts": [
-   {
-    "q": "how much energy does ai use",
-    "sources": [
-     "yt_autocomplete"
-    ],
-    "ac_hits": 4,
-    "ac_best_rank": 0,
-    "field": "energy",
-    "format": "number",
-    "kid_fit": 0.5,
-    "demand": 9.42,
-    "competition": 2.7,
-    "score": 7.47,
-    "comp": {
-     "ok": true,
-     "median_views": 265260,
-     "max_views": 6285552,
-     "recent_100k_hits": 0,
-     "on_topic_results": 2,
-     "top": [
-      {
-       "title": "How much electricity does AI actually use?",
-       "views": 56002,
-       "age_y": 5.0
-      },
-      {
-       "title": "How much energy do AI searches really use? - The Climate Question podcast, BBC World Service",
-       "views": 295097,
-       "age_y": 5.0
-      },
-      {
-       "title": "Why are AI data centers using so much electricity? - Sajan Saini",
-       "views": 671725,
+       "title": "Why We Can’t Truly Explore the Ocean",
+       "views": 336606,
        "age_y": 5.0
       }
      ]
@@ -87,44 +44,6 @@
  },
  {
   "date": "2026-12-11",
-  "shorts": [
-   {
-    "q": "why do birds tuck paper",
-    "sources": [
-     "yt_autocomplete"
-    ],
-    "ac_hits": 2,
-    "ac_best_rank": 1,
-    "field": "materials",
-    "format": "why",
-    "kid_fit": 2.1,
-    "demand": 6.31,
-    "competition": 0.0,
-    "score": 9.46,
-    "comp": {
-     "ok": true,
-     "median_views": 51719,
-     "max_views": 102941,
-     "recent_100k_hits": 0,
-     "on_topic_results": 0,
-     "top": [
-      {
-       "title": "Lovebird Makes Pretty Paper Tail || ViralHog",
-       "views": 102941,
-       "age_y": 5.0
-      },
-      {
-       "title": "Lovebirds Shred Paper for Tail Feathers - 1867559",
-       "views": 498,
-       "age_y": 5.0
-      }
-     ]
-    }
-   }
-  ]
- },
- {
-  "date": "2026-12-12",
   "shorts": [
    {
     "q": "how fast food is made",
@@ -141,24 +60,24 @@
     "score": 7.45,
     "comp": {
      "ok": true,
-     "median_views": 1128800,
-     "max_views": 6464214,
+     "median_views": 1129038,
+     "max_views": 6464600,
      "recent_100k_hits": 0,
      "on_topic_results": 2,
      "top": [
       {
        "title": "How It's Made: McDonald's Fries, Chicken Nuggets, Coca Cola, Pepperoni",
-       "views": 3128567,
+       "views": 3130302,
        "age_y": 5.0
       },
       {
-       "title": "HOW IT'S MADE: Mac Donald's Food",
-       "views": 1292350,
+       "title": "How Fast Food Favorites Are Made 🍔🍟 | Unwrapped (Throwback)",
+       "views": 651059,
        "age_y": 5.0
       },
       {
        "title": "How It's Made: KFC’s Fried Chicken, McDonald's Big Mac, Domino's Pepperoni Pizza",
-       "views": 6464214,
+       "views": 6464600,
        "age_y": 5.0
       }
      ]
@@ -167,7 +86,7 @@
   ]
  },
  {
-  "date": "2026-12-13",
+  "date": "2026-12-12",
   "shorts": [
    {
     "q": "why is the sky smoky",
@@ -179,29 +98,67 @@
     "field": "general",
     "format": "why",
     "kid_fit": 1.3,
-    "demand": 8.21,
+    "demand": 8.1,
     "competition": 1.2,
-    "score": 8.96,
+    "score": 8.85,
     "comp": {
      "ok": true,
-     "median_views": 40488,
-     "max_views": 257317,
+     "median_views": 31300,
+     "max_views": 268100,
      "recent_100k_hits": 0,
      "on_topic_results": 2,
      "top": [
       {
-       "title": "Why the wildfire smoke is DANGEROUS for everyone | Doctor explains",
-       "views": 37720,
-       "age_y": 5.0
-      },
-      {
-       "title": "Air Quality Concerns Grow Over Canadian Wildfire Smoke in US",
-       "views": 50070,
-       "age_y": 5.0
-      },
-      {
        "title": "Why Is the Sky Smoky? 🌫️ | Wildfires, Smoke, PM2.5 & Air Quality for Kids | STEM Science Song",
-       "views": 135,
+       "views": 136,
+       "age_y": 5.0
+      },
+      {
+       "title": "Wildfire smoke, heat and poor air quality make for dangerous day in Chicago",
+       "views": 3806,
+       "age_y": 5.0
+      },
+      {
+       "title": "Smoke In the Sky.",
+       "views": 84166,
+       "age_y": 5.0
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "date": "2026-12-13",
+  "shorts": [
+   {
+    "q": "what happens if you eat poop",
+    "sources": [
+     "yt_autocomplete"
+    ],
+    "ac_hits": 1,
+    "ac_best_rank": 0,
+    "field": "biology",
+    "format": "what_if",
+    "kid_fit": 2.1,
+    "demand": 7.0,
+    "competition": 2.7,
+    "score": 7.45,
+    "comp": {
+     "ok": true,
+     "median_views": 1863679,
+     "max_views": 3588307,
+     "recent_100k_hits": 0,
+     "on_topic_results": 2,
+     "top": [
+      {
+       "title": "Why Do People Eat Human Poop?",
+       "views": 139052,
+       "age_y": 5.0
+      },
+      {
+       "title": "Why Do Some Animals Eat Poop?",
+       "views": 3588307,
        "age_y": 5.0
       }
      ]
@@ -211,6 +168,49 @@
  },
  {
   "date": "2026-12-14",
+  "shorts": [
+   {
+    "q": "why do cats scratch",
+    "sources": [
+     "yt_autocomplete"
+    ],
+    "ac_hits": 3,
+    "ac_best_rank": 0,
+    "field": "general",
+    "format": "why",
+    "kid_fit": 1.3,
+    "demand": 8.81,
+    "competition": 2.1,
+    "score": 8.66,
+    "comp": {
+     "ok": true,
+     "median_views": 652431,
+     "max_views": 3032686,
+     "recent_100k_hits": 0,
+     "on_topic_results": 1,
+     "top": [
+      {
+       "title": "Why Do Cats Love Scratching? | COLOSSAL QUESTIONS",
+       "views": 706934,
+       "age_y": 5.0
+      },
+      {
+       "title": "My CAT Is SCRATCHING Themselves RAW 🐱 (7 Causes and Solutions)",
+       "views": 79011,
+       "age_y": 5.0
+      },
+      {
+       "title": "How to Get Your Cats to Stop... Everything You Hate: Every No Needs a Yes!",
+       "views": 1812658,
+       "age_y": 5.0
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "date": "2026-12-15",
   "shorts": [
    {
     "q": "how big is the fire in canada",
@@ -229,41 +229,41 @@
   ]
  },
  {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "shorts": [
    {
-    "q": "why does ice expand",
+    "q": "why does ice help swelling",
     "sources": [
      "yt_autocomplete"
     ],
-    "ac_hits": 4,
-    "ac_best_rank": 1,
+    "ac_hits": 3,
+    "ac_best_rank": 0,
     "field": "thermodynamics",
     "format": "why",
     "kid_fit": 1.3,
-    "demand": 8.87,
-    "competition": 2.1,
-    "score": 8.72,
+    "demand": 7.56,
+    "competition": 1.2,
+    "score": 8.31,
     "comp": {
      "ok": true,
-     "median_views": 184535,
-     "max_views": 2517869,
+     "median_views": 36590,
+     "max_views": 542438,
      "recent_100k_hits": 0,
-     "on_topic_results": 1,
+     "on_topic_results": 2,
      "top": [
       {
-       "title": "Freezing water expands. What if you don't let it?",
-       "views": 2517869,
+       "title": "How Does Icing an Injury Help?",
+       "views": 542438,
        "age_y": 5.0
       },
       {
-       "title": "Why does ice float in water? - George Zaidan and Charles Morton",
-       "views": 2055739,
+       "title": "Does Ice Help Inflammation?",
+       "views": 320,
        "age_y": 5.0
       },
       {
-       "title": "Why does water expand when it freezes? - Naked Science Scrapbook",
-       "views": 249548,
+       "title": "STOP Using Cold Therapy for Acute Injuries",
+       "views": 158975,
        "age_y": 5.0
       }
      ]
