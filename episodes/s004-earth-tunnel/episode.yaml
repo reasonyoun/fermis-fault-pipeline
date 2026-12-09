@@ -1,0 +1,36 @@
+id: s004-earth-tunnel
+format: short
+field: gravity + everyday life
+form: "paper-Earth cutaway, a marble swings through it like a swing, then a short tunnel races the long one"
+title: "What If You Fell Through the Whole Earth? 🌍"
+core_message: "A tunnel through the Earth takes about forty minutes to fall, and a short tunnel takes just as long."
+scenario: Mia wants to reach Grandma in Brazil by digging straight down. Leo tests it first with a marble in a paper Earth, and then races a long tunnel against a short one.
+everyday_comparisons:
+  - a playground swing that goes up to the same height on the far side
+  - a gentle slide versus a steep slide
+  - a school-day-sized trip compressed to less than one class period
+description: |
+  Mia wants to visit Grandma by digging straight through the Earth. Leo says: test it on a paper Earth first. A marble falls, flies past the middle, and swings up on the far side like a playground swing. Plus the weird part: a short tunnel takes the same time as the long one. Pretend experiment with paper characters; please never dig holes at home.
+sources:
+  - {title: "Klotz 2015, The gravity tunnel in a non-uniform Earth (Am. J. Phys.), arXiv", url: "https://arxiv.org/abs/1308.1342"}
+  - {title: "Wikipedia, Gravity train (any straight tunnel, same time)", url: "https://en.wikipedia.org/wiki/Gravity_train"}
+  - {title: "NASA Earth Fact Sheet (radius, surface gravity)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"}
+  - {title: "Scientific American, How deep is the deepest hole in the world?", url: "https://www.scientificamerican.com/article/how-deep-is-the-deepest-hole-in-the-world/"}
+facts:
+  - {claim: "Own model, uniform Earth, no air or spin: one-way fall = pi*sqrt(R/g) = 42.2 min, top speed at the center 7.9 km/s", check: "own arithmetic", source: "s004-earth-tunnel sim/tunnel.py"}
+  - {claim: "Own model, same uniform Earth: a 400 km chord also takes 42.2 min (top speed only 248 m/s); a two-layer dense-core Earth gives 38.8 min through the center", check: "own arithmetic", source: "sim/RESULTS.txt"}
+  - {claim: "Real, non-uniform Earth gives about 38 minutes through the center (Klotz 2015)", source: "Klotz 2015"}
+  - {claim: "Deepest hole ever drilled (Kola) is about 12 km, about 0.2% of the way to the center", source: "Scientific American"}
+beats:
+  - {id: hook, say: "Fall through a hole in the Earth, and you'd come out in forty minutes.", pad: 0.4, surprise: true}
+  - {id: mia1, say: "Grandma lives in Brazil, far across the world. Let's dig a tunnel!", voice: mia, pad: 0.3}
+  - {id: leo1, say: "First, a paper Earth test. Marble, ready?", voice: leo, pad: 0.3}
+  - {id: fall1, say: "Let go, and the marble speeds up the whole way down.", pad: 0.3}
+  - {id: fall2, say: "At the middle it flies fastest. Then Earth's pull slows it.", pad: 0.3}
+  - {id: fall3, say: "It stops at the far side, like a swing reaching the top.", pad: 0.4}
+  - {id: twist1, say: "Here's the twist. A short tunnel between two cities takes about forty minutes too.", pad: 0.3, surprise: true}
+  - {id: twist2, say: "Short tunnels are gentle slopes, so it crawls. Long ones are steep, so it zooms.", pad: 0.3}
+  - {id: twist3, say: "So the long way and the short way finish together!", voice: leo, pad: 0.3}
+  - {id: real1, say: "Real air and heat would stop you. Nobody has dug even close to the middle.", pad: 0.4}
+  - {id: end1, say: "Fine, I'll take a plane. Grandma, save me some cheese bread!", voice: mia, pad: 0.3}
+  - {id: end2, say: "Save me some, too.", voice: leo, pad: 0.9}

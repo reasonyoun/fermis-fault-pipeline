@@ -1,0 +1,5 @@
+uniform: one-way time = 42.2 min, top speed through centre = 7.91 km/s
+400 km chord (uniform): 42.2 min, top speed 248 m/s
+two-layer densities: core 11198, mantle+crust 4400 kg/m3
+two-layer diameter: 38.8 min
+two-layer 400 km chord: 42.2 min
