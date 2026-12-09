@@ -84,9 +84,6 @@ def kids(c, t, X):
         text(c, "Grandma", 0, 170, 36, "#3B2616")
     # Mia (shovel up) and Leo (marble)
     jump = abs(wob(t, 1.2, 14)) if t > ma[0] else 0
-    with T(c, 330, 1480 - jump, 1.0):                              # shovel behind Mia, blade overhead
-        rpaper(c, -8, -1000, 16, 760, 4, "#9E6B3F", depth=4)
-        paper(c, rrect_path(-52, -1090, 104, 110, 18), "#B9B2A8", depth=5)
     kid(c, 330, 1480, 1.65, "mia", "big", arm_l=(160, 1), arm_r=(160, 1), bob=-jump, look=(0, -.4))
     kid(c, 790, 1480, 1.5, "leo", "smile" if t < la[0] else "big", arm_l=(20, 0), arm_r=(120, 1) if t > la[0] else (20, 0), look=(-.3, -.2))
     if t > la[0] + .3:
