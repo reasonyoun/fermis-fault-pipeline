@@ -66,8 +66,26 @@ def make_ctx(sh, span, W_, H_, vertical=False):
     return scenes.Ctx(W_, H_, b, sh["end"] - sh["start"], vertical)
 
 
-# ------------------------------------------------------------------ captions (paper label + current-word highlighter)
-def draw_caption(c, t, lines, W_, H_, vertical=False):
+# ------------------------------------------------------------------ captions (crisp craft-paper pill + active-word gold highlight + speaker badge)
+SPEAKER_BADGE_COLORS = {
+    "MIA": ("#E8503A", "#FFFFFF"),
+    "LEO": ("#2563EB", "#FFFFFF"),
+}
+
+
+def _speaker_at(t, beats, span):
+    if not beats or not span:
+        return None
+    for b in beats:
+        v = (b.get("voice") or "").strip().upper()
+        if v in SPEAKER_BADGE_COLORS:
+            s0, e0 = span.get(b["id"], (0, 0))
+            if s0 - 0.05 <= t <= e0 + 0.05:
+                return v
+    return None
+
+
+def draw_caption(c, t, lines, W_, H_, vertical=False, beats=None, span=None):
     line = None
     for k, l in enumerate(lines):
         e0 = l["e"] + 0.25
@@ -77,40 +95,70 @@ def draw_caption(c, t, lines, W_, H_, vertical=False):
             line = (l, e0); break
     if not line: return
     l, e0 = line
-    pop = eback(prog(t, l["s"] - 0.03, l["s"] + 0.17), 2.2)
-    fade = 1 - prog(t, e0 - 0.12, e0)
-    fs = 62 if vertical else 54
-    f = font(fs)
+    pop = eback(prog(t, l["s"] - 0.03, l["s"] + 0.14), 1.45)
+    fade = 1 - prog(t, e0 - 0.10, e0)
+    fs = 54 if vertical else 48
+    f = art.font_aa(fs, display=False)
+    m = f.getMetrics()
+    cap_h = abs(m.fCapHeight) if m.fCapHeight else fs * 0.72
     words = [w["w"] for w in l["words"]]
     ws = [f.measureText(w) for w in words]
     gap = fs * 0.28
     total = sum(ws) + gap * (len(ws) - 1)
-    maxw = W_ * (0.92 if vertical else 0.86)
+    maxw = W_ * (0.84 if vertical else 0.80)
     rows = [list(range(len(words)))]
     if total > maxw:
         h = len(words) // 2 or 1
         rows = [list(range(h)), list(range(h, len(words)))]
-    cx = W_ / 2; by = H_ * (0.82 if vertical else 0.925)
-    rowh = fs * 1.35
+    cx = W_ / 2
+    by = H_ * (0.83 if vertical else 0.915)
+    rowh = fs * 1.32
+    spk = (l.get("spk") or "").upper() or _speaker_at((l["s"] + l["e"]) * 0.5, beats, span)
+
     def fn():
-        nonlocal by
-        c.save(); c.translate(cx, by - rowh * (len(rows) - 1) * 0.5 - (1 - pop) * -20); c.scale(.86 + .14 * pop, .86 + .14 * pop); c.rotate(-0.8)
+        c.save()
+        c.translate(cx, by - rowh * (len(rows) - 1) * 0.5 + (1 - pop) * 16)
+        sc = 0.90 + 0.10 * pop
+        c.scale(sc, sc)
         wmax = max(sum(ws[i] for i in r) + gap * (len(r) - 1) for r in rows)
-        bw_ = wmax + 78; bh_ = rowh * len(rows) + 28
-        paper(c, rrect_path(-bw_ / 2, -bh_ / 2 - fs * .05, bw_, bh_, 18), "#FFF6E0", depth=7)
+        bw_ = max(280.0, wmax + 86)
+        bh_ = rowh * len(rows) + 38
+        rect = skia.Rect.MakeXYWH(-bw_ / 2, -bh_ / 2, bw_, bh_)
+        rr = skia.RRect.MakeRectXY(rect, 26, 26)
+
+        # Soft layered craft-paper shadow
+        sp = skia.Paint(AntiAlias=True, Color=col("#241810", 56))
+        sp.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 14.0))
+        c.save(); c.translate(0, 10); c.drawRRect(rr, sp); c.restore()
+
+        # Crisp warm craft-white pill card + bold dark espresso border
+        c.drawRRect(rr, skia.Paint(AntiAlias=True, Color=col("#FFFDF7")))
+        c.drawRRect(rr, skia.Paint(AntiAlias=True, Color=col(art.UI_INK), Style=skia.Paint.kStroke_Style, StrokeWidth=4.2))
+
+        # Optional floating speaker pill (MIA / LEO)
+        if spk in SPEAKER_BADGE_COLORS:
+            sbg, sfg = SPEAKER_BADGE_COLORS[spk]
+            art.draw_label_fullres(c, spk, -bw_ / 2 + 78, -bh_ / 2 - 4, size=25, color=sbg, ink=sfg, pad=(22, 8), border=art.UI_INK)
+
+        # Words with clean straight golden pill highlight
         for ri, r in enumerate(rows):
             rw = sum(ws[i] for i in r) + gap * (len(r) - 1)
-            x = -rw / 2; y = (ri - (len(rows) - 1) / 2) * rowh + fs * 0.36
+            x = -rw / 2
+            row_center = (ri - (len(rows) - 1) / 2) * rowh
+            y = row_center + cap_h * 0.5 - 1.0
             for i in r:
                 w = l["words"][i]
-                on = prog(t, w["s"], w["s"] + .1)
-                done = t > w["e"]
+                on = prog(t, w["s"], w["s"] + 0.08)
+                done = t > w["e"] + 0.02
                 if on > 0 and not done:
-                    c.save(); c.translate(x, y - fs * .8)
-                    c.rotate(-1.2)
-                    c.drawRoundRect(skia.Rect.MakeXYWH(-6, 0, (ws[i] + 12) * on, fs * 1.0), 8, 8, P("#FFC233"))
-                    c.restore()
-                c.drawString(words[i], x, y, f, P("#22252E"))
+                    hl_h = fs * 1.12
+                    hl_w = (ws[i] + 18) * on
+                    c.drawRoundRect(
+                        skia.Rect.MakeXYWH(x - 9, row_center - hl_h * 0.5, hl_w, hl_h),
+                        12, 12,
+                        skia.Paint(AntiAlias=True, Color=col("#FCD34D")),
+                    )
+                c.drawString(words[i], x, y, f, skia.Paint(AntiAlias=True, Color=col("#1E1916")))
                 x += ws[i] + gap
         c.restore()
     with_alpha(c, clamp(fade), fn)
@@ -118,8 +166,8 @@ def draw_caption(c, t, lines, W_, H_, vertical=False):
 
 # ------------------------------------------------------------------ frame
 class Renderer:
-    def __init__(s, W_, H_, shots, span, lines=None, vertical=False, black_tail=None):
-        s.W, s.H, s.shots, s.span, s.lines, s.vertical = W_, H_, shots, span, lines or [], vertical
+    def __init__(s, W_, H_, shots, span, lines=None, vertical=False, black_tail=None, beats=None):
+        s.W, s.H, s.shots, s.span, s.lines, s.vertical, s.beats = W_, H_, shots, span, lines or [], vertical, beats
         s.px = art.PIXEL[0]
         s.surf = skia.Surface(W_ // art.DIV, H_ // art.DIV) if s.px else skia.Surface(W_, H_)
         s.big = skia.Surface(W_, H_) if s.px else None
@@ -140,23 +188,35 @@ class Renderer:
         finish(c, s.W, s.H, 0.28)
         if not s.px:
             if captions and s.lines:
-                draw_caption(c, t, s.lines, s.W, s.H, s.vertical)
+                draw_caption(c, t, s.lines, s.W, s.H, s.vertical, s.beats, s.span)
             return s.surf.makeImageSnapshot()
         img = s.surf.makeImageSnapshot()
         bc = s.big.getCanvas()
         bc.drawImageRect(img, skia.Rect.MakeWH(s.W, s.H), skia.SamplingOptions(skia.CubicResampler.Mitchell()) if art.SOFT_EDGES else skia.SamplingOptions(skia.FilterMode.kNearest, skia.MipmapMode.kNone))
-        # crisp text on top of the pixel picture: queued scene text, then the paper-label captions
+        # Crisp full-res text & pill badges on top of the soft 16-bit picture, then the craft-paper captions
         queued, art.DEFER[0] = art.DEFER[0], None
-        for (txt, x, y, size, paint, m) in queued:
-            bc.save(); bc.setMatrix(skia.Matrix.Scale(art.DIV, art.DIV)); bc.concat(m)
-            bc.drawString(txt, x, y, art.font_aa(size), paint)
-            bc.restore()
-        if captions and s.lines:
-            art.PIXEL[0] = False
-            try:
-                bc.save(); bc.resetMatrix(); draw_caption(bc, t, s.lines, s.W, s.H, s.vertical); bc.restore()
-            finally:
-                art.PIXEL[0] = True
+        art.PIXEL[0] = False
+        try:
+            for item in queued:
+                if item[0] == "label":
+                    _, txt, cx_, cy_, size, bgc, ink, rot, pad, a, border, m = item
+                    bc.save(); bc.setMatrix(skia.Matrix.Scale(art.DIV, art.DIV)); bc.concat(m)
+                    art.draw_label_fullres(bc, txt, cx_, cy_, size, bgc, ink, rot, pad, a, border)
+                    bc.restore()
+                elif item[0] == "str":
+                    _, txt, x, y, size, paint, m, disp = item
+                    bc.save(); bc.setMatrix(skia.Matrix.Scale(art.DIV, art.DIV)); bc.concat(m)
+                    bc.drawString(txt, x, y, art.font_aa(size, display=disp), paint)
+                    bc.restore()
+                else:
+                    txt, x, y, size, paint, m = item
+                    bc.save(); bc.setMatrix(skia.Matrix.Scale(art.DIV, art.DIV)); bc.concat(m)
+                    bc.drawString(txt, x, y, art.font_aa(size), paint)
+                    bc.restore()
+            if captions and s.lines:
+                bc.save(); bc.resetMatrix(); draw_caption(bc, t, s.lines, s.W, s.H, s.vertical, s.beats, s.span); bc.restore()
+        finally:
+            art.PIXEL[0] = True
         return s.big.makeImageSnapshot()
 
 
@@ -176,7 +236,7 @@ def render_chunk(args):
     beats, shot_defs, W_, H_, vert = episode(key)
     span = {k: tuple(v) for k, v in span_json.items()}
     shots = plan(beats, span, shot_defs)
-    r = Renderer(W_, H_, shots, span, lines, vertical=vert)
+    r = Renderer(W_, H_, shots, span, lines, vertical=vert, beats=beats)
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W_}x{H_}", "-r", str(FPS), "-i", "-",
            "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", "-pix_fmt", "yuv420p", out]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)

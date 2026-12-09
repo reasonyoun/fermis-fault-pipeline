@@ -24,11 +24,11 @@
 ## 3. 장면 에셋 — Gemini 도트
 - 핵심 장면·소품은 Aside의 Gemini에서 생성(승인 불필요). **캐릭터 시트(미아·레오)를 참고 이미지로 함께 넣어** 외형 통일. 화면에서 직접 가져와 `episodes/<id>/props2d/*.png`(Downloads 거치지 않음).
 - 구조가 중요한 사물(겹친 책 등)은 먼저 구조가 맞는지 확인하고 틀리면 도해로. 한도 차면 초기화 시각 뒤 재시도, 안 되면 코드 도트로 대체.
-- 글자(자막·라벨·썸네일)는 **도트 금지, 일반 폰트**. 렌더러가 픽셀 위에 선명하게 덧그림.
+- 글자(자막·라벨·썸네일)는 **도트 금지, 일반 폰트**. 저장소 내장 폰트(`assets/fonts/Fredoka-Bold.ttf` 콜아웃·히어로 숫자, `assets/fonts/Outfit-ExtraBold.ttf` 자막)를 사용해 렌더러가 픽셀 위에 풀해상도(1080×1920)로 선명하게 덧그린다.
 
 ## 4. 렌더 (Actions)
-1. `episodes/<id>/` 에 episode.yaml + 장면 코드(L003 `art/comps/scenes/build.py` 구조 재사용, 장면 타이밍은 비트 길이 **비율**로).
-2. main push → `narrate-long`(복제 목소리) → `build-<id>`(WhisperX+large-v3 싱크, 종이 라벨+노란 형광펜 자막, 화면 아래 빈 띠, SFX/BGM, -14 LUFS). 롱폼·쇼츠 동시 실행.
+1. `episodes/<id>/` 에 episode.yaml + 장면 코드(L003 `art/comps/scenes/build.py` 구조 재사용, 장면 타이밍은 비트 길이 **비율**로). `label()`은 풀해상도 크라프트 알약 배지로 자동 렌더되며, 강조 배지는 `color`/`ink`/`border` 시맨틱 컬러를 지정할 수 있다.
+2. main push → `narrate-long`(복제 목소리) → `build-<id>`(WhisperX+large-v3 싱크, 풀해상도 크라프트 화이트 자막 + 노란 둥근 형광펜 + `voice: mia`/`leo` 자동 화자 배지, SFX/BGM, -14 LUFS). 롱폼·쇼츠 동시 실행.
 3. 확인은 30분 뒤부터 45~60분 간격. 실패 시 로그 읽고 최대 2회 수정.
 4. 받기: `device_stage_files`/`get_render.ps1` → `/mnt/project-files/daily/<id>/` 와 PC `Fermis Fault\renders\<id>\`.
 

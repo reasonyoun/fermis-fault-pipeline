@@ -152,15 +152,15 @@ def race(c, t, X):
         hand = u * 2 * math.pi * (40 / 60.0)
         c.drawLine(0, 0, 90 * math.sin(hand), -90 * math.cos(hand), P("#E8503A", "stroke", 10))
         cpaper(c, 0, 0, 12, "#2A2230", depth=0, shadow=False)
-    text(c, "about 40 min", X.W / 2, 520, 62, "#FFE08A", shadow=6) if t > b1[0] + .2 else None
+    text(c, "about 40 min", X.W / 2, 482, 62, "#FFE08A", shadow=6) if t > b1[0] + .2 else None
     if t > b2[0]:
         a = eout(prog(t, b2[0], b2[0] + .4)) * 255
-        label(c, "short = gentle", cx + 250, yc - 80, 44, a=int(a))
-        label(c, "long = steep", cx + 230, cy + 190, 44, a=int(a))
+        label(c, "short = gentle", cx + 250, yc - 85, 40, color="#FEE2E2", ink="#B91C1C", border="#DC2626", a=int(a))
+        label(c, "long = steep", cx + 230, cy + 190, 40, color="#E0F2FE", ink="#0369A1", border="#0284C7", a=int(a))
     if u >= 1:
         e = eback(prog(t, r1, r1 + .4), 2)
         for k in range(6): spark(c, cx + math.cos(k * 1.05 + t * 2) * 330, 1500 - 130 + math.sin(k * 1.05 + t * 2) * 40, .7 * e, rot=t * 90)
-        label(c, "same time!", X.W / 2, 1430, 72, a=int(255 * e))
+        label(c, "same time!", X.W / 2, 1425, 64, color="#FEF3C7", ink="#B45309", border="#D97706", a=int(255 * e))
 
 
 # ---------------------------------------------------------------- 5 real life: air + heat
@@ -175,18 +175,18 @@ def real(c, t, X):
     rpaper(c, cx - 8, cy - R, 16, 34 * d, 4, "#3A2A24", depth=0, shadow=False)
     drill = eout(prog(t, 1.4, 2.4))
     if d > 0:
-        label(c, "deepest hole ever", cx + 20, cy - R - 70, 44, a=int(255 * d))
+        label(c, "deepest hole ever", cx + 20, cy - R - 78, 40, a=int(255 * d))
         c.drawLine(cx, cy - R - 40, cx, cy - R + 4, P("#FFFFFF", "stroke", 4))
     # hot core flames + label
     if hot > 0:
         for k in range(4):
             icon_flame(c, cx + (k - 1.5) * 70, cy + wob(t, 2.2, 8, k), .62 * hot, "#FF7A2E")
-        label(c, "very hot!", cx, cy + 190, 56, a=int(255 * hot))
+        label(c, "very hot!", cx, cy + 195, 52, color="#FEE2E2", ink="#B91C1C", border="#DC2626", a=int(255 * hot))
     # air puffs near the surface
     for k in range(5):
         px = 140 + k * 200; py = 270 + math.sin(t * 2 + k) * 14
         for j in range(3): cpaper(c, px + j * 34, py - (j % 2) * 16, 30 - j * 4, "#E7F1FF", depth=0, shadow=False, edge=False)
-    label(c, "air + heat stop you", X.W / 2, 150, 60, a=int(255 * eout(prog(t, .2, .6))))
+    label(c, "air + heat stop you", X.W / 2, 150, 54, a=int(255 * eout(prog(t, .2, .6))))
 
 
 # ---------------------------------------------------------------- 6 ending: plane + cheese bread
@@ -214,4 +214,4 @@ def end(c, t, X):
     bread(c, 700, 1300 + wob(t, 1.5, 6, 1), .8 * bu + .01)
     lu = eout(prog(t, e2[0], e2[0] + .4))
     kid(c, 800, 1480, 1.5, "leo", "big" if lu > .1 else "smile", arm_l=(155, 1) if lu > .1 else (20, 0), arm_r=(20, 0), look=(-.4, -.2))
-    label(c, "plane > tunnel", X.W / 2, 220, 60, a=int(255 * eout(prog(t, e1[0], e1[0] + .4))))
+    label(c, "plane > tunnel", X.W / 2, 215, 56, color="#E0F2FE", ink="#0369A1", border="#0284C7", a=int(255 * eout(prog(t, e1[0], e1[0] + .4))))

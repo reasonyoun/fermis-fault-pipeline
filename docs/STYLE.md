@@ -29,3 +29,10 @@ Mia & Leo situation comedy stays the signature — retention tricks must not rep
 
 ## Smooth pixel edges (user 2026-12-08 22:48 KST: "too jaggy")
 Dot style B keeps its detail but edges are anti-aliased: `FF_SOFT=1` (default) renders at 1/3 res (`FF_DIV`) with AA and a Mitchell upscale. `FF_SOFT=0` restores the old hard 1/4-res look. Videos already uploaded are left as they are.
+
+## Full-res craft-paper captions & pill labels (2026-12-09)
+- Visual assets keep the Soft 16-bit style (`FF_SOFT=1`), while all on-screen typography (`text()`, `label()`, and bottom `draw_caption()`) renders crisply at full 1080×1920 resolution after upscaling.
+- Bundled fonts in `assets/fonts/`: `Outfit-ExtraBold.ttf` (captions) and `Fredoka-Bold.ttf` (pill callout labels and hero display numbers). No extra OS font setup required.
+- `label()` draws a full pill (`#FFFDF7` default, crisp `#2E2520` border, soft drop shadow, optional semantic `color`/`ink`/`border` tints).
+- `draw_caption()` uses a straight craft-paper card with golden rounded word highlight (`#FCD34D`) and automatically displays a floating `MIA` (`#E8503A`) or `LEO` (`#2563EB`) speaker pill whenever `episode.yaml` sets `voice: mia` / `voice: leo`.
+
