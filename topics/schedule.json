@@ -1,83 +1,40 @@
 [
  {
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "shorts": [
    {
     "q": "why isn't the ocean explored",
     "sources": [
      "yt_autocomplete"
     ],
-    "ac_hits": 14,
+    "ac_hits": 13,
     "ac_best_rank": 0,
     "field": "earth_science",
     "format": "why",
     "kid_fit": 1.3,
-    "demand": 9.58,
-    "competition": 0.6,
-    "score": 10.93,
+    "demand": 9.79,
+    "competition": 2.1,
+    "score": 9.64,
     "comp": {
      "ok": true,
-     "median_views": 376335,
-     "max_views": 1295750,
+     "median_views": 611530,
+     "max_views": 2233228,
      "recent_100k_hits": 0,
      "on_topic_results": 1,
      "top": [
       {
        "title": "The Real Reason Why We Don't Explore The Oceans | Unveiled",
-       "views": 807030,
+       "views": 807065,
        "age_y": 5.0
       },
       {
        "title": "Why We Can't Truly Explore the Antarctic Ocean",
-       "views": 1295750,
+       "views": 1298946,
        "age_y": 5.0
       },
       {
-       "title": "Why We Can't Truly Explore The Deep Ocean",
-       "views": 79884,
-       "age_y": 5.0
-      }
-     ]
-    }
-   }
-  ]
- },
- {
-  "date": "2026-12-13",
-  "shorts": [
-   {
-    "q": "how big is the fire in canada",
-    "sources": [
-     "yt_autocomplete"
-    ],
-    "ac_hits": 1,
-    "ac_best_rank": 0,
-    "field": "chemistry",
-    "format": "explain",
-    "kid_fit": 2.1,
-    "demand": 6.25,
-    "competition": 0.0,
-    "score": 9.4,
-    "comp": {
-     "ok": true,
-     "median_views": 176276,
-     "max_views": 1524679,
-     "recent_100k_hits": 0,
-     "on_topic_results": 0,
-     "top": [
-      {
-       "title": "What is causing all the wildfires in Canada?",
-       "views": 168423,
-       "age_y": 5.0
-      },
-      {
-       "title": "Wildfire turns the sky red in Canada",
-       "views": 184129,
-       "age_y": 5.0
-      },
-      {
-       "title": "Canadian Wildfires Out Of Control",
-       "views": 69237,
+       "title": "Why We Can’t Truly Explore the Ocean",
+       "views": 336768,
        "age_y": 5.0
       }
      ]
@@ -89,38 +46,38 @@
   "date": "2026-12-14",
   "shorts": [
    {
-    "q": "why is the sky red",
+    "q": "how big is the fire in canada",
     "sources": [
      "yt_autocomplete"
     ],
-    "ac_hits": 10,
+    "ac_hits": 1,
     "ac_best_rank": 0,
-    "field": "general",
-    "format": "why",
-    "kid_fit": 1.3,
-    "demand": 8.8,
-    "competition": 1.8,
-    "score": 8.95,
+    "field": "chemistry",
+    "format": "explain",
+    "kid_fit": 2.1,
+    "demand": 6.34,
+    "competition": 0.0,
+    "score": 9.49,
     "comp": {
      "ok": true,
-     "median_views": 62891,
-     "max_views": 748147,
+     "median_views": 218605,
+     "max_views": 881683,
      "recent_100k_hits": 0,
-     "on_topic_results": 3,
+     "on_topic_results": 0,
      "top": [
       {
-       "title": "Why are sunsets red? | #aumsum #kids #science #education #children",
-       "views": 562348,
+       "title": "What is causing all the wildfires in Canada?",
+       "views": 168433,
        "age_y": 5.0
       },
       {
-       "title": "Why Is The Sunset Red?",
-       "views": 200979,
+       "title": "Canadian Wildfires Out Of Control",
+       "views": 69260,
        "age_y": 5.0
       },
       {
-       "title": "If You See a Red Sky, Don't Ignore This Warning Sign",
-       "views": 46679,
+       "title": "Wildfire turns the sky red in Canada",
+       "views": 184194,
        "age_y": 5.0
       }
      ]
@@ -130,6 +87,49 @@
  },
  {
   "date": "2026-12-15",
+  "shorts": [
+   {
+    "q": "why does ice expand",
+    "sources": [
+     "yt_autocomplete"
+    ],
+    "ac_hits": 4,
+    "ac_best_rank": 1,
+    "field": "thermodynamics",
+    "format": "why",
+    "kid_fit": 1.3,
+    "demand": 8.87,
+    "competition": 2.1,
+    "score": 8.72,
+    "comp": {
+     "ok": true,
+     "median_views": 184614,
+     "max_views": 2518642,
+     "recent_100k_hits": 0,
+     "on_topic_results": 1,
+     "top": [
+      {
+       "title": "Freezing water expands. What if you don't let it?",
+       "views": 2518642,
+       "age_y": 5.0
+      },
+      {
+       "title": "Why does water expand when it freezes? - Naked Science Scrapbook",
+       "views": 249589,
+       "age_y": 5.0
+      },
+      {
+       "title": "Why does ice float in water? - George Zaidan and Charles Morton",
+       "views": 2056962,
+       "age_y": 5.0
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "date": "2026-12-16",
   "shorts": [
    {
     "q": "how fast food is made",
@@ -146,67 +146,24 @@
     "score": 7.45,
     "comp": {
      "ok": true,
-     "median_views": 1071733,
-     "max_views": 6465251,
+     "median_views": 1436666,
+     "max_views": 6465619,
      "recent_100k_hits": 0,
      "on_topic_results": 2,
      "top": [
       {
        "title": "How It's Made: McDonald's Fries, Chicken Nuggets, Coca Cola, Pepperoni",
-       "views": 3133444,
+       "views": 3134938,
        "age_y": 5.0
       },
       {
        "title": "How It's Made: KFC’s Fried Chicken, McDonald's Big Mac, Domino's Pepperoni Pizza",
-       "views": 6465251,
+       "views": 6465619,
        "age_y": 5.0
       },
       {
-       "title": "HOW IT'S MADE: Mac Donald's Food",
-       "views": 1293325,
-       "age_y": 5.0
-      }
-     ]
-    }
-   }
-  ]
- },
- {
-  "date": "2026-12-16",
-  "shorts": [
-   {
-    "q": "why is the sky smoky",
-    "sources": [
-     "yt_autocomplete"
-    ],
-    "ac_hits": 4,
-    "ac_best_rank": 3,
-    "field": "general",
-    "format": "why",
-    "kid_fit": 1.3,
-    "demand": 7.47,
-    "competition": 0.6,
-    "score": 8.82,
-    "comp": {
-     "ok": true,
-     "median_views": 46677,
-     "max_views": 288893,
-     "recent_100k_hits": 0,
-     "on_topic_results": 1,
-     "top": [
-      {
-       "title": "Why Is the Sky Smoky? 🌫️ | Wildfires, Smoke, PM2.5 & Air Quality for Kids | STEM Science Song",
-       "views": 137,
-       "age_y": 5.0
-      },
-      {
-       "title": "Smoke In the Sky",
-       "views": 288893,
-       "age_y": 5.0
-      },
-      {
-       "title": "Smoke from Canadian wildfires affects air quality, skies in Northeast U.S.",
-       "views": 13056,
+       "title": "How Fast Food Favorites Are Made 🍔🍟 | Unwrapped (Throwback)",
+       "views": 659435,
        "age_y": 5.0
       }
      ]
@@ -218,6 +175,49 @@
   "date": "2026-12-17",
   "shorts": [
    {
+    "q": "why is the sky smoky",
+    "sources": [
+     "yt_autocomplete"
+    ],
+    "ac_hits": 5,
+    "ac_best_rank": 2,
+    "field": "general",
+    "format": "why",
+    "kid_fit": 1.3,
+    "demand": 7.87,
+    "competition": 1.2,
+    "score": 8.62,
+    "comp": {
+     "ok": true,
+     "median_views": 47109,
+     "max_views": 299417,
+     "recent_100k_hits": 0,
+     "on_topic_results": 2,
+     "top": [
+      {
+       "title": "Why Is the Sky Smoky? 🌫️ | Wildfires, Smoke, PM2.5 & Air Quality for Kids | STEM Science Song",
+       "views": 137,
+       "age_y": 5.0
+      },
+      {
+       "title": "Wiz Khalifa & Eminem – Smoke in the Sky (Official Lyrics Video) | Emotional Rap 2026",
+       "views": 9514,
+       "age_y": 5.0
+      },
+      {
+       "title": "Smoke In the Sky",
+       "views": 299417,
+       "age_y": 5.0
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "date": "2026-12-18",
+  "shorts": [
+   {
     "q": "what if the sun farts",
     "sources": [
      "yt_autocomplete"
@@ -227,17 +227,28 @@
     "field": "astronomy",
     "format": "what_if",
     "kid_fit": 2.1,
-    "demand": 4.0,
-    "competition": 0.0,
-    "score": 7.15,
+    "demand": 4.83,
+    "competition": 0.6,
+    "score": 7.38,
     "comp": {
-     "ok": false
+     "ok": true,
+     "median_views": 6698,
+     "max_views": 6698,
+     "recent_100k_hits": 0,
+     "on_topic_results": 1,
+     "top": [
+      {
+       "title": "Uranus Farts",
+       "views": 6698,
+       "age_y": 5.0
+      }
+     ]
     }
    }
   ]
  },
  {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "shorts": [
    {
     "q": "why does ice help swelling",
@@ -249,19 +260,19 @@
     "field": "thermodynamics",
     "format": "why",
     "kid_fit": 1.3,
-    "demand": 7.41,
+    "demand": 7.56,
     "competition": 1.2,
-    "score": 8.16,
+    "score": 8.31,
     "comp": {
      "ok": true,
-     "median_views": 25952,
-     "max_views": 542592,
+     "median_views": 36629,
+     "max_views": 542657,
      "recent_100k_hits": 0,
      "on_topic_results": 2,
      "top": [
       {
        "title": "How Does Icing an Injury Help?",
-       "views": 542592,
+       "views": 542657,
        "age_y": 5.0
       },
       {
