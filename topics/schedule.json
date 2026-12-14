@@ -1,6 +1,6 @@
 [
  {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "shorts": [
    {
     "q": "why does ice float in water",
@@ -22,40 +22,29 @@
   ]
  },
  {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "shorts": [
    {
-    "q": "how do animals fart",
+    "q": "what happens if you don't sleep",
     "sources": [
      "yt_autocomplete"
     ],
-    "ac_hits": 1,
+    "ac_hits": 4,
     "ac_best_rank": 0,
     "field": "biology",
-    "format": "explain",
-    "kid_fit": 2.1,
-    "demand": 6.57,
+    "format": "what_if",
+    "kid_fit": 1.3,
+    "demand": 7.0,
     "competition": 0.0,
-    "score": 9.72,
+    "score": 8.95,
     "comp": {
-     "ok": true,
-     "median_views": 372178,
-     "max_views": 372178,
-     "recent_100k_hits": 0,
-     "on_topic_results": 0,
-     "top": [
-      {
-       "title": "Farts At The Farm – Major & Melody · Nursery Rhymes for Kids",
-       "views": 372178,
-       "age_y": 5.0
-      }
-     ]
+     "ok": false
     }
    }
   ]
  },
  {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "shorts": [
    {
     "q": "why do cats and dogs hate each other",
@@ -77,7 +66,7 @@
   ]
  },
  {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "shorts": [
    {
     "q": "what if the sun disappeared",
@@ -99,40 +88,29 @@
   ]
  },
  {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "shorts": [
    {
-    "q": "why is the sky smoky",
+    "q": "why do cats and dogs fight",
     "sources": [
      "yt_autocomplete"
     ],
-    "ac_hits": 5,
-    "ac_best_rank": 2,
+    "ac_hits": 4,
+    "ac_best_rank": 1,
     "field": "general",
     "format": "why",
-    "kid_fit": 1.3,
-    "demand": 8.01,
+    "kid_fit": 2.1,
+    "demand": 6.6,
     "competition": 0.0,
-    "score": 9.96,
+    "score": 9.75,
     "comp": {
-     "ok": true,
-     "median_views": 64912,
-     "max_views": 64912,
-     "recent_100k_hits": 0,
-     "on_topic_results": 0,
-     "top": [
-      {
-       "title": "Canadian wildfire smoke affecting air quality conditions in U.S.",
-       "views": 64912,
-       "age_y": 5.0
-      }
-     ]
+     "ok": false
     }
    }
   ]
  },
  {
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "shorts": [
    {
     "q": "what if the sun turned into a black hole",
@@ -154,21 +132,21 @@
   ]
  },
  {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "shorts": [
    {
-    "q": "why do cats and dogs fight",
+    "q": "why do cats hate water",
     "sources": [
      "yt_autocomplete"
     ],
-    "ac_hits": 4,
-    "ac_best_rank": 1,
+    "ac_hits": 3,
+    "ac_best_rank": 0,
     "field": "general",
     "format": "why",
     "kid_fit": 2.1,
-    "demand": 6.6,
+    "demand": 6.0,
     "competition": 0.0,
-    "score": 9.75,
+    "score": 9.15,
     "comp": {
      "ok": false
     }
