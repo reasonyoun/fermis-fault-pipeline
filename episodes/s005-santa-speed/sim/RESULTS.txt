@@ -1,0 +1,6 @@
+time-zone window: 35 h (one local night would be 9 h)
+homes per second over window: 794 ; over one 9h night: 3086
+homes per blink (0.15 s): 119
+Leos needed at 3 cups/s each: 265
+avg gap 0.5 km -> sleigh 397 km/s = 52x ISS (7.66 km/s) = Mach 1157
+avg gap 1.0 km -> sleigh 794 km/s = 104x ISS (7.66 km/s) = Mach 2314
