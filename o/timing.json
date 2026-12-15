@@ -1,0 +1,81 @@
+{
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Santa would need to visit eight hundred homes every second.",
+   "dur": 3.96,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "mia1",
+   "say": "I counted! A hundred million homes, and just one night.",
+   "dur": 4.049625,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "leo1",
+   "say": "Test time! I'm Santa. Candy in every cup, go!",
+   "dur": 4.68525,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "try1",
+   "say": "Leo drops candy as fast as he can.",
+   "dur": 2.58,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "try2",
+   "say": "Three cups a second, and he's already out of breath!",
+   "dur": 3.6,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "twist1",
+   "say": "But Santa has a trick. Time zones give him a longer night.",
+   "dur": 4.78,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "twist2",
+   "say": "Night rolls west around the world, so he rides along with it.",
+   "dur": 4.06,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "calc1",
+   "say": "Even stretched that long, he'd still need eight hundred homes a second.",
+   "dur": 4.22,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "calc2",
+   "say": "The sleigh would fly a hundred times faster than the space station!",
+   "dur": 3.84,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "end1",
+   "say": "So that's not physics. That's magic. I'll bake star cookies, like with Grandma on video call.",
+   "dur": 7.032958,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "end2",
+   "say": "Bake extra. Santa needs the energy.",
+   "dur": 4.099333,
+   "pad": 0.9,
+   "lead": 0.0
+  }
+ ]
+}
