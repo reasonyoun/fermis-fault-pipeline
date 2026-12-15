@@ -1,44 +1,43 @@
 [
  {
-  "date": "2026-12-15",
-  "shorts": [
-   {
-    "q": "why does ice float in water",
-    "sources": [
-     "yt_autocomplete"
-    ],
-    "ac_hits": 6,
-    "ac_best_rank": 0,
-    "field": "thermodynamics",
-    "format": "why",
-    "kid_fit": 2.1,
-    "demand": 7.0,
-    "competition": 0.0,
-    "score": 10.15,
-    "comp": {
-     "ok": false
-    }
-   }
-  ]
- },
- {
   "date": "2026-12-16",
   "shorts": [
    {
-    "q": "what happens if you don't sleep",
+    "q": "why isn't the ocean explored",
     "sources": [
      "yt_autocomplete"
     ],
-    "ac_hits": 4,
+    "ac_hits": 12,
     "ac_best_rank": 0,
-    "field": "biology",
-    "format": "what_if",
+    "field": "earth_science",
+    "format": "why",
     "kid_fit": 1.3,
-    "demand": 7.0,
-    "competition": 0.0,
-    "score": 8.95,
+    "demand": 9.79,
+    "competition": 2.1,
+    "score": 9.64,
     "comp": {
-     "ok": false
+     "ok": true,
+     "median_views": 611645,
+     "max_views": 2885892,
+     "recent_100k_hits": 0,
+     "on_topic_results": 1,
+     "top": [
+      {
+       "title": "The Real Reason Why We Don't Explore The Oceans | Unveiled",
+       "views": 807165,
+       "age_y": 5.0
+      },
+      {
+       "title": "Why We Can't Truly Explore the Antarctic Ocean",
+       "views": 1308383,
+       "age_y": 5.0
+      },
+      {
+       "title": "Why We Can’t Truly Explore the Ocean",
+       "views": 336945,
+       "age_y": 5.0
+      }
+     ]
     }
    }
   ]
@@ -47,20 +46,41 @@
   "date": "2026-12-17",
   "shorts": [
    {
-    "q": "why do cats and dogs hate each other",
+    "q": "how big is the fire in canada",
     "sources": [
      "yt_autocomplete"
     ],
-    "ac_hits": 4,
+    "ac_hits": 1,
     "ac_best_rank": 0,
-    "field": "general",
-    "format": "why",
+    "field": "chemistry",
+    "format": "explain",
     "kid_fit": 2.1,
-    "demand": 7.0,
+    "demand": 6.08,
     "competition": 0.0,
-    "score": 10.15,
+    "score": 9.23,
     "comp": {
-     "ok": false
+     "ok": true,
+     "median_views": 118915,
+     "max_views": 881865,
+     "recent_100k_hits": 0,
+     "on_topic_results": 0,
+     "top": [
+      {
+       "title": "What is causing all the wildfires in Canada?",
+       "views": 168501,
+       "age_y": 5.0
+      },
+      {
+       "title": "Canadian Wildfires Out Of Control",
+       "views": 69330,
+       "age_y": 5.0
+      },
+      {
+       "title": "Dramatic video: Man drives through flames and smoke in Canada wildfires",
+       "views": 58512,
+       "age_y": 5.0
+      }
+     ]
     }
    }
   ]
@@ -69,20 +89,41 @@
   "date": "2026-12-18",
   "shorts": [
    {
-    "q": "what if the sun disappeared",
+    "q": "why does ice help swelling",
     "sources": [
      "yt_autocomplete"
     ],
-    "ac_hits": 4,
+    "ac_hits": 3,
     "ac_best_rank": 0,
-    "field": "astronomy",
-    "format": "what_if",
+    "field": "thermodynamics",
+    "format": "why",
     "kid_fit": 1.3,
-    "demand": 7.0,
-    "competition": 0.0,
-    "score": 8.95,
+    "demand": 7.5,
+    "competition": 1.2,
+    "score": 8.25,
     "comp": {
-     "ok": false
+     "ok": true,
+     "median_views": 31443,
+     "max_views": 542821,
+     "recent_100k_hits": 0,
+     "on_topic_results": 2,
+     "top": [
+      {
+       "title": "How Does Icing an Injury Help?",
+       "views": 542821,
+       "age_y": 5.0
+      },
+      {
+       "title": "Does ice really reduce swelling and speed up healing?",
+       "views": 207,
+       "age_y": 5.0
+      },
+      {
+       "title": "Does Ice Help Inflammation?",
+       "views": 327,
+       "age_y": 5.0
+      }
+     ]
     }
    }
   ]
@@ -91,20 +132,41 @@
   "date": "2026-12-19",
   "shorts": [
    {
-    "q": "why do cats and dogs fight",
+    "q": "how fast food is made",
     "sources": [
      "yt_autocomplete"
     ],
-    "ac_hits": 4,
-    "ac_best_rank": 1,
-    "field": "general",
-    "format": "why",
+    "ac_hits": 1,
+    "ac_best_rank": 0,
+    "field": "mechanics",
+    "format": "number",
     "kid_fit": 2.1,
-    "demand": 6.6,
-    "competition": 0.0,
-    "score": 9.75,
+    "demand": 7.0,
+    "competition": 2.7,
+    "score": 7.45,
     "comp": {
-     "ok": false
+     "ok": true,
+     "median_views": 1072993,
+     "max_views": 6466717,
+     "recent_100k_hits": 0,
+     "on_topic_results": 2,
+     "top": [
+      {
+       "title": "How It's Made: McDonald's Fries, Chicken Nuggets, Coca Cola, Pepperoni",
+       "views": 3141022,
+       "age_y": 5.0
+      },
+      {
+       "title": "How It's Made: KFC’s Fried Chicken, McDonald's Big Mac, Domino's Pepperoni Pizza",
+       "views": 6466717,
+       "age_y": 5.0
+      },
+      {
+       "title": "How Fast Food Favorites Are Made 🍔🍟 | Unwrapped (Throwback)",
+       "views": 665423,
+       "age_y": 5.0
+      }
+     ]
     }
    }
   ]
@@ -113,20 +175,41 @@
   "date": "2026-12-20",
   "shorts": [
    {
-    "q": "what if the sun turned into a black hole",
+    "q": "why is the sky red",
     "sources": [
      "yt_autocomplete"
     ],
-    "ac_hits": 6,
+    "ac_hits": 10,
     "ac_best_rank": 0,
-    "field": "astronomy",
-    "format": "what_if",
+    "field": "general",
+    "format": "why",
     "kid_fit": 1.3,
-    "demand": 7.0,
-    "competition": 0.0,
-    "score": 8.95,
+    "demand": 8.62,
+    "competition": 2.4,
+    "score": 8.17,
     "comp": {
-     "ok": false
+     "ok": true,
+     "median_views": 41831,
+     "max_views": 748359,
+     "recent_100k_hits": 0,
+     "on_topic_results": 4,
+     "top": [
+      {
+       "title": "Why are sunsets red? | #aumsum #kids #science #education #children",
+       "views": 562715,
+       "age_y": 5.0
+      },
+      {
+       "title": "Why Is The Sunset Red?",
+       "views": 201027,
+       "age_y": 5.0
+      },
+      {
+       "title": "If You See a Red Sky, Don't Ignore This Warning Sign",
+       "views": 46768,
+       "age_y": 5.0
+      }
+     ]
     }
    }
   ]
@@ -135,20 +218,74 @@
   "date": "2026-12-21",
   "shorts": [
    {
-    "q": "why do cats hate water",
+    "q": "what if the sun farts",
     "sources": [
      "yt_autocomplete"
     ],
-    "ac_hits": 3,
+    "ac_hits": 1,
     "ac_best_rank": 0,
+    "field": "astronomy",
+    "format": "what_if",
+    "kid_fit": 2.1,
+    "demand": 4.83,
+    "competition": 0.6,
+    "score": 7.38,
+    "comp": {
+     "ok": true,
+     "median_views": 6724,
+     "max_views": 6724,
+     "recent_100k_hits": 0,
+     "on_topic_results": 1,
+     "top": [
+      {
+       "title": "Uranus Farts",
+       "views": 6724,
+       "age_y": 5.0
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "shorts": [
+   {
+    "q": "why is the sky smoky",
+    "sources": [
+     "yt_autocomplete"
+    ],
+    "ac_hits": 5,
+    "ac_best_rank": 2,
     "field": "general",
     "format": "why",
-    "kid_fit": 2.1,
-    "demand": 6.0,
-    "competition": 0.0,
-    "score": 9.15,
+    "kid_fit": 1.3,
+    "demand": 7.84,
+    "competition": 1.8,
+    "score": 7.99,
     "comp": {
-     "ok": false
+     "ok": true,
+     "median_views": 43919,
+     "max_views": 329464,
+     "recent_100k_hits": 0,
+     "on_topic_results": 3,
+     "top": [
+      {
+       "title": "Why Is the Sky Smoky? 🌫️ | Wildfires, Smoke, PM2.5 & Air Quality for Kids | STEM Science Song",
+       "views": 138,
+       "age_y": 5.0
+      },
+      {
+       "title": "Air Quality Concerns Grow Over Canadian Wildfire Smoke in US",
+       "views": 50106,
+       "age_y": 5.0
+      },
+      {
+       "title": "Smoke In the Sky",
+       "views": 329464,
+       "age_y": 5.0
+      }
+     ]
     }
    }
   ]
