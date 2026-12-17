@@ -1,22 +1,22 @@
 # Shorts schedule (draft — needs approval before production)
 
-## 2026-12-17
-- **why isn't the ocean explored** — earth_science / why — score 10.33 (demand 9.88, competition 1.5; yt_autocomplete)
-
 ## 2026-12-18
-- **how big is the fire in canada** — chemistry / explain — score 9.23 (demand 6.08, competition 0.0; yt_autocomplete)
+- **why isn't the ocean explored** — earth_science / why — score 9.73 (demand 9.88, competition 2.1; yt_autocomplete)
 
 ## 2026-12-19
-- **why is the sky smoky** — general / why — score 8.71 (demand 7.96, competition 1.2; yt_autocomplete)
+- **how big is the fire in canada** — chemistry / explain — score 9.4 (demand 6.25, competition 0.0; yt_autocomplete)
 
 ## 2026-12-20
-- **what if the sun farts** — astronomy / what_if — score 7.38 (demand 4.83, competition 0.6; yt_autocomplete)
+- **why does ice expand** — thermodynamics / why — score 8.12 (demand 8.87, competition 2.7; yt_autocomplete)
 
 ## 2026-12-21
-- **why does ice expand** — thermodynamics / why — score 7.72 (demand 7.87, competition 2.1; yt_autocomplete)
+- **how fast food is made** — mechanics / number — score 7.45 (demand 7.0, competition 2.7; yt_autocomplete)
 
 ## 2026-12-22
-- **how do animals fart** — biology / explain — score 7.15 (demand 4.0, competition 0.0; yt_autocomplete)
+- **why do birds molt** — general / why — score 7.91 (demand 7.76, competition 1.8; yt_autocomplete)
 
 ## 2026-12-23
-- **why does ice help swelling** — thermodynamics / why — score 6.98 (demand 7.73, competition 2.7; yt_autocomplete)
+- **what if the sun and moon switched places** — astronomy / what_if — score 7.15 (demand 4.0, competition 0.0; yt_autocomplete)
+
+## 2026-12-24
+- **why is the sky smoky** — general / why — score 7.56 (demand 7.41, competition 1.8; yt_autocomplete)
