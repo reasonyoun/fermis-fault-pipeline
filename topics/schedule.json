@@ -1,40 +1,40 @@
 [
  {
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "shorts": [
    {
     "q": "why isn't the ocean explored",
     "sources": [
      "yt_autocomplete"
     ],
-    "ac_hits": 12,
+    "ac_hits": 13,
     "ac_best_rank": 0,
     "field": "earth_science",
     "format": "why",
     "kid_fit": 1.3,
-    "demand": 9.76,
-    "competition": 1.5,
-    "score": 10.21,
+    "demand": 9.79,
+    "competition": 2.1,
+    "score": 9.64,
     "comp": {
      "ok": true,
-     "median_views": 572172,
-     "max_views": 3967984,
+     "median_views": 611766,
+     "max_views": 4001626,
      "recent_100k_hits": 0,
-     "on_topic_results": 0,
+     "on_topic_results": 1,
      "top": [
       {
        "title": "The Real Reason Why We Don't Explore The Oceans | Unveiled",
-       "views": 807257,
+       "views": 807283,
        "age_y": 5.0
       },
       {
        "title": "Why We Can't Truly Explore the Antarctic Ocean",
-       "views": 1314583,
+       "views": 1316309,
        "age_y": 5.0
       },
       {
        "title": "Why NASA Stopped Exploring The Ocean",
-       "views": 11567,
+       "views": 11653,
        "age_y": 5.0
       }
      ]
@@ -43,7 +43,7 @@
   ]
  },
  {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "shorts": [
    {
     "q": "how big is the fire in canada",
@@ -60,67 +60,24 @@
     "score": 9.23,
     "comp": {
      "ok": true,
-     "median_views": 118963,
-     "max_views": 882031,
+     "median_views": 118984,
+     "max_views": 882087,
      "recent_100k_hits": 0,
      "on_topic_results": 0,
      "top": [
       {
        "title": "What is causing all the wildfires in Canada?",
-       "views": 168537,
+       "views": 168553,
        "age_y": 5.0
       },
       {
        "title": "Wildfire turns the sky red in Canada",
-       "views": 184410,
+       "views": 184434,
        "age_y": 5.0
       },
       {
-       "title": "Canadian Wildfires Out Of Control",
-       "views": 69390,
-       "age_y": 5.0
-      }
-     ]
-    }
-   }
-  ]
- },
- {
-  "date": "2026-12-21",
-  "shorts": [
-   {
-    "q": "why is the sky smoky",
-    "sources": [
-     "yt_autocomplete"
-    ],
-    "ac_hits": 5,
-    "ac_best_rank": 0,
-    "field": "general",
-    "format": "why",
-    "kid_fit": 1.3,
-    "demand": 8.64,
-    "competition": 1.2,
-    "score": 9.39,
-    "comp": {
-     "ok": true,
-     "median_views": 43937,
-     "max_views": 361069,
-     "recent_100k_hits": 0,
-     "on_topic_results": 2,
-     "top": [
-      {
-       "title": "Why Is the Sky Smoky? 🌫️ | Wildfires, Smoke, PM2.5 & Air Quality for Kids | STEM Science Song",
-       "views": 139,
-       "age_y": 5.0
-      },
-      {
-       "title": "Air Quality Concerns Grow Over Canadian Wildfire Smoke in US",
-       "views": 50135,
-       "age_y": 5.0
-      },
-      {
-       "title": "Smoke In the Sky",
-       "views": 361069,
+       "title": "Dramatic video: Man drives through flames and smoke in Canada wildfires",
+       "views": 58604,
        "age_y": 5.0
       }
      ]
@@ -132,38 +89,38 @@
   "date": "2026-12-22",
   "shorts": [
    {
-    "q": "how hot and cold water faucet works",
+    "q": "why does ice expand",
     "sources": [
      "yt_autocomplete"
     ],
-    "ac_hits": 1,
-    "ac_best_rank": 0,
+    "ac_hits": 4,
+    "ac_best_rank": 1,
     "field": "thermodynamics",
-    "format": "number",
-    "kid_fit": 2.5,
-    "demand": 6.47,
-    "competition": 2.7,
-    "score": 7.52,
+    "format": "why",
+    "kid_fit": 1.3,
+    "demand": 8.87,
+    "competition": 2.1,
+    "score": 8.72,
     "comp": {
      "ok": true,
-     "median_views": 297715,
-     "max_views": 6850722,
+     "median_views": 184828,
+     "max_views": 2519822,
      "recent_100k_hits": 0,
-     "on_topic_results": 2,
+     "on_topic_results": 1,
      "top": [
       {
-       "title": "How a Thermostatic Mixing Valve Works (And Why You Need One)",
-       "views": 85296,
+       "title": "Freezing water expands. What if you don't let it?",
+       "views": 2519822,
        "age_y": 5.0
       },
       {
-       "title": "How does the faucet switch between hot and cold water",
-       "views": 2337,
+       "title": "Why does water expand when it freezes? - Naked Science Scrapbook",
+       "views": 249749,
        "age_y": 5.0
       },
       {
-       "title": "Fix shower faucet that is only hot or cold. Valve cartridge replacement.",
-       "views": 1347845,
+       "title": "Why does ice float in water? - George Zaidan and Charles Morton",
+       "views": 2058598,
        "age_y": 5.0
       }
      ]
@@ -173,82 +130,6 @@
  },
  {
   "date": "2026-12-23",
-  "shorts": [
-   {
-    "q": "what if the sun farts",
-    "sources": [
-     "yt_autocomplete"
-    ],
-    "ac_hits": 1,
-    "ac_best_rank": 0,
-    "field": "astronomy",
-    "format": "what_if",
-    "kid_fit": 2.1,
-    "demand": 4.83,
-    "competition": 0.6,
-    "score": 7.38,
-    "comp": {
-     "ok": true,
-     "median_views": 6753,
-     "max_views": 6753,
-     "recent_100k_hits": 0,
-     "on_topic_results": 1,
-     "top": [
-      {
-       "title": "Uranus Farts",
-       "views": 6753,
-       "age_y": 5.0
-      }
-     ]
-    }
-   }
-  ]
- },
- {
-  "date": "2026-12-24",
-  "shorts": [
-   {
-    "q": "why does ice help swelling",
-    "sources": [
-     "yt_autocomplete"
-    ],
-    "ac_hits": 3,
-    "ac_best_rank": 0,
-    "field": "thermodynamics",
-    "format": "why",
-    "kid_fit": 1.3,
-    "demand": 7.63,
-    "competition": 1.2,
-    "score": 8.38,
-    "comp": {
-     "ok": true,
-     "median_views": 42423,
-     "max_views": 542983,
-     "recent_100k_hits": 0,
-     "on_topic_results": 2,
-     "top": [
-      {
-       "title": "How Does Icing an Injury Help?",
-       "views": 542983,
-       "age_y": 5.0
-      },
-      {
-       "title": "Does Ice Help Inflammation?",
-       "views": 332,
-       "age_y": 5.0
-      },
-      {
-       "title": "Does ice really reduce swelling and speed up healing?",
-       "views": 209,
-       "age_y": 5.0
-      }
-     ]
-    }
-   }
-  ]
- },
- {
-  "date": "2026-12-25",
   "shorts": [
    {
     "q": "how fast food is made",
@@ -265,24 +146,148 @@
     "score": 7.45,
     "comp": {
      "ok": true,
-     "median_views": 1439704,
-     "max_views": 6467690,
+     "median_views": 1440053,
+     "max_views": 6468039,
      "recent_100k_hits": 0,
      "on_topic_results": 2,
      "top": [
       {
        "title": "How It's Made: McDonald's Fries, Chicken Nuggets, Coca Cola, Pepperoni",
-       "views": 3146192,
-       "age_y": 5.0
-      },
-      {
-       "title": "How It's Made: KFC’s Fried Chicken, McDonald's Big Mac, Domino's Pepperoni Pizza",
-       "views": 6467690,
+       "views": 3147754,
        "age_y": 5.0
       },
       {
        "title": "How Fast Food Favorites Are Made 🍔🍟 | Unwrapped (Throwback)",
-       "views": 670410,
+       "views": 671653,
+       "age_y": 5.0
+      },
+      {
+       "title": "How It's Made: KFC’s Fried Chicken, McDonald's Big Mac, Domino's Pepperoni Pizza",
+       "views": 6468039,
+       "age_y": 5.0
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "shorts": [
+   {
+    "q": "why is the sky smoky",
+    "sources": [
+     "yt_autocomplete"
+    ],
+    "ac_hits": 5,
+    "ac_best_rank": 2,
+    "field": "general",
+    "format": "why",
+    "kid_fit": 1.3,
+    "demand": 7.81,
+    "competition": 1.2,
+    "score": 8.56,
+    "comp": {
+     "ok": true,
+     "median_views": 40506,
+     "max_views": 371124,
+     "recent_100k_hits": 0,
+     "on_topic_results": 2,
+     "top": [
+      {
+       "title": "Why Is the Sky Smoky? 🌫️ | Wildfires, Smoke, PM2.5 & Air Quality for Kids | STEM Science Song",
+       "views": 139,
+       "age_y": 5.0
+      },
+      {
+       "title": "Air Quality Concerns Grow Over Canadian Wildfire Smoke in US",
+       "views": 50145,
+       "age_y": 5.0
+      },
+      {
+       "title": "Smoke In the Sky",
+       "views": 371124,
+       "age_y": 5.0
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "date": "2026-12-25",
+  "shorts": [
+   {
+    "q": "what happens if you eat poop",
+    "sources": [
+     "yt_autocomplete"
+    ],
+    "ac_hits": 1,
+    "ac_best_rank": 0,
+    "field": "biology",
+    "format": "what_if",
+    "kid_fit": 2.1,
+    "demand": 7.0,
+    "competition": 2.7,
+    "score": 7.45,
+    "comp": {
+     "ok": true,
+     "median_views": 1864664,
+     "max_views": 3589496,
+     "recent_100k_hits": 0,
+     "on_topic_results": 2,
+     "top": [
+      {
+       "title": "Why Do People Eat Human Poop?",
+       "views": 139832,
+       "age_y": 5.0
+      },
+      {
+       "title": "Why Do Some Animals Eat Poop?",
+       "views": 3589496,
+       "age_y": 5.0
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "date": "2026-12-26",
+  "shorts": [
+   {
+    "q": "why does ice help swelling",
+    "sources": [
+     "yt_autocomplete"
+    ],
+    "ac_hits": 3,
+    "ac_best_rank": 0,
+    "field": "thermodynamics",
+    "format": "why",
+    "kid_fit": 1.3,
+    "demand": 7.63,
+    "competition": 1.2,
+    "score": 8.38,
+    "comp": {
+     "ok": true,
+     "median_views": 42438,
+     "max_views": 543036,
+     "recent_100k_hits": 0,
+     "on_topic_results": 2,
+     "top": [
+      {
+       "title": "How Does Icing an Injury Help?",
+       "views": 543036,
+       "age_y": 5.0
+      },
+      {
+       "title": "Does Ice Help Inflammation?",
+       "views": 333,
+       "age_y": 5.0
+      },
+      {
+       "title": "Does ice really reduce swelling and speed up healing?",
+       "views": 209,
        "age_y": 5.0
       }
      ]
