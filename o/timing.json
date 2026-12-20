@@ -1,0 +1,88 @@
+{
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Twenty-three degrees is the only reason winter exists.",
+   "dur": 3.76,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "mia1",
+   "say": "This week has the shortest day of the year! But Grandma in Brazil is at the beach.",
+   "dur": 5.560583,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "leo1",
+   "say": "Easy. Earth is tilted. Flashlight test!",
+   "dur": 4.419417,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "try1",
+   "say": "Straight on, the light makes one small bright square.",
+   "dur": 3.42,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "try2",
+   "say": "Tilt the card, and the same light spreads over twice the squares. Half as bright!",
+   "dur": 5.16,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "twist1",
+   "say": "That's winter. A low December sun gives half the light of June.",
+   "dur": 4.62,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "twist2",
+   "say": "And Grandma's half of Earth leans toward the sun, so her December is summer!",
+   "dur": 5.14,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "calc1",
+   "say": "Take the tilt away, and every day is the same. Twelve hours, sun halfway up.",
+   "dur": 5.54,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "calc2",
+   "say": "No winter. No summer. No snow days.",
+   "dur": 3.9,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "real",
+   "say": "Tilt too far, like Uranus, and a pole gets forty-two years of daylight.",
+   "dur": 4.48,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "end1",
+   "say": "Twenty-three degrees is just right. Grandma, send beach photos!",
+   "dur": 5.204958,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "end2",
+   "say": "I'm keeping winter. Hot chocolate needs it.",
+   "dur": 3.795458,
+   "pad": 0.9,
+   "lead": 0.0
+  }
+ ]
+}
