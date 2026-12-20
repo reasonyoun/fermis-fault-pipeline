@@ -1,0 +1,36 @@
+id: s006-no-tilt
+format: short
+field: earth science + light geometry (seasons)
+form: "flashlight-and-grid-card test, then a December-vs-June globe (Mia's Brazil grandma has summer), then a no-tilt 'every day the same' calendar, then a too-tilted Uranus twist"
+title: "What If Earth Had NO Tilt? Winter Would Vanish ❄️"
+core_message: "Slanted winter light spreads over twice the ground, so Earth's 23-degree tilt is what makes winter."
+scenario: Mia notes this week has the shortest day of the year while her Brazil grandma is at the beach. Leo proves why with a flashlight on a grid card; then they imagine Earth with no tilt (every day the same) and one that tilts too far (Uranus).
+everyday_comparisons:
+  - a flashlight beam on a grid card (straight = 1 square lit, tilted = 2x the squares, half as bright)
+  - noon sun in December about half as strong as in June at 40 degrees north
+  - Grandma in Brazil having beach weather in December
+description: |
+  Winter is a 23-degree lean, not distance. Leo's flashlight spreads over twice the squares when tilted, so December noon sun is half as strong as June. Mia's Brazil grandma is leaning toward the sun, so her December is beach season. No tilt means no seasons. Too much tilt, like Uranus, means 42 years of daylight.
+sources:
+  - {title: "NASA Space Place, What causes the seasons? (tilt of Earth's axis, about 23.5 degrees)", url: "https://spaceplace.nasa.gov/seasons/en/"}
+  - {title: "NASA Science, Uranus facts (axis tilted about 98 degrees, poles get about 42 years of sunlight then 42 of darkness)", url: "https://science.nasa.gov/uranus/facts/"}
+  - {title: "NASA Science, Earth facts (axial tilt 23.44 degrees)", url: "https://science.nasa.gov/earth/facts/"}
+  - {title: "NOAA GML Solar Calculator (solar elevation at noon by latitude and date)", url: "https://gml.noaa.gov/grad/solcalc/"}
+facts:
+  - {claim: "Own model at 40 N: noon sun is 73.4 deg high in June, 50 deg with no tilt, 26.6 deg in December; ground light per area (sine of elevation) is 0.96 vs 0.45, a ratio of 2.14", check: "own arithmetic", source: "s006-no-tilt sim/tilt.py"}
+  - {claim: "A beam hitting a surface at 30 degrees spreads over exactly 2x the area (1/sin 30)", check: "own arithmetic", source: "sim/RESULTS.txt"}
+  - {claim: "Day length at 40 N: 14.8 h June, 9.2 h December, 12.0 h with no tilt", check: "own arithmetic", source: "sim/RESULTS.txt"}
+  - {claim: "Uranus axial tilt about 98 degrees, orbit about 84 years, so each pole gets about 42 years of sunlight", source: "NASA Uranus facts (not re-opened in this session; verify before upload)"}
+beats:
+  - {id: hook, say: "Twenty-three degrees is the only reason winter exists.", pad: 0.4, surprise: true}
+  - {id: mia1, say: "This week has the shortest day of the year! But Grandma in Brazil is at the beach.", voice: mia, pad: 0.3}
+  - {id: leo1, say: "Easy. Earth is tilted. Flashlight test!", voice: leo, pad: 0.3}
+  - {id: try1, say: "Straight on, the light makes one small bright square.", pad: 0.3}
+  - {id: try2, say: "Tilt the card, and the same light spreads over twice the squares. Half as bright!", pad: 0.4}
+  - {id: twist1, say: "That's winter. A low December sun gives half the light of June.", pad: 0.3, surprise: true}
+  - {id: twist2, say: "And Grandma's half of Earth leans toward the sun, so her December is summer!", pad: 0.3}
+  - {id: calc1, say: "Take the tilt away, and every day is the same. Twelve hours, sun halfway up.", pad: 0.3}
+  - {id: calc2, say: "No winter. No summer. No snow days.", pad: 0.3}
+  - {id: real, say: "Tilt too far, like Uranus, and a pole gets forty-two years of daylight.", pad: 0.4, surprise: true}
+  - {id: end1, say: "Twenty-three degrees is just right. Grandma, send beach photos!", voice: mia, pad: 0.3}
+  - {id: end2, say: "I'm keeping winter. Hot chocolate needs it.", voice: leo, pad: 0.9}

@@ -1,0 +1,10 @@
+June solstice      noon sun 73.4 deg above horizon, sunlight per ground area = sin = 0.959
+equinox / no tilt  noon sun 50.0 deg above horizon, sunlight per ground area = sin = 0.766
+December solstice  noon sun 26.6 deg above horizon, sunlight per ground area = sin = 0.447
+June/Dec noon ground-light ratio: 2.14
+beam at 90 deg -> spot 1.00x bigger
+beam at 60 deg -> spot 1.15x bigger
+beam at 30 deg -> spot 2.00x bigger
+day length June: 14.8 h
+day length Dec: 9.2 h
+day length no tilt: 12.0 h
