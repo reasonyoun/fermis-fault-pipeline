@@ -143,9 +143,9 @@ def flash(c, t, X):
     kid(c, 300, 1730, 1.15, "leo", "big", arm_l=(20, 0), arm_r=(100, 1), look=(.3, -.3))
     # card tilt hint: little angle label
     if k > .1:
-        label(c, "tilted", 860, 1560, 52, a=int(255 * eout(k)))
+        label(c, "tilted", 840, 1380, 52, a=int(255 * eout(k)))
     else:
-        label(c, "straight on", 860, 1560, 52)
+        label(c, "straight on", 840, 1380, 52)
 
 
 # ---------------------------------------------------------------- 4 December sun vs Brazil
@@ -173,7 +173,7 @@ def seasons(c, t, X):
         c.drawLine(-50, 40, 50, 40, P("#F2D58A", "stroke", 14))
     label(c, "Dec: low sun", 380, 380, 60, a=int(255 * u1))
     text(c, "½ light", 380, 520, 130, "#FFE08A", shadow=8, a=int(255 * u1))
-    label(c, "Brazil: leaning IN = summer", X.W / 2, 1560, 56, a=int(255 * u2))
+    label(c, "Brazil: leaning IN = summer", X.W / 2, 1400, 56, a=int(255 * u2))
 
 
 # ---------------------------------------------------------------- 5 no tilt: twelve identical days
@@ -182,8 +182,8 @@ def notilt(c, t, X):
     space_bg(c, X, "#1B2A5C", "#3B5AA0")
     c1, c2 = X.b["calc1"], X.b["calc2"]
     e1 = eout(prog(t, c1[0], c1[0] + .8))
-    globe(c, X.W / 2, 540, 190, 0.0)
-    text(c, "no tilt", X.W / 2, 250, 90, "#FFE08A", shadow=6)
+    globe(c, 300, 540, 190, 0.0)
+    text(c, "no tilt", 300, 250, 90, "#FFE08A", shadow=6)
     names = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"]
     for i, nm in enumerate(names):
         cx = 165 + (i % 4) * 250; cy = 1060 + (i // 4) * 210
@@ -200,7 +200,7 @@ def notilt(c, t, X):
     if t > c2[0]:
         for k, s_ in enumerate(("no winter", "no summer", "no snow days")):
             u = eback(prog(t, c2[0] + k * .45, c2[0] + k * .45 + .4), 2)
-            label(c, s_, X.W / 2, 1620 + k * 100, 60, a=int(255 * min(1, u * 2)), color="#FFE08A" if k == 2 else "#FFF6E0")
+            label(c, s_, 790, 440 + k * 110, 60, a=int(255 * min(1, u * 2)), color="#FFE08A" if k == 2 else "#FFF6E0")
 
 
 # ---------------------------------------------------------------- 6 Uranus on its side
@@ -217,7 +217,7 @@ def uranus(c, t, X):
     e = eback(prog(t, 0.6, 1.4), 2.0)
     text(c, "42", X.W / 2, 330, int(300 * (.6 + .4 * e)), "#FFE08A", shadow=8)
     text(c, "YEARS OF DAYLIGHT", X.W / 2, 430, 72, "#FFFFFF", shadow=6)
-    label(c, "Uranus: tilted 98°", X.W / 2, 1560, 58, a=int(255 * eout(prog(t, 1.2, 1.8))))
+    label(c, "Uranus: tilted 98°", X.W / 2, 1400, 58, a=int(255 * eout(prog(t, 1.2, 1.8))))
 
 
 # ---------------------------------------------------------------- 7 ending: beach photos + hot chocolate
