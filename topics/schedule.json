@@ -1,48 +1,5 @@
 [
  {
-  "date": "2026-12-20",
-  "shorts": [
-   {
-    "q": "why isn't the ocean explored",
-    "sources": [
-     "yt_autocomplete"
-    ],
-    "ac_hits": 13,
-    "ac_best_rank": 0,
-    "field": "earth_science",
-    "format": "why",
-    "kid_fit": 1.3,
-    "demand": 9.79,
-    "competition": 2.1,
-    "score": 9.64,
-    "comp": {
-     "ok": true,
-     "median_views": 611766,
-     "max_views": 4001626,
-     "recent_100k_hits": 0,
-     "on_topic_results": 1,
-     "top": [
-      {
-       "title": "The Real Reason Why We Don't Explore The Oceans | Unveiled",
-       "views": 807283,
-       "age_y": 5.0
-      },
-      {
-       "title": "Why We Can't Truly Explore the Antarctic Ocean",
-       "views": 1316309,
-       "age_y": 5.0
-      },
-      {
-       "title": "Why NASA Stopped Exploring The Ocean",
-       "views": 11653,
-       "age_y": 5.0
-      }
-     ]
-    }
-   }
-  ]
- },
- {
   "date": "2026-12-21",
   "shorts": [
    {
@@ -55,29 +12,29 @@
     "field": "chemistry",
     "format": "explain",
     "kid_fit": 2.1,
-    "demand": 6.08,
+    "demand": 6.25,
     "competition": 0.0,
-    "score": 9.23,
+    "score": 9.4,
     "comp": {
      "ok": true,
-     "median_views": 118984,
-     "max_views": 882087,
+     "median_views": 176522,
+     "max_views": 882124,
      "recent_100k_hits": 0,
      "on_topic_results": 0,
      "top": [
       {
+       "title": "Canada On Fire: Fighting the Largest Canadian Wildfire in Recorded History | Foreign Correspondent",
+       "views": 882124,
+       "age_y": 5.0
+      },
+      {
        "title": "What is causing all the wildfires in Canada?",
-       "views": 168553,
+       "views": 168563,
        "age_y": 5.0
       },
       {
        "title": "Wildfire turns the sky red in Canada",
-       "views": 184434,
-       "age_y": 5.0
-      },
-      {
-       "title": "Dramatic video: Man drives through flames and smoke in Canada wildfires",
-       "views": 58604,
+       "views": 184482,
        "age_y": 5.0
       }
      ]
@@ -89,38 +46,38 @@
   "date": "2026-12-22",
   "shorts": [
    {
-    "q": "why does ice expand",
+    "q": "why is the sky smoky",
     "sources": [
      "yt_autocomplete"
     ],
     "ac_hits": 4,
-    "ac_best_rank": 1,
-    "field": "thermodynamics",
+    "ac_best_rank": 2,
+    "field": "general",
     "format": "why",
     "kid_fit": 1.3,
-    "demand": 8.87,
-    "competition": 2.1,
-    "score": 8.72,
+    "demand": 7.98,
+    "competition": 0.6,
+    "score": 9.33,
     "comp": {
      "ok": true,
-     "median_views": 184828,
-     "max_views": 2519822,
+     "median_views": 60835,
+     "max_views": 381723,
      "recent_100k_hits": 0,
      "on_topic_results": 1,
      "top": [
       {
-       "title": "Freezing water expands. What if you don't let it?",
-       "views": 2519822,
+       "title": "Air Quality Concerns Grow Over Canadian Wildfire Smoke in US",
+       "views": 50154,
        "age_y": 5.0
       },
       {
-       "title": "Why does water expand when it freezes? - Naked Science Scrapbook",
-       "views": 249749,
+       "title": "Why Is the Sky Smoky? 🌫️ | Wildfires, Smoke, PM2.5 & Air Quality for Kids | STEM Science Song",
+       "views": 139,
        "age_y": 5.0
       },
       {
-       "title": "Why does ice float in water? - George Zaidan and Charles Morton",
-       "views": 2058598,
+       "title": "Why the wildfire smoke is DANGEROUS for everyone | Doctor explains",
+       "views": 37740,
        "age_y": 5.0
       }
      ]
@@ -130,6 +87,92 @@
  },
  {
   "date": "2026-12-23",
+  "shorts": [
+   {
+    "q": "how much energy does ai use",
+    "sources": [
+     "yt_autocomplete"
+    ],
+    "ac_hits": 4,
+    "ac_best_rank": 0,
+    "field": "energy",
+    "format": "number",
+    "kid_fit": 0.5,
+    "demand": 9.46,
+    "competition": 2.7,
+    "score": 7.51,
+    "comp": {
+     "ok": true,
+     "median_views": 287528,
+     "max_views": 6310330,
+     "recent_100k_hits": 0,
+     "on_topic_results": 2,
+     "top": [
+      {
+       "title": "How much electricity does AI actually use?",
+       "views": 56871,
+       "age_y": 5.0
+      },
+      {
+       "title": "How much energy do AI searches really use? - The Climate Question podcast, BBC World Service",
+       "views": 297017,
+       "age_y": 5.0
+      },
+      {
+       "title": "Why are AI data centers using so much electricity? - Sajan Saini",
+       "views": 677797,
+       "age_y": 5.0
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "shorts": [
+   {
+    "q": "why isn't the ocean explored",
+    "sources": [
+     "yt_autocomplete"
+    ],
+    "ac_hits": 12,
+    "ac_best_rank": 0,
+    "field": "earth_science",
+    "format": "why",
+    "kid_fit": 1.3,
+    "demand": 9.94,
+    "competition": 3.0,
+    "score": 8.89,
+    "comp": {
+     "ok": true,
+     "median_views": 880987,
+     "max_views": 25889029,
+     "recent_100k_hits": 0,
+     "on_topic_results": 0,
+     "top": [
+      {
+       "title": "The Real Reason Why We Don't Explore The Oceans | Unveiled",
+       "views": 807305,
+       "age_y": 5.0
+      },
+      {
+       "title": "Why We Can't Truly Explore the Antarctic Ocean",
+       "views": 1318260,
+       "age_y": 5.0
+      },
+      {
+       "title": "Why NASA Stopped Exploring The Ocean",
+       "views": 11757,
+       "age_y": 5.0
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "date": "2026-12-25",
   "shorts": [
    {
     "q": "how fast food is made",
@@ -146,105 +189,24 @@
     "score": 7.45,
     "comp": {
      "ok": true,
-     "median_views": 1440053,
-     "max_views": 6468039,
+     "median_views": 1074236,
+     "max_views": 6468370,
      "recent_100k_hits": 0,
      "on_topic_results": 2,
      "top": [
       {
        "title": "How It's Made: McDonald's Fries, Chicken Nuggets, Coca Cola, Pepperoni",
-       "views": 3147754,
+       "views": 3149755,
        "age_y": 5.0
       },
       {
-       "title": "How Fast Food Favorites Are Made 🍔🍟 | Unwrapped (Throwback)",
-       "views": 671653,
+       "title": "HOW IT'S MADE: Mac Donald's Food",
+       "views": 1295674,
        "age_y": 5.0
       },
       {
        "title": "How It's Made: KFC’s Fried Chicken, McDonald's Big Mac, Domino's Pepperoni Pizza",
-       "views": 6468039,
-       "age_y": 5.0
-      }
-     ]
-    }
-   }
-  ]
- },
- {
-  "date": "2026-12-24",
-  "shorts": [
-   {
-    "q": "why is the sky smoky",
-    "sources": [
-     "yt_autocomplete"
-    ],
-    "ac_hits": 5,
-    "ac_best_rank": 2,
-    "field": "general",
-    "format": "why",
-    "kid_fit": 1.3,
-    "demand": 7.81,
-    "competition": 1.2,
-    "score": 8.56,
-    "comp": {
-     "ok": true,
-     "median_views": 40506,
-     "max_views": 371124,
-     "recent_100k_hits": 0,
-     "on_topic_results": 2,
-     "top": [
-      {
-       "title": "Why Is the Sky Smoky? 🌫️ | Wildfires, Smoke, PM2.5 & Air Quality for Kids | STEM Science Song",
-       "views": 139,
-       "age_y": 5.0
-      },
-      {
-       "title": "Air Quality Concerns Grow Over Canadian Wildfire Smoke in US",
-       "views": 50145,
-       "age_y": 5.0
-      },
-      {
-       "title": "Smoke In the Sky",
-       "views": 371124,
-       "age_y": 5.0
-      }
-     ]
-    }
-   }
-  ]
- },
- {
-  "date": "2026-12-25",
-  "shorts": [
-   {
-    "q": "what happens if you eat poop",
-    "sources": [
-     "yt_autocomplete"
-    ],
-    "ac_hits": 1,
-    "ac_best_rank": 0,
-    "field": "biology",
-    "format": "what_if",
-    "kid_fit": 2.1,
-    "demand": 7.0,
-    "competition": 2.7,
-    "score": 7.45,
-    "comp": {
-     "ok": true,
-     "median_views": 1864664,
-     "max_views": 3589496,
-     "recent_100k_hits": 0,
-     "on_topic_results": 2,
-     "top": [
-      {
-       "title": "Why Do People Eat Human Poop?",
-       "views": 139832,
-       "age_y": 5.0
-      },
-      {
-       "title": "Why Do Some Animals Eat Poop?",
-       "views": 3589496,
+       "views": 6468370,
        "age_y": 5.0
       }
      ]
@@ -265,33 +227,52 @@
     "field": "thermodynamics",
     "format": "why",
     "kid_fit": 1.3,
-    "demand": 7.63,
+    "demand": 7.56,
     "competition": 1.2,
-    "score": 8.38,
+    "score": 8.31,
     "comp": {
      "ok": true,
-     "median_views": 42438,
-     "max_views": 543036,
+     "median_views": 36713,
+     "max_views": 543084,
      "recent_100k_hits": 0,
      "on_topic_results": 2,
      "top": [
       {
        "title": "How Does Icing an Injury Help?",
-       "views": 543036,
-       "age_y": 5.0
-      },
-      {
-       "title": "Does Ice Help Inflammation?",
-       "views": 333,
+       "views": 543084,
        "age_y": 5.0
       },
       {
        "title": "Does ice really reduce swelling and speed up healing?",
        "views": 209,
        "age_y": 5.0
+      },
+      {
+       "title": "Does ice reduce swelling or not?  Should you ice after an acute injury?",
+       "views": 15288,
+       "age_y": 5.0
       }
      ]
     }
+   }
+  ]
+ },
+ {
+  "date": "2026-12-27",
+  "shorts": [
+   {
+    "q": "is it possible to walk on water",
+    "sources": [
+     "yt_autocomplete"
+    ],
+    "ac_hits": 2,
+    "ac_best_rank": 0,
+    "field": "general",
+    "format": "explain",
+    "kid_fit": 1.3,
+    "demand": 5.0,
+    "competition": 0.0,
+    "score": 6.95
    }
   ]
  }
