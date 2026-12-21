@@ -1,83 +1,40 @@
 [
  {
-  "date": "2026-12-21",
-  "shorts": [
-   {
-    "q": "how big is the fire in canada",
-    "sources": [
-     "yt_autocomplete"
-    ],
-    "ac_hits": 1,
-    "ac_best_rank": 0,
-    "field": "chemistry",
-    "format": "explain",
-    "kid_fit": 2.1,
-    "demand": 6.25,
-    "competition": 0.0,
-    "score": 9.4,
-    "comp": {
-     "ok": true,
-     "median_views": 176522,
-     "max_views": 882124,
-     "recent_100k_hits": 0,
-     "on_topic_results": 0,
-     "top": [
-      {
-       "title": "Canada On Fire: Fighting the Largest Canadian Wildfire in Recorded History | Foreign Correspondent",
-       "views": 882124,
-       "age_y": 5.0
-      },
-      {
-       "title": "What is causing all the wildfires in Canada?",
-       "views": 168563,
-       "age_y": 5.0
-      },
-      {
-       "title": "Wildfire turns the sky red in Canada",
-       "views": 184482,
-       "age_y": 5.0
-      }
-     ]
-    }
-   }
-  ]
- },
- {
   "date": "2026-12-22",
   "shorts": [
    {
-    "q": "why is the sky smoky",
+    "q": "why isn't the ocean explored",
     "sources": [
      "yt_autocomplete"
     ],
-    "ac_hits": 4,
-    "ac_best_rank": 2,
-    "field": "general",
+    "ac_hits": 14,
+    "ac_best_rank": 0,
+    "field": "earth_science",
     "format": "why",
     "kid_fit": 1.3,
-    "demand": 7.98,
-    "competition": 0.6,
-    "score": 9.33,
+    "demand": 9.79,
+    "competition": 2.1,
+    "score": 9.64,
     "comp": {
      "ok": true,
-     "median_views": 60835,
-     "max_views": 381723,
+     "median_views": 611823,
+     "max_views": 4082762,
      "recent_100k_hits": 0,
      "on_topic_results": 1,
      "top": [
       {
-       "title": "Air Quality Concerns Grow Over Canadian Wildfire Smoke in US",
-       "views": 50154,
+       "title": "The Real Reason Why We Don't Explore The Oceans | Unveiled",
+       "views": 807333,
        "age_y": 5.0
       },
       {
-       "title": "Why Is the Sky Smoky? 🌫️ | Wildfires, Smoke, PM2.5 & Air Quality for Kids | STEM Science Song",
-       "views": 139,
+       "title": "Why We Can't Truly Explore The Deep Ocean",
+       "views": 82270,
        "age_y": 5.0
       },
       {
-       "title": "Why the wildfire smoke is DANGEROUS for everyone | Doctor explains",
-       "views": 37740,
+       "title": "Why the Ocean is Still Unexplored  | Unveiled",
+       "views": 1070074,
        "age_y": 5.0
       }
      ]
@@ -89,38 +46,38 @@
   "date": "2026-12-23",
   "shorts": [
    {
-    "q": "how much energy does ai use",
+    "q": "how big is the fire in canada",
     "sources": [
      "yt_autocomplete"
     ],
-    "ac_hits": 4,
+    "ac_hits": 1,
     "ac_best_rank": 0,
-    "field": "energy",
-    "format": "number",
-    "kid_fit": 0.5,
-    "demand": 9.46,
-    "competition": 2.7,
-    "score": 7.51,
+    "field": "chemistry",
+    "format": "explain",
+    "kid_fit": 2.1,
+    "demand": 5.83,
+    "competition": 0.0,
+    "score": 8.98,
     "comp": {
      "ok": true,
-     "median_views": 287528,
-     "max_views": 6310330,
+     "median_views": 68287,
+     "max_views": 882175,
      "recent_100k_hits": 0,
-     "on_topic_results": 2,
+     "on_topic_results": 0,
      "top": [
       {
-       "title": "How much electricity does AI actually use?",
-       "views": 56871,
+       "title": "Canadian Wildfires Out Of Control",
+       "views": 69458,
        "age_y": 5.0
       },
       {
-       "title": "How much energy do AI searches really use? - The Climate Question podcast, BBC World Service",
-       "views": 297017,
+       "title": "Dramatic video: Man drives through flames and smoke in Canada wildfires",
+       "views": 58661,
        "age_y": 5.0
       },
       {
-       "title": "Why are AI data centers using so much electricity? - Sajan Saini",
-       "views": 677797,
+       "title": "Wildfire turns the sky red in Canada",
+       "views": 184548,
        "age_y": 5.0
       }
      ]
@@ -132,38 +89,28 @@
   "date": "2026-12-24",
   "shorts": [
    {
-    "q": "why isn't the ocean explored",
+    "q": "what happens if you eat poop",
     "sources": [
      "yt_autocomplete"
     ],
-    "ac_hits": 12,
+    "ac_hits": 1,
     "ac_best_rank": 0,
-    "field": "earth_science",
-    "format": "why",
-    "kid_fit": 1.3,
-    "demand": 9.94,
-    "competition": 3.0,
-    "score": 8.89,
+    "field": "biology",
+    "format": "what_if",
+    "kid_fit": 2.1,
+    "demand": 6.15,
+    "competition": 0.6,
+    "score": 8.7,
     "comp": {
      "ok": true,
-     "median_views": 880987,
-     "max_views": 25889029,
+     "median_views": 140017,
+     "max_views": 140017,
      "recent_100k_hits": 0,
-     "on_topic_results": 0,
+     "on_topic_results": 1,
      "top": [
       {
-       "title": "The Real Reason Why We Don't Explore The Oceans | Unveiled",
-       "views": 807305,
-       "age_y": 5.0
-      },
-      {
-       "title": "Why We Can't Truly Explore the Antarctic Ocean",
-       "views": 1318260,
-       "age_y": 5.0
-      },
-      {
-       "title": "Why NASA Stopped Exploring The Ocean",
-       "views": 11757,
+       "title": "Why Do People Eat Human Poop?",
+       "views": 140017,
        "age_y": 5.0
       }
      ]
@@ -175,38 +122,38 @@
   "date": "2026-12-25",
   "shorts": [
    {
-    "q": "how fast food is made",
+    "q": "why does ice help swelling",
     "sources": [
      "yt_autocomplete"
     ],
-    "ac_hits": 1,
+    "ac_hits": 3,
     "ac_best_rank": 0,
-    "field": "mechanics",
-    "format": "number",
-    "kid_fit": 2.1,
-    "demand": 7.0,
-    "competition": 2.7,
-    "score": 7.45,
+    "field": "thermodynamics",
+    "format": "why",
+    "kid_fit": 1.3,
+    "demand": 7.63,
+    "competition": 1.2,
+    "score": 8.38,
     "comp": {
      "ok": true,
-     "median_views": 1074236,
-     "max_views": 6468370,
+     "median_views": 42478,
+     "max_views": 543147,
      "recent_100k_hits": 0,
      "on_topic_results": 2,
      "top": [
       {
-       "title": "How It's Made: McDonald's Fries, Chicken Nuggets, Coca Cola, Pepperoni",
-       "views": 3149755,
+       "title": "How Does Icing an Injury Help?",
+       "views": 543147,
        "age_y": 5.0
       },
       {
-       "title": "HOW IT'S MADE: Mac Donald's Food",
-       "views": 1295674,
+       "title": "Does Ice Help Inflammation?",
+       "views": 339,
        "age_y": 5.0
       },
       {
-       "title": "How It's Made: KFC’s Fried Chicken, McDonald's Big Mac, Domino's Pepperoni Pizza",
-       "views": 6468370,
+       "title": "Does ice really reduce swelling and speed up healing?",
+       "views": 209,
        "age_y": 5.0
       }
      ]
@@ -218,38 +165,57 @@
   "date": "2026-12-26",
   "shorts": [
    {
-    "q": "why does ice help swelling",
+    "q": "how big is the baby now",
     "sources": [
      "yt_autocomplete"
     ],
-    "ac_hits": 3,
+    "ac_hits": 2,
     "ac_best_rank": 0,
+    "field": "general",
+    "format": "explain",
+    "kid_fit": 1.3,
+    "demand": 5.0,
+    "competition": 0.0,
+    "score": 6.95
+   }
+  ]
+ },
+ {
+  "date": "2026-12-27",
+  "shorts": [
+   {
+    "q": "why does ice expand",
+    "sources": [
+     "yt_autocomplete"
+    ],
+    "ac_hits": 4,
+    "ac_best_rank": 1,
     "field": "thermodynamics",
     "format": "why",
     "kid_fit": 1.3,
-    "demand": 7.56,
-    "competition": 1.2,
-    "score": 8.31,
+    "demand": 8.47,
+    "competition": 2.7,
+    "score": 7.72,
     "comp": {
      "ok": true,
-     "median_views": 36713,
-     "max_views": 543084,
+     "median_views": 73469,
+     "max_views": 2520223,
      "recent_100k_hits": 0,
      "on_topic_results": 2,
      "top": [
       {
-       "title": "How Does Icing an Injury Help?",
-       "views": 543084,
+       "title": "Freezing water expands. What if you don't let it?",
+       "views": 2520223,
        "age_y": 5.0
       },
       {
-       "title": "Does ice really reduce swelling and speed up healing?",
-       "views": 209,
+       "title": "Why does water expand when it freezes? - Naked Science Scrapbook",
+       "views": 249755,
        "age_y": 5.0
       },
       {
-       "title": "Does ice reduce swelling or not?  Should you ice after an acute injury?",
-       "views": 15288,
+       "title": "Why Ice Expands",
+       "views": 20,
        "age_y": 5.0
       }
      ]
@@ -258,16 +224,16 @@
   ]
  },
  {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "shorts": [
    {
-    "q": "is it possible to walk on water",
+    "q": "how big is the milky way galaxy",
     "sources": [
      "yt_autocomplete"
     ],
     "ac_hits": 2,
     "ac_best_rank": 0,
-    "field": "general",
+    "field": "astronomy",
     "format": "explain",
     "kid_fit": 1.3,
     "demand": 5.0,
