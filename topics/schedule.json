@@ -1,13 +1,13 @@
 [
  {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "shorts": [
    {
     "q": "why isn't the ocean explored",
     "sources": [
      "yt_autocomplete"
     ],
-    "ac_hits": 14,
+    "ac_hits": 13,
     "ac_best_rank": 0,
     "field": "earth_science",
     "format": "why",
@@ -17,24 +17,24 @@
     "score": 9.64,
     "comp": {
      "ok": true,
-     "median_views": 611823,
-     "max_views": 4082762,
+     "median_views": 611850,
+     "max_views": 4115063,
      "recent_100k_hits": 0,
      "on_topic_results": 1,
      "top": [
       {
        "title": "The Real Reason Why We Don't Explore The Oceans | Unveiled",
-       "views": 807333,
+       "views": 807368,
+       "age_y": 5.0
+      },
+      {
+       "title": "Why We Can't Truly Explore the Antarctic Ocean",
+       "views": 1321791,
        "age_y": 5.0
       },
       {
        "title": "Why We Can't Truly Explore The Deep Ocean",
-       "views": 82270,
-       "age_y": 5.0
-      },
-      {
-       "title": "Why the Ocean is Still Unexplored  | Unveiled",
-       "views": 1070074,
+       "views": 82502,
        "age_y": 5.0
       }
      ]
@@ -43,7 +43,7 @@
   ]
  },
  {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "shorts": [
    {
     "q": "how big is the fire in canada",
@@ -60,57 +60,24 @@
     "score": 8.98,
     "comp": {
      "ok": true,
-     "median_views": 68287,
-     "max_views": 882175,
+     "median_views": 68299,
+     "max_views": 882224,
      "recent_100k_hits": 0,
      "on_topic_results": 0,
      "top": [
       {
        "title": "Canadian Wildfires Out Of Control",
-       "views": 69458,
+       "views": 69476,
        "age_y": 5.0
       },
       {
        "title": "Dramatic video: Man drives through flames and smoke in Canada wildfires",
-       "views": 58661,
+       "views": 58688,
        "age_y": 5.0
       },
       {
-       "title": "Wildfire turns the sky red in Canada",
-       "views": 184548,
-       "age_y": 5.0
-      }
-     ]
-    }
-   }
-  ]
- },
- {
-  "date": "2026-12-24",
-  "shorts": [
-   {
-    "q": "what happens if you eat poop",
-    "sources": [
-     "yt_autocomplete"
-    ],
-    "ac_hits": 1,
-    "ac_best_rank": 0,
-    "field": "biology",
-    "format": "what_if",
-    "kid_fit": 2.1,
-    "demand": 6.15,
-    "competition": 0.6,
-    "score": 8.7,
-    "comp": {
-     "ok": true,
-     "median_views": 140017,
-     "max_views": 140017,
-     "recent_100k_hits": 0,
-     "on_topic_results": 1,
-     "top": [
-      {
-       "title": "Why Do People Eat Human Poop?",
-       "views": 140017,
+       "title": "Two B.C. wildfires merge, homes destroyed",
+       "views": 67122,
        "age_y": 5.0
       }
      ]
@@ -122,6 +89,130 @@
   "date": "2026-12-25",
   "shorts": [
    {
+    "q": "what happens if you eat poop",
+    "sources": [
+     "yt_autocomplete"
+    ],
+    "ac_hits": 1,
+    "ac_best_rank": 0,
+    "field": "biology",
+    "format": "what_if",
+    "kid_fit": 2.1,
+    "demand": 5.85,
+    "competition": 0.6,
+    "score": 8.4,
+    "comp": {
+     "ok": true,
+     "median_views": 70074,
+     "max_views": 140083,
+     "recent_100k_hits": 0,
+     "on_topic_results": 1,
+     "top": [
+      {
+       "title": "Why Do People Eat Human Poop?",
+       "views": 140083,
+       "age_y": 5.0
+      },
+      {
+       "title": "What Happens To Your Body If You Eat Poop For 30 Days? (Based On A True Story)",
+       "views": 66,
+       "age_y": 5.0
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "date": "2026-12-26",
+  "shorts": [
+   {
+    "q": "why is the sky smoky",
+    "sources": [
+     "yt_autocomplete"
+    ],
+    "ac_hits": 5,
+    "ac_best_rank": 2,
+    "field": "general",
+    "format": "why",
+    "kid_fit": 1.3,
+    "demand": 7.63,
+    "competition": 1.2,
+    "score": 8.38,
+    "comp": {
+     "ok": true,
+     "median_views": 27099,
+     "max_views": 401810,
+     "recent_100k_hits": 0,
+     "on_topic_results": 2,
+     "top": [
+      {
+       "title": "Why Is the Sky Smoky? 🌫️ | Wildfires, Smoke, PM2.5 & Air Quality for Kids | STEM Science Song",
+       "views": 139,
+       "age_y": 5.0
+      },
+      {
+       "title": "Smoke In the Sky",
+       "views": 401810,
+       "age_y": 5.0
+      },
+      {
+       "title": "Smoke from Canadian wildfires affects air quality, skies in Northeast U.S.",
+       "views": 13057,
+       "age_y": 5.0
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "date": "2026-12-27",
+  "shorts": [
+   {
+    "q": "what happens if you don't sleep",
+    "sources": [
+     "yt_autocomplete"
+    ],
+    "ac_hits": 4,
+    "ac_best_rank": 1,
+    "field": "biology",
+    "format": "what_if",
+    "kid_fit": 1.3,
+    "demand": 9.6,
+    "competition": 4.2,
+    "score": 7.35,
+    "comp": {
+     "ok": true,
+     "median_views": 1683247,
+     "max_views": 15088393,
+     "recent_100k_hits": 0,
+     "on_topic_results": 2,
+     "top": [
+      {
+       "title": "The things you see when sleep deprived...😳",
+       "views": 2537550,
+       "age_y": 5.0
+      },
+      {
+       "title": "What Happens To Your Body And Brain If You Don't Get Sleep | The Human Body",
+       "views": 7134179,
+       "age_y": 5.0
+      },
+      {
+       "title": "What would happen if you didn’t sleep? - Claudia Aguirre",
+       "views": 15088393,
+       "age_y": 5.0
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "date": "2026-12-28",
+  "shorts": [
+   {
     "q": "why does ice help swelling",
     "sources": [
      "yt_autocomplete"
@@ -131,24 +222,24 @@
     "field": "thermodynamics",
     "format": "why",
     "kid_fit": 1.3,
-    "demand": 7.63,
+    "demand": 7.42,
     "competition": 1.2,
-    "score": 8.38,
+    "score": 8.17,
     "comp": {
      "ok": true,
-     "median_views": 42478,
-     "max_views": 543147,
+     "median_views": 26013,
+     "max_views": 543200,
      "recent_100k_hits": 0,
      "on_topic_results": 2,
      "top": [
       {
        "title": "How Does Icing an Injury Help?",
-       "views": 543147,
+       "views": 543200,
        "age_y": 5.0
       },
       {
        "title": "Does Ice Help Inflammation?",
-       "views": 339,
+       "views": 340,
        "age_y": 5.0
       },
       {
@@ -162,83 +253,45 @@
   ]
  },
  {
-  "date": "2026-12-26",
+  "date": "2026-12-29",
   "shorts": [
    {
-    "q": "how big is the baby now",
+    "q": "how much energy does the human body produce",
     "sources": [
      "yt_autocomplete"
     ],
-    "ac_hits": 2,
-    "ac_best_rank": 0,
-    "field": "general",
-    "format": "explain",
+    "ac_hits": 3,
+    "ac_best_rank": 2,
+    "field": "biology",
+    "format": "number",
     "kid_fit": 1.3,
-    "demand": 5.0,
-    "competition": 0.0,
-    "score": 6.95
-   }
-  ]
- },
- {
-  "date": "2026-12-27",
-  "shorts": [
-   {
-    "q": "why does ice expand",
-    "sources": [
-     "yt_autocomplete"
-    ],
-    "ac_hits": 4,
-    "ac_best_rank": 1,
-    "field": "thermodynamics",
-    "format": "why",
-    "kid_fit": 1.3,
-    "demand": 8.47,
-    "competition": 2.7,
-    "score": 7.72,
+    "demand": 7.74,
+    "competition": 2.4,
+    "score": 7.29,
     "comp": {
      "ok": true,
-     "median_views": 73469,
-     "max_views": 2520223,
+     "median_views": 349411,
+     "max_views": 1569805,
      "recent_100k_hits": 0,
-     "on_topic_results": 2,
+     "on_topic_results": 4,
      "top": [
       {
-       "title": "Freezing water expands. What if you don't let it?",
-       "views": 2520223,
+       "title": "This Is How Your Body Turns Food Into Energy",
+       "views": 341613,
        "age_y": 5.0
       },
       {
-       "title": "Why does water expand when it freezes? - Naked Science Scrapbook",
-       "views": 249755,
+       "title": "The Hidden Electrical World Inside Your Body",
+       "views": 331063,
        "age_y": 5.0
       },
       {
-       "title": "Why Ice Expands",
-       "views": 20,
+       "title": "How Your Brain Makes Its Own Electricity",
+       "views": 1569805,
        "age_y": 5.0
       }
      ]
     }
-   }
-  ]
- },
- {
-  "date": "2026-12-28",
-  "shorts": [
-   {
-    "q": "how big is the milky way galaxy",
-    "sources": [
-     "yt_autocomplete"
-    ],
-    "ac_hits": 2,
-    "ac_best_rank": 0,
-    "field": "astronomy",
-    "format": "explain",
-    "kid_fit": 1.3,
-    "demand": 5.0,
-    "competition": 0.0,
-    "score": 6.95
    }
   ]
  }
