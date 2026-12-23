@@ -1,13 +1,13 @@
 [
  {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "shorts": [
    {
     "q": "why isn't the ocean explored",
     "sources": [
      "yt_autocomplete"
     ],
-    "ac_hits": 13,
+    "ac_hits": 12,
     "ac_best_rank": 0,
     "field": "earth_science",
     "format": "why",
@@ -17,67 +17,24 @@
     "score": 9.64,
     "comp": {
      "ok": true,
-     "median_views": 611850,
-     "max_views": 4115063,
+     "median_views": 611880,
+     "max_views": 4155451,
      "recent_100k_hits": 0,
      "on_topic_results": 1,
      "top": [
       {
        "title": "The Real Reason Why We Don't Explore The Oceans | Unveiled",
-       "views": 807368,
-       "age_y": 5.0
-      },
-      {
-       "title": "Why We Can't Truly Explore the Antarctic Ocean",
-       "views": 1321791,
+       "views": 807402,
        "age_y": 5.0
       },
       {
        "title": "Why We Can't Truly Explore The Deep Ocean",
-       "views": 82502,
-       "age_y": 5.0
-      }
-     ]
-    }
-   }
-  ]
- },
- {
-  "date": "2026-12-24",
-  "shorts": [
-   {
-    "q": "how big is the fire in canada",
-    "sources": [
-     "yt_autocomplete"
-    ],
-    "ac_hits": 1,
-    "ac_best_rank": 0,
-    "field": "chemistry",
-    "format": "explain",
-    "kid_fit": 2.1,
-    "demand": 5.83,
-    "competition": 0.0,
-    "score": 8.98,
-    "comp": {
-     "ok": true,
-     "median_views": 68299,
-     "max_views": 882224,
-     "recent_100k_hits": 0,
-     "on_topic_results": 0,
-     "top": [
-      {
-       "title": "Canadian Wildfires Out Of Control",
-       "views": 69476,
+       "views": 82682,
        "age_y": 5.0
       },
       {
-       "title": "Dramatic video: Man drives through flames and smoke in Canada wildfires",
-       "views": 58688,
-       "age_y": 5.0
-      },
-      {
-       "title": "Two B.C. wildfires merge, homes destroyed",
-       "views": 67122,
+       "title": "Why We Can't Truly Explore the Antarctic Ocean",
+       "views": 1323433,
        "age_y": 5.0
       }
      ]
@@ -93,29 +50,34 @@
     "sources": [
      "yt_autocomplete"
     ],
-    "ac_hits": 1,
+    "ac_hits": 3,
     "ac_best_rank": 0,
     "field": "biology",
     "format": "what_if",
     "kid_fit": 2.1,
-    "demand": 5.85,
-    "competition": 0.6,
-    "score": 8.4,
+    "demand": 7.9,
+    "competition": 3.3,
+    "score": 7.75,
     "comp": {
      "ok": true,
-     "median_views": 70074,
-     "max_views": 140083,
+     "median_views": 78998,
+     "max_views": 3589904,
      "recent_100k_hits": 0,
-     "on_topic_results": 1,
+     "on_topic_results": 3,
      "top": [
       {
        "title": "Why Do People Eat Human Poop?",
-       "views": 140083,
+       "views": 140136,
        "age_y": 5.0
       },
       {
        "title": "What Happens To Your Body If You Eat Poop For 30 Days? (Based On A True Story)",
-       "views": 66,
+       "views": 70,
+       "age_y": 5.0
+      },
+      {
+       "title": "What Happens When You Accidentally Eat Poop? - Myth or Fact Edition ",
+       "views": 17860,
        "age_y": 5.0
       }
      ]
@@ -127,6 +89,92 @@
   "date": "2026-12-26",
   "shorts": [
    {
+    "q": "why does ice help swelling",
+    "sources": [
+     "yt_autocomplete"
+    ],
+    "ac_hits": 3,
+    "ac_best_rank": 0,
+    "field": "thermodynamics",
+    "format": "why",
+    "kid_fit": 1.3,
+    "demand": 7.5,
+    "competition": 1.2,
+    "score": 8.25,
+    "comp": {
+     "ok": true,
+     "median_views": 31514,
+     "max_views": 543258,
+     "recent_100k_hits": 0,
+     "on_topic_results": 2,
+     "top": [
+      {
+       "title": "How Does Icing an Injury Help?",
+       "views": 543258,
+       "age_y": 5.0
+      },
+      {
+       "title": "Does ice really reduce swelling and speed up healing?",
+       "views": 209,
+       "age_y": 5.0
+      },
+      {
+       "title": "Does Ice Help Inflammation?",
+       "views": 341,
+       "age_y": 5.0
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "date": "2026-12-27",
+  "shorts": [
+   {
+    "q": "how much energy does the human body produce",
+    "sources": [
+     "yt_autocomplete"
+    ],
+    "ac_hits": 3,
+    "ac_best_rank": 2,
+    "field": "biology",
+    "format": "number",
+    "kid_fit": 1.3,
+    "demand": 7.73,
+    "competition": 2.4,
+    "score": 7.28,
+    "comp": {
+     "ok": true,
+     "median_views": 336422,
+     "max_views": 1570034,
+     "recent_100k_hits": 0,
+     "on_topic_results": 4,
+     "top": [
+      {
+       "title": "This Is How Your Body Turns Food Into Energy",
+       "views": 341675,
+       "age_y": 5.0
+      },
+      {
+       "title": "The Hidden Electrical World Inside Your Body",
+       "views": 331169,
+       "age_y": 5.0
+      },
+      {
+       "title": "How Your Brain Makes Its Own Electricity",
+       "views": 1570034,
+       "age_y": 5.0
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "date": "2026-12-28",
+  "shorts": [
+   {
     "q": "why is the sky smoky",
     "sources": [
      "yt_autocomplete"
@@ -136,24 +184,24 @@
     "field": "general",
     "format": "why",
     "kid_fit": 1.3,
-    "demand": 7.63,
+    "demand": 7.37,
     "competition": 1.2,
-    "score": 8.38,
+    "score": 8.12,
     "comp": {
      "ok": true,
-     "median_views": 27099,
-     "max_views": 401810,
+     "median_views": 14757,
+     "max_views": 411645,
      "recent_100k_hits": 0,
      "on_topic_results": 2,
      "top": [
       {
        "title": "Why Is the Sky Smoky? 🌫️ | Wildfires, Smoke, PM2.5 & Air Quality for Kids | STEM Science Song",
-       "views": 139,
+       "views": 140,
        "age_y": 5.0
       },
       {
        "title": "Smoke In the Sky",
-       "views": 401810,
+       "views": 411645,
        "age_y": 5.0
       },
       {
@@ -167,127 +215,60 @@
   ]
  },
  {
-  "date": "2026-12-27",
+  "date": "2026-12-29",
   "shorts": [
    {
-    "q": "what happens if you don't sleep",
+    "q": "how big is the fire in canada",
     "sources": [
      "yt_autocomplete"
     ],
-    "ac_hits": 4,
-    "ac_best_rank": 1,
-    "field": "biology",
-    "format": "what_if",
-    "kid_fit": 1.3,
-    "demand": 9.6,
-    "competition": 4.2,
-    "score": 7.35,
-    "comp": {
-     "ok": true,
-     "median_views": 1683247,
-     "max_views": 15088393,
-     "recent_100k_hits": 0,
-     "on_topic_results": 2,
-     "top": [
-      {
-       "title": "The things you see when sleep deprived...😳",
-       "views": 2537550,
-       "age_y": 5.0
-      },
-      {
-       "title": "What Happens To Your Body And Brain If You Don't Get Sleep | The Human Body",
-       "views": 7134179,
-       "age_y": 5.0
-      },
-      {
-       "title": "What would happen if you didn’t sleep? - Claudia Aguirre",
-       "views": 15088393,
-       "age_y": 5.0
-      }
-     ]
-    }
+    "ac_hits": 1,
+    "ac_best_rank": 0,
+    "field": "chemistry",
+    "format": "explain",
+    "kid_fit": 2.1,
+    "demand": 4.0,
+    "competition": 0.0,
+    "score": 7.15
    }
   ]
  },
  {
-  "date": "2026-12-28",
+  "date": "2026-12-30",
   "shorts": [
    {
-    "q": "why does ice help swelling",
+    "q": "why do cats scratch",
     "sources": [
      "yt_autocomplete"
     ],
     "ac_hits": 3,
     "ac_best_rank": 0,
-    "field": "thermodynamics",
+    "field": "general",
     "format": "why",
     "kid_fit": 1.3,
-    "demand": 7.42,
-    "competition": 1.2,
-    "score": 8.17,
+    "demand": 8.66,
+    "competition": 2.7,
+    "score": 7.91,
     "comp": {
      "ok": true,
-     "median_views": 26013,
-     "max_views": 543200,
+     "median_views": 452005,
+     "max_views": 3090738,
      "recent_100k_hits": 0,
      "on_topic_results": 2,
      "top": [
       {
-       "title": "How Does Icing an Injury Help?",
-       "views": 543200,
+       "title": "Why Do Cats Love Scratching? | COLOSSAL QUESTIONS",
+       "views": 707304,
        "age_y": 5.0
       },
       {
-       "title": "Does Ice Help Inflammation?",
-       "views": 340,
+       "title": "Why Do Cats Like To Scratch Everything?",
+       "views": 4264,
        "age_y": 5.0
       },
       {
-       "title": "Does ice really reduce swelling and speed up healing?",
-       "views": 209,
-       "age_y": 5.0
-      }
-     ]
-    }
-   }
-  ]
- },
- {
-  "date": "2026-12-29",
-  "shorts": [
-   {
-    "q": "how much energy does the human body produce",
-    "sources": [
-     "yt_autocomplete"
-    ],
-    "ac_hits": 3,
-    "ac_best_rank": 2,
-    "field": "biology",
-    "format": "number",
-    "kid_fit": 1.3,
-    "demand": 7.74,
-    "competition": 2.4,
-    "score": 7.29,
-    "comp": {
-     "ok": true,
-     "median_views": 349411,
-     "max_views": 1569805,
-     "recent_100k_hits": 0,
-     "on_topic_results": 4,
-     "top": [
-      {
-       "title": "This Is How Your Body Turns Food Into Energy",
-       "views": 341613,
-       "age_y": 5.0
-      },
-      {
-       "title": "The Hidden Electrical World Inside Your Body",
-       "views": 331063,
-       "age_y": 5.0
-      },
-      {
-       "title": "How Your Brain Makes Its Own Electricity",
-       "views": 1569805,
+       "title": "Why Do CATS SCRATCH FURNITURE? The Secret Behind Feline Behavior!",
+       "views": 133,
        "age_y": 5.0
       }
      ]
