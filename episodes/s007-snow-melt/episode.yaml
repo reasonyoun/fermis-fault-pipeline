@@ -1,0 +1,34 @@
+id: s007-snow-melt
+format: short
+field: weather + states of water (snow)
+form: "kitchen cup-of-snow melt test with a measuring line, then a height-bar 'snow vs water' comparison, then a roof-weight scale (cars), then a wet-snow twist and a snowman ending"
+title: "What If All the Snow Melted? 30 cm Becomes 3 ❄️💧"
+core_message: "Snow is mostly air, so it melts into little water, yet a roof still carries tonnes of it."
+scenario: Mia wants to send Grandma in Brazil, who has never seen snow, a cup of it. Leo scoops a cup of fluffy snow and lets it melt in the warm kitchen, and it shrinks to a tenth. Then they imagine all the snow on a roof melting into a scale.
+everyday_comparisons:
+  - a full cup of snow melting to a tenth of a cup of water
+  - 30 cm of snow melting to about 3 cm of water
+  - the snow on a 100 square meter roof weighing about as much as three small cars
+description: |
+  Snow is mostly air. Leo's cup of fluffy snow melts into only a tenth of a cup of water, so 30 cm of snow melts into about 3 cm. But stack that over a 100 square meter roof and it still weighs around 3 tonnes, and wet snow can double it. Mia's Brazil grandma gets a snowman photo, not the cup.
+sources:
+  - {title: "UCAR, Accumulated wisdom: how to measure snow (typical about 12 to 1; 5 to 1 near freezing; 20 to 1 or more for fluffy snow)", url: "https://news.ucar.edu/5823/accumulated-wisdom-how-measure-snow"}
+  - {title: "NSIDC, Science of snow (snow is mostly air; common 10 to 1 rule of thumb is not always accurate; snow water equivalent)", url: "https://nsidc.org/learn/parts-cryosphere/snow/science-snow"}
+  - {title: "NOAA Weather Prediction Center, snow to liquid ratio research notes", url: "https://www.wpc.ncep.noaa.gov/research/snow2a/tsld028.htm"}
+facts:
+  - {claim: "Typical fresh snow melts to about one tenth of its depth (10 to 1 rule of thumb); real ratios run from about 5 to 1 (wet) to 20 to 1 or more (fluffy)", source: "UCAR; NSIDC"}
+  - {claim: "At 10 to 1 about nine tenths of the snow's volume is air", check: "own arithmetic", source: "sim/RESULTS.txt"}
+  - {claim: "Own model: 30 cm of snow on a 100 square meter roof is 30 cubic meters; at 10 to 1 that holds 3 cubic meters of water = 3 tonnes (about three 1-tonne small cars); at 5 to 1 about 6 tonnes", check: "own arithmetic", source: "s007-snow-melt sim/snow.py"}
+beats:
+  - {id: hook, say: "Thirty centimeters of snow melts into just three.", pad: 0.4, surprise: true}
+  - {id: mia1, say: "Grandma in Brazil has never touched snow! Let's send her a cup.", voice: mia, pad: 0.3}
+  - {id: leo1, say: "Full cup of fluffy snow. Now let it sit in the warm kitchen.", voice: leo, pad: 0.3}
+  - {id: try1, say: "Drip, drip. The cup sinks fast.", pad: 0.3}
+  - {id: try2, say: "Look! Most of the cup just vanished!", pad: 0.4, surprise: true}
+  - {id: calc1, say: "Fresh snow is mostly air. About nine parts in ten.", pad: 0.3}
+  - {id: calc2, say: "So deep snow melts into a thin puddle.", pad: 0.3}
+  - {id: twist1, say: "But now picture a big roof buried in snow.", pad: 0.3}
+  - {id: twist2, say: "Melted, it's still about three tonnes. Like three small cars!", pad: 0.4, surprise: true}
+  - {id: real, say: "And wet, heavy snow can double it. That's why roofs are built strong.", pad: 0.4}
+  - {id: end1, say: "So my snowman is basically a cloud with a carrot.", voice: leo, pad: 0.3}
+  - {id: end2, say: "Grandma gets a snowman photo. Not the cup!", voice: mia, pad: 0.9}
