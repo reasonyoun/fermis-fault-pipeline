@@ -1,0 +1,88 @@
+{
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Thirty centimeters of snow melts into just three.",
+   "dur": 3.68,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "mia1",
+   "say": "Grandma in Brazil has never touched snow! Let's send her a cup.",
+   "dur": 4.203,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "leo1",
+   "say": "Full cup of fluffy snow. Now let it sit in the warm kitchen.",
+   "dur": 4.437083,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "try1",
+   "say": "Drip, drip. The cup sinks fast.",
+   "dur": 3.14,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "try2",
+   "say": "Look! Most of the cup just vanished!",
+   "dur": 3.4,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "calc1",
+   "say": "Fresh snow is mostly air. About nine parts in ten.",
+   "dur": 4.74,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "calc2",
+   "say": "So deep snow melts into a thin puddle.",
+   "dur": 3.02,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "twist1",
+   "say": "But now picture a big roof buried in snow.",
+   "dur": 2.78,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "twist2",
+   "say": "Melted, it's still about three tonnes. Like three small cars!",
+   "dur": 5.28,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "real",
+   "say": "And wet, heavy snow can double it. That's why roofs are built strong.",
+   "dur": 5.84,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "end1",
+   "say": "So my snowman is basically a cloud with a carrot.",
+   "dur": 3.716625,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "end2",
+   "say": "Grandma gets a snowman photo. Not the cup!",
+   "dur": 4.39775,
+   "pad": 0.9,
+   "lead": 0.0
+  }
+ ]
+}
