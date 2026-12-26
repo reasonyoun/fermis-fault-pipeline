@@ -1,40 +1,40 @@
 [
  {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "shorts": [
    {
     "q": "why isn't the ocean explored",
     "sources": [
      "yt_autocomplete"
     ],
-    "ac_hits": 14,
+    "ac_hits": 12,
     "ac_best_rank": 0,
     "field": "earth_science",
     "format": "why",
     "kid_fit": 1.3,
-    "demand": 9.88,
-    "competition": 1.5,
-    "score": 10.33,
+    "demand": 9.79,
+    "competition": 0.6,
+    "score": 11.14,
     "comp": {
      "ok": true,
-     "median_views": 767273,
-     "max_views": 2888405,
+     "median_views": 611975,
+     "max_views": 1595350,
      "recent_100k_hits": 0,
-     "on_topic_results": 0,
+     "on_topic_results": 1,
      "top": [
       {
        "title": "The Real Reason Why We Don't Explore The Oceans | Unveiled",
-       "views": 807461,
-       "age_y": 5.0
-      },
-      {
-       "title": "Why We Can't Truly Explore the Antarctic Ocean",
-       "views": 1327067,
+       "views": 807497,
        "age_y": 5.0
       },
       {
        "title": "Why We Stopped Exploring the Bottom of the Ocean and What Is Down There?",
-       "views": 955286,
+       "views": 955435,
+       "age_y": 5.0
+      },
+      {
+       "title": "Why We Can’t Truly Explore the Ocean",
+       "views": 337395,
        "age_y": 5.0
       }
      ]
@@ -43,7 +43,212 @@
   ]
  },
  {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
+  "shorts": [
+   {
+    "q": "how hot and cold water faucet works",
+    "sources": [
+     "yt_autocomplete"
+    ],
+    "ac_hits": 1,
+    "ac_best_rank": 0,
+    "field": "thermodynamics",
+    "format": "number",
+    "kid_fit": 2.5,
+    "demand": 6.03,
+    "competition": 0.6,
+    "score": 9.18,
+    "comp": {
+     "ok": true,
+     "median_views": 106303,
+     "max_views": 1427899,
+     "recent_100k_hits": 0,
+     "on_topic_results": 1,
+     "top": [
+      {
+       "title": "How a Single-Lever Faucet Mixes Hot and Cold | Cut open in 3-D",
+       "views": 282,
+       "age_y": 5.0
+      },
+      {
+       "title": "Fix shower faucet that is only hot or cold. Valve cartridge replacement.",
+       "views": 1354619,
+       "age_y": 5.0
+      },
+      {
+       "title": "Diagram of how hot water recirc system works in a home with a tank style water heater.",
+       "views": 78137,
+       "age_y": 5.0
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "date": "2026-12-29",
+  "shorts": [
+   {
+    "q": "what happens if you eat poop",
+    "sources": [
+     "yt_autocomplete"
+    ],
+    "ac_hits": 1,
+    "ac_best_rank": 0,
+    "field": "biology",
+    "format": "what_if",
+    "kid_fit": 2.1,
+    "demand": 6.15,
+    "competition": 0.6,
+    "score": 8.7,
+    "comp": {
+     "ok": true,
+     "median_views": 140305,
+     "max_views": 140305,
+     "recent_100k_hits": 0,
+     "on_topic_results": 1,
+     "top": [
+      {
+       "title": "Why Do People Eat Human Poop?",
+       "views": 140305,
+       "age_y": 5.0
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "shorts": [
+   {
+    "q": "why does ice expand",
+    "sources": [
+     "yt_autocomplete"
+    ],
+    "ac_hits": 4,
+    "ac_best_rank": 1,
+    "field": "thermodynamics",
+    "format": "why",
+    "kid_fit": 1.3,
+    "demand": 8.87,
+    "competition": 2.1,
+    "score": 8.72,
+    "comp": {
+     "ok": true,
+     "median_views": 185016,
+     "max_views": 2520956,
+     "recent_100k_hits": 0,
+     "on_topic_results": 1,
+     "top": [
+      {
+       "title": "Neil deGrasse Tyson Explains Freezing Water",
+       "views": 120249,
+       "age_y": 5.0
+      },
+      {
+       "title": "Why does water expand when it freezes? - Naked Science Scrapbook",
+       "views": 249783,
+       "age_y": 5.0
+      },
+      {
+       "title": "What Happens When You Freeze Water in a Container So Strong It Can’t Expand?",
+       "views": 801699,
+       "age_y": 5.0
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "date": "2026-12-31",
+  "shorts": [
+   {
+    "q": "how fast food is made",
+    "sources": [
+     "yt_autocomplete"
+    ],
+    "ac_hits": 1,
+    "ac_best_rank": 0,
+    "field": "mechanics",
+    "format": "number",
+    "kid_fit": 2.1,
+    "demand": 7.0,
+    "competition": 2.7,
+    "score": 7.45,
+    "comp": {
+     "ok": true,
+     "median_views": 2999136,
+     "max_views": 6470415,
+     "recent_100k_hits": 0,
+     "on_topic_results": 2,
+     "top": [
+      {
+       "title": "20 Food's You'll Never Buy Again After Knowing How They Are Made",
+       "views": 4005500,
+       "age_y": 5.0
+      },
+      {
+       "title": "How Chick-Fil-A Chicken Sandwich & Waffle Fries Are Made In Factory & Restaurant",
+       "views": 1588916,
+       "age_y": 5.0
+      },
+      {
+       "title": "How Fast Food Favorites Are Made 🍔🍟 | Unwrapped (Throwback)",
+       "views": 681261,
+       "age_y": 5.0
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "date": "2027-01-01",
+  "shorts": [
+   {
+    "q": "why does ice help swelling",
+    "sources": [
+     "yt_autocomplete"
+    ],
+    "ac_hits": 3,
+    "ac_best_rank": 0,
+    "field": "thermodynamics",
+    "format": "why",
+    "kid_fit": 1.3,
+    "demand": 7.63,
+    "competition": 1.2,
+    "score": 8.38,
+    "comp": {
+     "ok": true,
+     "median_views": 42547,
+     "max_views": 543416,
+     "recent_100k_hits": 0,
+     "on_topic_results": 2,
+     "top": [
+      {
+       "title": "How Does Icing an Injury Help?",
+       "views": 543416,
+       "age_y": 5.0
+      },
+      {
+       "title": "Use Ice Massage...The Fastest Way to Remove Pain & Inflammation!  Dr. Mandell",
+       "views": 60538,
+       "age_y": 5.0
+      },
+      {
+       "title": "STOP Using Cold Therapy for Acute Injuries",
+       "views": 159186,
+       "age_y": 5.0
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "date": "2027-01-02",
   "shorts": [
    {
     "q": "how big is the fire in canada",
@@ -58,168 +263,6 @@
     "demand": 4.0,
     "competition": 0.0,
     "score": 7.15
-   }
-  ]
- },
- {
-  "date": "2026-12-28",
-  "shorts": [
-   {
-    "q": "why is the sky smoky",
-    "sources": [
-     "yt_autocomplete"
-    ],
-    "ac_hits": 4,
-    "ac_best_rank": 3,
-    "field": "general",
-    "format": "why",
-    "kid_fit": 1.3,
-    "demand": 7.23,
-    "competition": 1.2,
-    "score": 7.98,
-    "comp": {
-     "ok": true,
-     "median_views": 27105,
-     "max_views": 431172,
-     "recent_100k_hits": 0,
-     "on_topic_results": 2,
-     "top": [
-      {
-       "title": "Why Is the Sky Smoky? 🌫️ | Wildfires, Smoke, PM2.5 & Air Quality for Kids | STEM Science Song",
-       "views": 140,
-       "age_y": 5.0
-      },
-      {
-       "title": "Smoke In the Sky",
-       "views": 431172,
-       "age_y": 5.0
-      },
-      {
-       "title": "Smoke from Canadian wildfires affects air quality, skies in Northeast U.S.",
-       "views": 13057,
-       "age_y": 5.0
-      }
-     ]
-    }
-   }
-  ]
- },
- {
-  "date": "2026-12-29",
-  "shorts": [
-   {
-    "q": "what if a quasi star replaced the sun",
-    "sources": [
-     "yt_autocomplete"
-    ],
-    "ac_hits": 1,
-    "ac_best_rank": 0,
-    "field": "astronomy",
-    "format": "what_if",
-    "kid_fit": 2.1,
-    "demand": 4.0,
-    "competition": 0.0,
-    "score": 7.15
-   }
-  ]
- },
- {
-  "date": "2026-12-30",
-  "shorts": [
-   {
-    "q": "why does ice help swelling",
-    "sources": [
-     "yt_autocomplete"
-    ],
-    "ac_hits": 3,
-    "ac_best_rank": 0,
-    "field": "thermodynamics",
-    "format": "why",
-    "kid_fit": 1.3,
-    "demand": 7.18,
-    "competition": 1.2,
-    "score": 7.93,
-    "comp": {
-     "ok": true,
-     "median_views": 15289,
-     "max_views": 543361,
-     "recent_100k_hits": 0,
-     "on_topic_results": 2,
-     "top": [
-      {
-       "title": "How Does Icing an Injury Help?",
-       "views": 543361,
-       "age_y": 5.0
-      },
-      {
-       "title": "Does ice really reduce swelling and speed up healing?",
-       "views": 210,
-       "age_y": 5.0
-      },
-      {
-       "title": "Does Ice Help Inflammation?",
-       "views": 346,
-       "age_y": 5.0
-      }
-     ]
-    }
-   }
-  ]
- },
- {
-  "date": "2026-12-31",
-  "shorts": [
-   {
-    "q": "what if the moon was made of electrons",
-    "sources": [
-     "yt_autocomplete"
-    ],
-    "ac_hits": 3,
-    "ac_best_rank": 2,
-    "field": "astronomy",
-    "format": "what_if",
-    "kid_fit": 1.3,
-    "demand": 5.2,
-    "competition": 0.0,
-    "score": 7.15
-   }
-  ]
- },
- {
-  "date": "2027-01-01",
-  "shorts": [
-   {
-    "q": "why do orcas eat ice",
-    "sources": [
-     "yt_autocomplete"
-    ],
-    "ac_hits": 2,
-    "ac_best_rank": 2,
-    "field": "thermodynamics",
-    "format": "why",
-    "kid_fit": 2.1,
-    "demand": 5.66,
-    "competition": 1.2,
-    "score": 7.61,
-    "comp": {
-     "ok": true,
-     "median_views": 28941,
-     "max_views": 57427,
-     "recent_100k_hits": 0,
-     "on_topic_results": 2,
-     "top": [
-      {
-       "title": "Orcas Enjoying Ice Cubes",
-       "views": 57427,
-       "age_y": 5.0
-      },
-      {
-       "title": "The Tragic Reason Why Orcas Eat Ice",
-       "views": 456,
-       "age_y": 5.0
-      }
-     ]
-    }
    }
   ]
  }
