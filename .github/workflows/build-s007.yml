@@ -2,7 +2,7 @@ name: build-s007
 on:
   workflow_dispatch:
     inputs:
-      narration_run: {description: "finished narrate-long run id for episodes/s007-no-tilt", required: true}
+      narration_run: {description: "finished narrate-long run id for episodes/s007-snow-melt", required: true}
       branch_suffix: {description: "output branch suffix", required: false, default: "v1"}
 env:
   FF_WHISPER: large-v3
@@ -29,7 +29,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {pattern: "narration-*", merge-multiple: true, path: narr, run-id: "${{ github.event.inputs.narration_run }}", github-token: "${{ github.token }}"}
       - name: Build
-        run: python3 episodes/s007-no-tilt/build.py s narr out --workers 4
+        run: python3 episodes/s007-snow-melt/build.py s narr out --workers 4
       - uses: actions/upload-artifact@v4
         with:
           name: s007
