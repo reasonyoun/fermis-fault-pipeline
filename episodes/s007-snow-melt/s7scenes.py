@@ -135,7 +135,7 @@ def open_(c, t, X):
     space_bg(c, X, "#25306E", "#4A5EA8")
     fall_snow(c, t, X, 24)
     u = eio(prog(t, 0.5, 1.5))
-    base = 1500
+    base = 1330
     # snow column (30) shrinks into water column (3)
     rpaper(c, 120, base - 900, 280, 900, 10, "#FFFFFF", depth=10)
     rpaper(c, 680, base - 90, 280, 90, 10, "#6FC3F0", depth=10)
@@ -144,8 +144,8 @@ def open_(c, t, X):
     text(c, "3 cm", 820, base - 130, 90, "#BFE6F7", shadow=6)
     text(c, "water", 820, base + 90, 64, "#FFE08A", shadow=4)
     ax = eout(prog(t, 0.2, 0.9))
-    text(c, "melts to", 540, 1000, 70, "#FFFFFF", shadow=6, a=int(255 * ax))
-    c.drawLine(440, 1060, 640, 1060, P("#FFE08A", "stroke", 10, a=int(255 * ax)))
+    text(c, "melts to", 545, 1000, 56, "#FFFFFF", shadow=6, a=int(255 * ax))
+    c.drawLine(450, 1050, 640, 1050, P("#FFE08A", "stroke", 10, a=int(255 * ax)))
 
 
 # ---------------------------------------------------------------- 2 kids
@@ -184,7 +184,7 @@ def melt(c, t, X):
     label(c, "warm kitchen", 540, 260, 58, a=int(255 * eout(prog(t, a1[0], a1[0] + .5))))
     if m > .6:
         label(c, "red line = a tenth", 540, 1180 + 0, 54, a=int(255 * eout(prog(t, a2[0] + .2, a2[0] + .8))))
-    kid(c, 230, 1720, 1.0, "leo", "big", arm_l=(20, 0), arm_r=(100, 1), look=(.4, -.3))
+    kid(c, 230, 1440, 1.0, "leo", "big", arm_l=(20, 0), arm_r=(100, 1), look=(.4, -.3))
 
 
 # ---------------------------------------------------------------- 4 mostly air + deep snow thin puddle
@@ -207,7 +207,7 @@ def air(c, t, X):
     label(c, "9 air + 1 ice", X.W / 2, 800, 60, a=int(255 * eout(prog(t, c1[0] + 1.0, c1[0] + 1.6))))
     # deep snow -> thin puddle
     k = eio(prog(t, c2[0], c2[0] + 1.2))
-    base = 1560
+    base = 1370
     th = 520 - 450 * k
     rpaper(c, 150, base - th, 330, th, 10, "#FFFFFF" if k < .98 else "#6FC3F0", depth=8)
     rpaper(c, 600, base - 70, 330, 70, 10, "#6FC3F0", depth=8)
