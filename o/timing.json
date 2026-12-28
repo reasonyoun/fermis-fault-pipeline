@@ -1,0 +1,88 @@
+{
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Can wind make a thermometer colder? Nope.",
+   "dur": 3.2,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "mia1",
+   "say": "The news says it feels like minus twenty-two. But the thermometer says minus ten!",
+   "dur": 5.761083,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "leo1",
+   "say": "Easy test. Two cocoas, and one gets a fan.",
+   "dur": 3.87575,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "try1",
+   "say": "The fan mug cools down way faster.",
+   "dur": 2.98,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "try2",
+   "say": "But look! Later, both stop at the same room temperature.",
+   "dur": 4.04,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "calc1",
+   "say": "Wind doesn't make things colder. It just hurries the heat away.",
+   "dur": 4.38,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "calc2",
+   "say": "Your warm skin loses heat fast, so you feel the chill.",
+   "dur": 4.22,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "twist1",
+   "say": "Air at minus ten, strong wind, feels like minus twenty-two on your face.",
+   "dur": 5.3,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "twist2",
+   "say": "But water still freezes at zero. Not at minus twenty-two!",
+   "dur": 4.96,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "real",
+   "say": "So a pipe won't get colder, but your cheeks will. Cover up!",
+   "dur": 4.12,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "end1",
+   "say": "Fine. I'll wear my hat. Hot chocolate needs winter anyway.",
+   "dur": 4.235958,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "end2",
+   "say": "Grandma's mittens on a string finally make sense.",
+   "dur": 3.553792,
+   "pad": 0.9,
+   "lead": 0.0
+  }
+ ]
+}
