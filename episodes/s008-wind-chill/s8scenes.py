@@ -163,7 +163,7 @@ def skin(c, t, X):
             off = ((t * (90 if wind else 40) + k * 33) % L)
             arrow(c, x, y + 40 - off * .2, x, y - 60 - off, "#E8503A", 9, a=int(230 * u))
     if t > c2[0] + .4:
-        label(c, "heat leaves faster", 540, 1640, 56, a=int(255 * eout(prog(t, c2[0] + .4, c2[0] + 1.0))))
+        label(c, "heat leaves faster", 540, 1380, 56, a=int(255 * eout(prog(t, c2[0] + .4, c2[0] + 1.0))))
 
 
 # ---------------------------------------------------------------- 5 ruler: freezing 0, air -10, feels -22
