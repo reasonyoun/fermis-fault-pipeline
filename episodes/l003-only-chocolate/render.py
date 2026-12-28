@@ -167,7 +167,7 @@ def rgb_bytes(img):
 def raw_frame(img, W_, H_, i=0):
     import numpy as np
     a = img.toarray(colorType=skia.kBGRA_8888_ColorType)
-    if os.environ.get("FF_LOOK"):            # opt-in material pass (paper / light), see ff/look.py
+    if os.environ.get("FF_LOOK", "AC_paperlight") not in ("", "0", "none"):   # material pass, default paper+light (2026-12-28), FF_LOOK=none turns it off; see ff/look.py
         sys.path.insert(0, str(HERE.parent.parent))
         from ff import look
         rgb = np.ascontiguousarray(a[:, :, 2::-1])

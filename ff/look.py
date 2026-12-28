@@ -1,6 +1,7 @@
 """Material ("재질") post-pass for Fermi's Fault frames (design lab 01, 2026-12-28). Works on uint8 RGB arrays (H, W, 3).
 
-Opt-in: the shared renderer applies it only when FF_LOOK is set (A_paper | B_riso | C_light | AC_paperlight).
+Default on since 2026-12-28: the shared renderer applies AC_paperlight unless FF_LOOK says otherwise
+(A_paper | B_riso | C_light | AC_paperlight, or none/0 to turn it off).
 Textures are built for 1080x1920.
 
   python3 -m ff.look stills <in_dir> <out_dir>                       compare looks on PNG stills
@@ -176,7 +177,7 @@ def video(look, src, out, start=0.0, length=None):
 def apply(a, i, name=None):
     """RGB uint8 frame -> textured RGB uint8 frame; unchanged if no look is selected or the size isn't 1080x1920."""
     import os
-    name = name or os.environ.get("FF_LOOK", "")
+    name = name or os.environ.get("FF_LOOK", "AC_paperlight")
     if not name or name not in LOOKS or a.shape[:2] != (H, W):
         return a
     return LOOKS[name](a, i)
