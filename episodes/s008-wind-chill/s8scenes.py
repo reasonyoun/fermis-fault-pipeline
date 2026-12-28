@@ -8,6 +8,7 @@ from art import *
 from comps import *
 from scenes import Ctx
 from shorts_scenes import vkitchen
+import infokit as K
 
 SHOTS = {}
 
@@ -19,7 +20,7 @@ def shot(name, beats):
 
 
 def cold_bg(c, X, c0="#1B2A5C", c1="#4A6FB0"):
-    c.drawRect(skia.Rect.MakeWH(X.W, X.H), P(c0, shader=vgrad(0, 0, 0, X.H, c0, c1)))
+    K.diagram_bg(c, X, c0, c1)
 
 
 def wind_streaks(c, t, X, n=9, y0=120, y1=900, a=150, col="#DFF3FF"):
@@ -66,6 +67,8 @@ def fan(c, x, y, t, s=1.0):
 
 
 def arrow(c, x0, y0, x1, y1, col, w=10, a=255):
+    if K.INFO:
+        K.fat_arrow(c, x0, y0, x1, y1, col, w * 2.4, a); return
     c.drawLine(x0, y0, x1, y1, P(col, "stroke", w, a=a))
     ang = math.atan2(y1 - y0, x1 - x0)
     for d in (2.6, -2.6):
@@ -125,25 +128,26 @@ def test(c, t, X):
     label(c, "fan", 500, 640, 48); label(c, "no fan", 830, 640, 48)
     # graph panel
     gx0, gy0, gw, gh = 140, 760, 800, 560
-    rpaper(c, gx0 - 40, gy0 - 40, gw + 80, gh + 130, 18, "#FFF8EA", depth=10)
+    K.card(c, gx0 - 40, gy0 - 110, gw + 80, gh + 200, title="cocoa cooling")
     c.drawLine(gx0, gy0, gx0, gy0 + gh, P("#22252E", "stroke", 6)); c.drawLine(gx0, gy0 + gh, gx0 + gw, gy0 + gh, P("#22252E", "stroke", 6))
-    text(c, "heat", gx0 + 20, gy0 - 8, 36, "#22252E", align="l"); text(c, "time", gx0 + gw - 10, gy0 + gh + 52, 36, "#22252E", align="r")
+    K.icon_thermo(c, gx0 + 34, gy0 + 40, 1.1); K.icon_clock(c, gx0 + gw - 30, gy0 + gh + 50, 1.1, t * 2)
     room_y = gy0 + gh * .78
-    c.drawLine(gx0, room_y, gx0 + gw, room_y, P("#6BB85A", "stroke", 5))
-    text(c, "room temp", gx0 + gw - 10, room_y - 14, 36, "#2E7D32", align="r")
+    k_ = gx0
+    while k_ < gx0 + gw:
+        c.drawLine(k_, room_y, min(k_ + 30, gx0 + gw), room_y, P("#6BB85A", "stroke", 6)); k_ += 46
+    label(c, "room temp", gx0 + 140, room_y + 46, 34)
     p = eio(prog(t, a1[0] + .2, a2[0] + a2[1] * .0 + 3.6))
     def curve(k, col):
-        pts = []
         n = 48
-        for i in range(int(n * p) + 1):
-            u = i / n
-            y = room_y - (room_y - gy0 - 40) * math.exp(-k * u * 3.2)
-            pts.append((gx0 + u * gw, y))
-        for i in range(len(pts) - 1):
-            c.drawLine(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], P(col, "stroke", 12))
-    curve(2.0, "#E8503A"); curve(1.0, "#3B7DB8")
+        pts = [(gx0 + i / n * gw, room_y - (room_y - gy0 - 40) * math.exp(-k * (i / n) * 3.2)) for i in range(int(n * p) + 1)]
+        K.curve(c, pts, col, 12, fill_to=room_y)
+        return pts
+    pr = curve(2.0, "#E8503A"); pb = curve(1.0, "#3B7DB8")
+    if len(pr) > 6:   # little mug tags riding on the curves
+        mug(c, pr[min(6, len(pr) - 1)][0] + 60, pr[min(6, len(pr) - 1)][1] + 40, .55, col="#E8503A")
+        mug(c, pb[min(10, len(pb) - 1)][0] + 70, pb[min(10, len(pb) - 1)][1] - 20, .55, col="#3B7DB8")
     if t > a2[0] + .6:
-        label(c, "same end!", 700, room_y + 90, 54, a=int(255 * eout(prog(t, a2[0] + .6, a2[0] + 1.2))))
+        label(c, "same end!", 700, room_y - 120, 54, a=int(255 * eout(prog(t, a2[0] + .6, a2[0] + 1.2))))
 
 
 # ---------------------------------------------------------------- 4 skin heat loss, calm vs windy
@@ -151,19 +155,23 @@ def test(c, t, X):
 def skin(c, t, X):
     cold_bg(c, X, "#233A6B", "#5A7FBF")
     c1, c2 = X.b["calc1"], X.b["calc2"]
-    for row, (y, n, nm, wind) in enumerate(((420, 2, "calm air", False), (1040, 6, "windy air", True))):
+    for row, (y, n, nm, wind) in enumerate(((470, 3, "calm air", False), (1090, 7, "windy air", True))):
         u = eout(prog(t, c1[0] + row * (c2[0] - c1[0]) * .9, c1[0] + .7 + row * (c2[0] - c1[0]) * .9))
-        rpaper(c, 120, y + 60, 840, 130, 40, "#F2C9A0", depth=10, alpha=int(255 * u))
-        text(c, "warm skin", 540, y + 142, 56, "#8A4A24", a=int(255 * u))
-        label(c, nm, 540, y - 150, 56, a=int(255 * u))
-        if wind: wind_streaks(c, t, X, 5, y - 120, y + 40, a=int(170 * u))
+        if u <= 0: continue
+        label(c, nm, 300, y - 250, 56, a=int(255 * u))
+        if wind:
+            wind_streaks(c, t, X, 6, y - 200, y - 20, a=int(170 * u))
+            for q in range(3):     # blue "pull" arrows: wind dragging the warm air away
+                K.fat_arrow(c, 160 + q * 40 + (t * 160 % 60), y - 150 + q * 50, 560 + q * 40 + (t * 160 % 60), y - 150 + q * 50, "#3B7DB8", 22, int(220 * u))
+        K.skin_section(c, 110, y, 760, u, blanket=0.15 if wind else 1.0, t=t)
         for k in range(n):
-            x = 220 + k * (700 / max(n - 1, 1)) if n > 1 else 540
-            L = 90 if not wind else 150
-            off = ((t * (90 if wind else 40) + k * 33) % L)
-            arrow(c, x, y + 40 - off * .2, x, y - 60 - off, "#E8503A", 9, a=int(230 * u))
+            x = 170 + k * (640 / max(n - 1, 1))
+            L = 120 if not wind else 210
+            K.heat_ribbon(c, x + (math.sin(t * 3 + k) * 40 if wind else 0), y - 10, L, t, 1.0, int(230 * u), speed=1.8 if wind else .8, ph=k)
+        if not wind and u > .5:
+            label(c, "warm air blanket", 640, y - 190, 40, a=int(255 * u))
     if t > c2[0] + .4:
-        label(c, "heat leaves faster", 540, 1380, 56, a=int(255 * eout(prog(t, c2[0] + .4, c2[0] + 1.0))))
+        label(c, "heat leaves faster", 540, 1420, 56, a=int(255 * eout(prog(t, c2[0] + .4, c2[0] + 1.0))))
 
 
 # ---------------------------------------------------------------- 5 ruler: freezing 0, air -10, feels -22
@@ -171,31 +179,28 @@ def skin(c, t, X):
 def ruler(c, t, X):
     cold_bg(c, X, "#1B2A5C", "#3B5AA0")
     t1, t2 = X.b["twist1"], X.b["twist2"]
-    top, per = 360, 36
-    yy = lambda deg: top - deg * per          # deg negative -> lower on screen
-    rpaper(c, 200, top - 40, 70, 25 * per + 90, 12, "#FFF8EA", depth=10)
-    for d in range(0, -26, -5):
-        c.drawLine(262, yy(d), 300, yy(d), P("#22252E", "stroke", 5))
-        text(c, str(d), 160, yy(d) + 14, 40, "#FFFFFF", align="r")
+    top, per = 380, 36
+    yy = K.temp_scale(c, 240, top, per)
     u = eout(prog(t, t1[0], t1[0] + .8))
-    c.drawLine(300, yy(-10), 900, yy(-10), P("#BFE6F7", "stroke", 8, a=int(255 * u)))
-    label(c, "real air -10", 650, yy(-10) - 50, 50, a=int(255 * u))
+    K.level_line(c, 280, 900, yy(-10), "#BFE6F7", "real air -10", 650, True, u)
     v = eout(prog(t, t1[0] + 1.4, t1[0] + 2.2))
-    c.drawLine(300, yy(-22), 900, yy(-22), P("#E8503A", "stroke", 8, a=int(255 * v)))
-    label(c, "face feels -22", 650, yy(-22) + 78, 50, a=int(255 * v))
-    arrow(c, 800, yy(-10) + 20, 800, yy(-22) - 20, "#E8503A", 10, a=int(255 * v))
+    K.level_line(c, 280, 900, yy(-22), "#E8503A", "face feels -22", 650, False, v)
+    if v > 0:
+        K.fat_arrow(c, 820, yy(-10) + 24, 820, yy(-10) + 24 + (yy(-22) - yy(-10) - 48) * v, "#E8503A", 30, int(255 * v))
+        for q in range(3):
+            wy = yy(-16) + q * 40
+            K.fat_arrow(c, 430 + (t * 200 + q * 60) % 120, wy, 600 + (t * 200 + q * 60) % 120, wy, "#7FB6E8", 16, int(160 * v), shadow=False)
     w = eout(prog(t, t2[0], t2[0] + .7))
-    c.drawLine(300, yy(0), 900, yy(0), P("#FFFFFF", "stroke", 8, a=int(255 * w)))
     if w > 0:
+        K.level_line(c, 280, 900, yy(0), "#FFFFFF", "", 650, True, w)
         with T(c, 650, yy(0) - 150, w * .9 + .1):
-            rpaper(c, -180, -70, 360, 140, 14, "#BFE6F7", depth=10)
+            K.card(c, -200, -80, 400, 160, grid=False)
             text(c, "water", 0, -8, 48, "#1F2A5C")
             text(c, "freezes at 0", 0, 44, 40, "#1F2A5C")
     fall = eio(prog(t, t2[0] + .3, t2[0] + 1.6))
     if w > 0:
         for k in range(5):
-            snowflake_x = 330 + k * 100
-            spark(c, snowflake_x, yy(0) + 50 + 70 * fall, .6, rot=k * 30, color="#FFFFFF", a=int(220 * fall))
+            spark(c, 360 + k * 100, yy(0) + 50 + 70 * fall, .7, rot=k * 30 + t * 40, color="#FFFFFF", a=int(220 * fall))
 
 
 # ---------------------------------------------------------------- 6 pipe vs cheeks
