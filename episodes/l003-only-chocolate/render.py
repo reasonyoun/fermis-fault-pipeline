@@ -164,9 +164,14 @@ def rgb_bytes(img):
     return img.toarray(colorType=skia.kRGB_888x_ColorType).tobytes() if False else img.tobytes() if False else None
 
 
-def raw_frame(img, W_, H_):
+def raw_frame(img, W_, H_, i=0):
     import numpy as np
     a = img.toarray(colorType=skia.kBGRA_8888_ColorType)
+    if os.environ.get("FF_LOOK"):            # opt-in material pass (paper / light), see ff/look.py
+        sys.path.insert(0, str(HERE.parent.parent))
+        from ff import look
+        rgb = np.ascontiguousarray(a[:, :, 2::-1])
+        a = np.dstack([look.apply(rgb, i)[:, :, ::-1], a[:, :, 3:]])
     return a.tobytes()
 
 
@@ -181,7 +186,7 @@ def render_chunk(args):
            "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", "-pix_fmt", "yuv420p", out]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for f in range(a, b):
-        p.stdin.write(raw_frame(r.frame(f / FPS), W_, H_))
+        p.stdin.write(raw_frame(r.frame(f / FPS), W_, H_, f))
     p.stdin.close(); p.wait()
     return out
 
