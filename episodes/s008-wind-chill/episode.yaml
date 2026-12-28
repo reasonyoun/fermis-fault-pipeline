@@ -1,0 +1,34 @@
+id: s008-wind-chill
+format: short
+field: weather + heat transfer (wind chill)
+form: "two warm cocoa mugs (one in front of a fan) with a cooling-curve graph that converges on room temperature, then a skin heat-loss comparison, then a vertical temperature ruler (0 / air / feels-like), then a mittens-on-a-string ending"
+title: "What If Wind Could Freeze Things Colder Than the Air? 🥶"
+core_message: "Wind chill is how fast you lose heat, so objects never cool below the air temperature."
+scenario: The cold-wave news says it feels like minus twenty-two, but the thermometer says minus ten. Leo runs a cocoa-and-fan test and finds that wind only makes things cool faster, never colder than the room. Mia remembers Grandma's mittens on a string.
+everyday_comparisons:
+  - a cocoa mug in front of a fan cooling faster than one without a fan
+  - air at minus ten that feels like minus twenty-two on your face in a strong wind
+  - water that still freezes at zero, not at the feels-like number
+description: |
+  The cold-wave news says it feels like minus 22, but the thermometer says minus 10. Wind chill measures how fast wind steals heat from warm skin, not how cold the air really is. In Leo's cocoa test the fan mug cools faster, yet both mugs end at room temperature. Water still freezes at 0 C, so a car radiator or a pipe never drops below the air temperature. Skin is different, so cover up when it is windy.
+sources:
+  - {title: "NOAA National Weather Service, Cold weather FAQs (wind chill affects only people and animals; objects will not cool below the actual air temperature; wind chill formula)", url: "https://www.weather.gov/safety/cold-faqs"}
+  - {title: "NOAA National Weather Service, Wind Chill (wind chill only shortens the time an object takes to cool to the air temperature; water freezes at 32 F regardless)", url: "https://www.weather.gov/media/lsx/wcm/Winter2008/Wind_Chill.pdf"}
+  - {title: "NOAA JetStream, Wind chill (wind speeds up heat loss from the body; objects do not drop below air temperature)", url: "https://noaa.gov/jetstream/global/wind-chill"}
+facts:
+  - {claim: "Wind chill describes how cold air feels on exposed skin (the rate of heat loss); inanimate objects such as radiators and water pipes will not cool below the actual air temperature, wind only gets them there faster", source: "NWS cold FAQs; NOAA JetStream"}
+  - {claim: "Own calculation with the NWS wind chill formula: air at minus 10 C with a 50 km/h wind feels like about minus 21.7 C on skin; with a 30 km/h wind about minus 19.5 C", check: "own arithmetic", source: "s008 sim/chill.py"}
+  - {claim: "Own model (Newton cooling, illustration): doubling the heat loss rate halves the time a warm cup needs to reach air temperature, but the final temperature is the same", check: "own arithmetic", source: "s008 sim/chill.py"}
+beats:
+  - {id: hook, say: "Can wind make a thermometer colder? Nope.", pad: 0.4, surprise: true}
+  - {id: mia1, say: "The news says it feels like minus twenty-two. But the thermometer says minus ten!", voice: mia, pad: 0.3}
+  - {id: leo1, say: "Easy test. Two cocoas, and one gets a fan.", voice: leo, pad: 0.3}
+  - {id: try1, say: "The fan mug cools down way faster.", pad: 0.3}
+  - {id: try2, say: "But look! Later, both stop at the same room temperature.", pad: 0.4, surprise: true}
+  - {id: calc1, say: "Wind doesn't make things colder. It just hurries the heat away.", pad: 0.3}
+  - {id: calc2, say: "Your warm skin loses heat fast, so you feel the chill.", pad: 0.3}
+  - {id: twist1, say: "Air at minus ten, strong wind, feels like minus twenty-two on your face.", pad: 0.3}
+  - {id: twist2, say: "But water still freezes at zero. Not at minus twenty-two!", pad: 0.4, surprise: true}
+  - {id: real, say: "So a pipe won't get colder, but your cheeks will. Cover up!", pad: 0.4}
+  - {id: end1, say: "Fine. I'll wear my hat. Hot chocolate needs winter anyway.", voice: leo, pad: 0.3}
+  - {id: end2, say: "Grandma's mittens on a string finally make sense.", voice: mia, pad: 0.9}
