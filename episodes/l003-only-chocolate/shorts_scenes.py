@@ -1,5 +1,5 @@
 """L003 Shorts (1080x1920), redrawn vertically with new hooks, order and endings. Keys 'a' (teeth) and 'b' (sailors)."""
-import math, random
+import math, os, random
 import art
 from art import *
 from comps import *
@@ -16,7 +16,52 @@ def vshot(key, name, beats):
     return deco
 
 
-def vkitchen(c, t, X, shelf=True):
+# Design lab 02 (2026-12-28): the room is no longer empty. FF_ROOM lists the extra layers (default "props,rays"; "none" = old room).
+ROOM_LAYERS = set(x for x in os.environ.get("FF_ROOM", "props,rays").split(",") if x and x != "none")
+
+
+def room_props(c, t, X, shelf):
+    """Background props for the vertical kitchen: wall clock, two frames, radiator, plant, rug, toy blocks (+ jars if no shelf)."""
+    if not shelf:
+        rpaper(c, 60, 560, 440, 22, 6, "#9E6B3F", depth=8)
+        for i, (cl, h_) in enumerate((("#E8503A", 70), ("#FFC233", 96), ("#6BB85A", 60), ("#3B7DB8", 80))):
+            rpaper(c, 80 + i * 105, 560 - h_, 72, h_, 12, cl, depth=6)
+            rpaper(c, 86 + i * 105, 560 - h_ - 14, 60, 18, 6, darken(cl, .2), depth=3)
+    with T(c, 250, 760, 1.0):
+        cpaper(c, 0, 0, 80, "#FFF8EA", depth=8)
+        for k in range(12):
+            a = k * math.pi / 6
+            c.drawLine(math.cos(a) * 62, math.sin(a) * 62, math.cos(a) * 72, math.sin(a) * 72, P("#8A7A66", "stroke", 5))
+        c.drawLine(0, 0, 0, -50, P("#22252E", "stroke", 8)); c.drawLine(0, 0, 38, 10, P("#22252E", "stroke", 6))
+    rpaper(c, 690, 600, 110, 140, 6, "#7A4A2A", depth=6); rpaper(c, 702, 612, 86, 116, 4, "#F4A9B8", depth=0, shadow=False)
+    cpaper(c, 745, 660, 26, "#FFE08A", depth=0, shadow=False)
+    rpaper(c, 830, 620, 120, 100, 6, "#7A4A2A", depth=6); rpaper(c, 842, 632, 96, 76, 4, "#BFE6F7", depth=0, shadow=False)
+    paper(c, poly_path([(852, 700), (890, 650), (928, 700)]), "#6BB85A", depth=0, shadow=False)
+    for k in range(7):
+        rpaper(c, 650 + k * 44, 1150, 34, 150, 14, "#E9E2D6", depth=6)
+    rpaper(c, 70, 1220, 120, 110, 18, "#C86A3A", depth=8)
+    for k in range(5):
+        a = -1.9 + k * .45 + .05 * math.sin(t * 1.5 + k)
+        paper(c, oval_path(130 + math.cos(a) * 80, 1200 + math.sin(a) * 90, 30, 64), "#5FA850", depth=4)
+    # floor items stay above the caption band (y 1500-1650) or below it, and low-contrast
+    paper(c, oval_path(560, 1420, 470, 70), "#D9534F", depth=4)
+    paper(c, oval_path(560, 1420, 380, 50), "#F2C14E", depth=0, shadow=False)
+    for (x, y, cl) in ((140, 1820, "#3B7DB8"), (220, 1840, "#6BB85A"), (175, 1760, "#FFC233"), (930, 1810, "#E8503A")):
+        rpaper(c, x - 34, y - 34, 68, 68, 8, cl, depth=6)
+
+
+def room_rays(c, t, X):
+    """Soft sun beams from the window (vkitchen window at 636..944 x 216..484) with drifting dust."""
+    for k, (a, w0) in enumerate(((85, 90), (60, 140), (45, 200))):
+        x0 = 660 + k * 110
+        c.drawPath(poly_path([(x0, 484), (x0 + 120, 484), (x0 - 360 + w0, 1480), (x0 - 360 - w0 * .3, 1480)]), P("#FFF3C4", a=a))
+    for k in range(16):
+        u = (t * .08 + k * .137) % 1
+        x = 700 - u * 380 + 60 * math.sin(k * 3.1 + t * .7); y = 520 + u * 900 + (k * 37) % 90
+        c.drawCircle(x, y, 4 + k % 3, P("#FFFBE6", a=170))
+
+
+def vkitchen(c, t, X, shelf=True, props=True):
     wall(c, X.W, X.H, "#F9E7C0", "#F0D6A2", 110)
     rpaper(c, 620, 200, 340, 300, 14, "#7A4A2A", depth=12)
     rpaper(c, 636, 216, 308, 268, 8, "#BFE8F7", depth=0, shadow=False)
@@ -27,6 +72,8 @@ def vkitchen(c, t, X, shelf=True):
         for i, (cl, h_) in enumerate((("#E8503A", 70), ("#FFC233", 90), ("#6BB85A", 60))):
             rpaper(c, 90 + i * 130, 540 - h_, 80, h_, 12, cl, depth=6)
     table(c, X.W, X.H, 1320)
+    if props and "props" in ROOM_LAYERS: room_props(c, t, X, shelf)   # props=False for a scene whose wall is busy
+    if "rays" in ROOM_LAYERS: room_rays(c, t, X)
 
 
 # ================================================================== SHORT A : TEETH
