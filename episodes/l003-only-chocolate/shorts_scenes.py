@@ -17,7 +17,34 @@ def vshot(key, name, beats):
 
 
 # Design lab 02 (2026-12-28): the room is no longer empty. FF_ROOM lists the extra layers (default "props,rays"; "none" = old room).
-ROOM_LAYERS = set(x for x in os.environ.get("FF_ROOM", "props,rays").split(",") if x and x != "none")
+ROOM_LAYERS = set(x for x in os.environ.get("FF_ROOM", "props,rays,glow").split(",") if x and x != "none")
+
+
+def _halo(c, x, y, r, color, a):
+    """Smooth radial halo (direct Skia gradient, so no rings even in pixel mode)."""
+    p = skia.Paint(AntiAlias=True)
+    p.setShader(skia.GradientShader.MakeRadial((x, y), r, [col(color, a), col(color, int(a * .45)), col(color, 0)], [0.0, 0.4, 1.0]))
+    c.drawCircle(x, y, r, p)
+
+
+def room_glow_back(c, t, X):
+    """Halos on the wall only: drawn before shelf/props so objects keep their colours. Room brightness unchanged."""
+    # (a hanging lamp was tried and dropped: it collided with scene props at the top of the frame)
+    _halo(c, 790, 350, 330, "#FFB84A", 90)             # daylight spilling round the window
+    _halo(c, 860, 290, 120, "#FFD45A", 190)            # sun in the window
+    _halo(c, 800, 1230, 260, "#FF7A2E", 70)            # radiator
+    p = skia.Paint(AntiAlias=True)
+    p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 22)); p.setStyle(skia.Paint.kStroke_Style); p.setStrokeWidth(26)
+    p.setColor(col("#FFB84A", 170))
+    c.drawRect(skia.Rect.MakeLTRB(612, 192, 968, 508), p)   # warm rim around the window frame
+
+
+def room_glow_front(c, t, X):
+    """The glowing things themselves: radiator bars."""
+    if "props" in ROOM_LAYERS:
+        flick = 0.85 + 0.15 * math.sin(t * 9)
+        for k in range(7):
+            c.drawRect(skia.Rect.MakeXYWH(654 + k * 44, 1168, 18, 116), P("#FF6A2A", a=int(230 * flick)))
 
 
 def room_props(c, t, X, shelf):
@@ -67,12 +94,14 @@ def vkitchen(c, t, X, shelf=True, props=True):
     rpaper(c, 636, 216, 308, 268, 8, "#BFE8F7", depth=0, shadow=False)
     cpaper(c, 860, 290, 30, "#FFE08A", depth=0, shadow=False, edge=False)
     c.drawLine(790, 216, 790, 484, P("#7A4A2A", "stroke", 7)); c.drawLine(636, 350, 944, 350, P("#7A4A2A", "stroke", 7))
+    if "glow" in ROOM_LAYERS: room_glow_back(c, t, X)
     if shelf:
         rpaper(c, 60, 540, 440, 22, 6, "#9E6B3F", depth=8)
         for i, (cl, h_) in enumerate((("#E8503A", 70), ("#FFC233", 90), ("#6BB85A", 60))):
             rpaper(c, 90 + i * 130, 540 - h_, 80, h_, 12, cl, depth=6)
     table(c, X.W, X.H, 1320)
     if props and "props" in ROOM_LAYERS: room_props(c, t, X, shelf)   # props=False for a scene whose wall is busy
+    if "glow" in ROOM_LAYERS: room_glow_front(c, t, X)
     if "rays" in ROOM_LAYERS: room_rays(c, t, X)
 
 
