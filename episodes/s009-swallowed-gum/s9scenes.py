@@ -121,7 +121,7 @@ def test(c, t, X):
 
 
 # ---------------------------------------------------------------- 4 ride through the body, then WIPE: myth vs real
-def _tube(c, t, X, c1, wipe_t0):
+def _tube(c, t, X, c1, wipe_t0):  # text is a separate un-clipped layer in pixel mode, so stop labels before the wipe
     K.diagram_bg(c, X, "#7A3B6A", "#C777A8")
     pts = [(140, 380), (900, 380), (900, 700), (180, 700), (180, 1020), (900, 1020), (900, 1340)]
     path = skia.Path().moveTo(*pts[0])
@@ -136,7 +136,7 @@ def _tube(c, t, X, c1, wipe_t0):
     f = min(d / L[i], 1)
     gum(c, pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f, .6, t)
     K.fat_arrow(c, 500, 270, 760, 270, "#FFC233", 28, int(230 * eout(prog(t, c1[0], c1[0] + .5))))
-    label(c, "can't digest it", 540, 1440, 52)
+    if t < wipe_t0: label(c, "can't digest it", 540, 1440, 52)
 
 
 # ---------------------------------------------------------------- 4 ride through the body, then SPLIT-DOOR WIPE: myth (left) vs real (right)
@@ -148,22 +148,23 @@ def ride(c, t, X):
     w = eio(prog(t, wipe_t0, wipe_t0 + .7))
     if w <= 0: return
     xl, xr = 540 * w, 1080 - 540 * w
+    ta = int(255 * prog(w, .85, 1.0))      # panel text ignores clips -> fade in once the doors have closed
     m = eout(prog(t, wipe_t0 + .5, wipe_t0 + 1.5))
     c.save(); c.clipRect(skia.Rect.MakeLTRB(0, 0, xl, X.H))          # MYTH (left)
     K.diagram_bg(c, X, "#6A1F28", "#B8444D")
-    text(c, "MYTH", 270, 330, 90, "#FFFFFF", shadow=8)
+    text(c, "MYTH", 270, 330, 90, "#FFFFFF", shadow=8, a=ta)
     K.card(c, 60, 560, 440, 640, title="years", grid=False)
     for r_ in range(7):
         rpaper(c, 100, 640 + r_ * 62, 360 * min(1, max(0, m * 7 - r_ * .6)), 46, 8, "#E8503A", depth=6)
-    text(c, "7 YEARS", 280, 1160, 56, "#1F2A5C")
+    text(c, "7 YEARS", 280, 1160, 56, "#1F2A5C", a=ta)
     gum(c, 280, 1340, .7)
     c.restore()
     c.save(); c.clipRect(skia.Rect.MakeLTRB(xr, 0, X.W, X.H))        # REAL (right)
     K.diagram_bg(c, X, "#235A3A", "#4FA06E")
-    text(c, "REAL", 810, 330, 90, "#FFFFFF", shadow=8)
+    text(c, "REAL", 810, 330, 90, "#FFFFFF", shadow=8, a=ta)
     K.card(c, 580, 560, 440, 640, title="days", grid=False)
     rpaper(c, 620, 640, 360 * .14 * m, 46, 8, "#6BB85A", depth=6)
-    text(c, "A FEW DAYS", 800, 1160, 50, "#1F2A5C")
+    text(c, "A FEW DAYS", 800, 1160, 50, "#1F2A5C", a=ta)
     gum(c, 800, 1340, .7)
     c.restore()
     if w < 1:
