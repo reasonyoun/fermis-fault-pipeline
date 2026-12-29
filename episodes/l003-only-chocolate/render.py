@@ -116,6 +116,98 @@ def draw_caption(c, t, lines, W_, H_, vertical=False):
     with_alpha(c, clamp(fade), fn)
 
 
+# ------------------------------------------------------------------ captions v2 (2026-12-29, user: "자막이 너무 구려")
+# Drawn AFTER the material pass so letters stay crisp and the box keeps its colour. FF_CAP picks the style:
+#   paper = old paper label + highlighter (drawn before the material pass), outline | sticker | comic = v2 styles.
+CAP = os.environ.get("FF_CAP", "sticker")
+_CAPF = {}
+
+
+def _cap_face(kind):
+    if kind not in _CAPF:
+        paths = {"lilita": [str(HERE.parent.parent / "assets" / "fonts" / "LilitaOne-Regular.ttf")],
+                 "inter": ["/usr/share/fonts/opentype/inter/Inter-Black.otf", "/usr/share/fonts/truetype/inter/Inter-Black.ttf"]}[kind]
+        tf = None
+        for q in paths:
+            if os.path.exists(q): tf = skia.Typeface.MakeFromFile(q); break
+        _CAPF[kind] = tf or art.typeface()
+    return _CAPF[kind]
+
+
+def _cap_paint(color, a=255, stroke=0, blur=0):
+    p = skia.Paint(AntiAlias=True); p.setColor(art.col(color, int(a)))
+    if stroke:
+        p.setStyle(skia.Paint.kStroke_Style); p.setStrokeWidth(stroke); p.setStrokeJoin(skia.Paint.kRound_Join)
+    if blur: p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, blur))
+    return p
+
+
+def active_line(t, lines):
+    for k, l in enumerate(lines):
+        e0 = l["e"] + 0.25
+        if k + 1 < len(lines): e0 = min(e0, lines[k + 1]["s"] - 0.08)
+        e0 = max(e0, l["e"] + 0.04)
+        if l["s"] - 0.03 <= t < e0:
+            return l, e0
+    return None
+
+
+def draw_caption_v2(c, t, lines, W_, H_, style=None):
+    style = style or CAP
+    hit = active_line(t, lines)
+    if not hit: return
+    l, e0 = hit
+    pop = eback(prog(t, l["s"] - 0.03, l["s"] + 0.16), 2.0)
+    fade = 1 - prog(t, e0 - 0.10, e0)
+    if fade <= 0: return
+    words = [w["w"] for w in l["words"]]
+    if style == "outline":
+        f = skia.Font(_cap_face("inter"), 86); words = [w.upper() for w in words]
+    else:
+        f = skia.Font(_cap_face("lilita"), 86)
+    f.setEdging(skia.Font.Edging.kAntiAlias)
+    fs = f.getSize()
+    ws = [f.measureText(w) for w in words]; gap = fs * 0.26
+    rows = [list(range(len(words)))]
+    if sum(ws) + gap * (len(ws) - 1) > W_ * 0.80 and len(words) > 1:
+        best = min(range(1, len(words)), key=lambda h: abs(sum(ws[:h]) - sum(ws[h:])))
+        rows = [list(range(best)), list(range(best, len(words)))]
+    rowh = fs * 1.12
+    rw = [sum(ws[i] for i in r) + gap * (len(r) - 1) for r in rows]
+    bw, bh = max(rw) + 76, rowh * len(rows) + 40
+    cx, cy = W_ / 2, H_ * 0.815
+    cur = None
+    for i, w in enumerate(l["words"]):
+        if w["s"] - 0.02 <= t: cur = i
+    sc = 0.82 + 0.18 * pop
+    c.save(); c.translate(cx, cy + (1 - pop) * 26); c.scale(sc, sc)
+    if style == "sticker": c.rotate(-1.5)
+    a = 255 * fade
+    box = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-bw / 2, -bh / 2, bw, bh), 30, 30)
+    if style == "sticker":
+        c.save(); c.translate(0, 10); c.drawRRect(box, _cap_paint("#0B1020", a * .45, blur=10)); c.restore()
+        c.drawRRect(box, _cap_paint("#1D2B53", a))
+        c.drawRRect(box, _cap_paint("#FFF6E0", a, stroke=7))
+        ink, hi, outl = "#FFFFFF", "#FFD23F", None
+    elif style == "comic":
+        c.save(); c.translate(11, 11); c.drawRRect(box, _cap_paint("#14110F", a)); c.restore()
+        c.drawRRect(box, _cap_paint("#FFD23F", a))
+        c.drawRRect(box, _cap_paint("#14110F", a, stroke=8))
+        ink, hi, outl = "#14110F", "#E8503A", None
+    else:
+        ink, hi, outl = "#FFFFFF", "#FFD23F", "#14213D"
+    for ri, r in enumerate(rows):
+        x = -rw[ri] / 2; y = (ri - (len(rows) - 1) / 2) * rowh + fs * 0.36
+        for i in r:
+            colr = hi if i == cur else ink
+            if outl:
+                c.save(); c.translate(0, 7); c.drawString(words[i], x, y, f, _cap_paint("#000000", a * .35, blur=6)); c.restore()
+                c.drawString(words[i], x, y, f, _cap_paint(outl, a, stroke=15))
+            c.drawString(words[i], x, y, f, _cap_paint(colr, a))
+            x += ws[i] + gap
+    c.restore()
+
+
 # ------------------------------------------------------------------ frame
 class Renderer:
     def __init__(s, W_, H_, shots, span, lines=None, vertical=False, black_tail=None):
@@ -139,7 +231,7 @@ class Renderer:
         c.restore()
         finish(c, s.W, s.H, 0.28)
         if not s.px:
-            if captions and s.lines:
+            if captions and s.lines and CAP == "paper":
                 draw_caption(c, t, s.lines, s.W, s.H, s.vertical)
             return s.surf.makeImageSnapshot()
         img = s.surf.makeImageSnapshot()
@@ -151,7 +243,7 @@ class Renderer:
             bc.save(); bc.setMatrix(skia.Matrix.Scale(art.DIV, art.DIV)); bc.concat(m)
             bc.drawString(txt, x, y, art.font_aa(size), paint)
             bc.restore()
-        if captions and s.lines:
+        if captions and s.lines and CAP == "paper":
             art.PIXEL[0] = False
             try:
                 bc.save(); bc.resetMatrix(); draw_caption(bc, t, s.lines, s.W, s.H, s.vertical); bc.restore()
@@ -164,7 +256,7 @@ def rgb_bytes(img):
     return img.toarray(colorType=skia.kRGB_888x_ColorType).tobytes() if False else img.tobytes() if False else None
 
 
-def raw_frame(img, W_, H_, i=0):
+def raw_frame(img, W_, H_, i=0, t=None, lines=None):
     import numpy as np
     a = img.toarray(colorType=skia.kBGRA_8888_ColorType)
     if os.environ.get("FF_LOOK", "AC_paperlight") not in ("", "0", "none"):   # material pass, default paper+light (2026-12-28), FF_LOOK=none turns it off; see ff/look.py
@@ -172,6 +264,11 @@ def raw_frame(img, W_, H_, i=0):
         from ff import look
         rgb = np.ascontiguousarray(a[:, :, 2::-1])
         a = np.dstack([look.apply(rgb, i)[:, :, ::-1], a[:, :, 3:]])
+    if lines and t is not None and CAP != "paper":   # v2 captions go on top of the material pass
+        a = np.ascontiguousarray(a)
+        surf = skia.Surface(a, colorType=skia.kBGRA_8888_ColorType)
+        draw_caption_v2(surf.getCanvas(), t, lines, W_, H_)
+        surf.flushAndSubmit()
     return a.tobytes()
 
 
@@ -186,7 +283,7 @@ def render_chunk(args):
            "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", "-pix_fmt", "yuv420p", out]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for f in range(a, b):
-        p.stdin.write(raw_frame(r.frame(f / FPS), W_, H_, f))
+        p.stdin.write(raw_frame(r.frame(f / FPS), W_, H_, f, f / FPS, lines))
     p.stdin.close(); p.wait()
     return out
 
