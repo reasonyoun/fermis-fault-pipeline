@@ -1,0 +1,88 @@
+{
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Swallowed gum stays inside you for seven years? Nope!",
+   "dur": 4.4,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "mia1",
+   "say": "Grandma says gum stays seven years! Leo, did you just swallow yours?",
+   "dur": 5.412292,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "leo1",
+   "say": "Gulp. Relax. Let's test it in sour juice, like a stomach.",
+   "dur": 5.475792,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "try1",
+   "say": "The sugar cube melts away in the sour cup.",
+   "dur": 2.74,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "try2",
+   "say": "But the gum? Still a rubbery blob!",
+   "dur": 3.56,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "calc1",
+   "say": "Gum base can't be digested. It just rides along and slides out.",
+   "dur": 4.42,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "calc2",
+   "say": "Doctors say days, not seven years!",
+   "dur": 3.4,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "twist1",
+   "say": "One piece a day for seven years is about two thousand five hundred pieces.",
+   "dur": 4.38,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "twist2",
+   "say": "That's five liters of gum. A stomach holds about one!",
+   "dur": 4.48,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "real",
+   "say": "So no seven-year gum ball. Still, spit it in the trash.",
+   "dur": 4.08,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "end1",
+   "say": "Phew. Grandma's story was just a story.",
+   "dur": 3.275958,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "end2",
+   "say": "She also swears carrots give night vision. Next test?",
+   "dur": 4.793417,
+   "pad": 0.9,
+   "lead": 0.0
+  }
+ ]
+}
