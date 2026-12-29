@@ -1,0 +1,34 @@
+id: s009-swallowed-gum
+format: short
+field: body + digestion (swallowed gum)
+form: "kitchen kids, then a sour-juice cup test (sugar cube melts, gum stays), then a split-screen wipe comparing the 7-year myth with a few real days, then a pile of 2,500 gums overflowing a one-liter stomach, then a trash-can ending"
+title: "What If You Swallow Gum? It Does NOT Stay 7 Years 🫧"
+core_message: "Swallowed gum is not digested, but it just rides through and leaves within days, not seven years."
+scenario: Grandma says swallowed gum stays seven years. Leo gulps his gum by accident, then tests it in a cup of sour juice next to a sugar cube. Mia does the math on seven years of gum.
+everyday_comparisons:
+  - a sugar cube melting away in sour juice while a gum blob stays rubbery
+  - one piece of gum a day for seven years piling up bigger than a one-liter water bottle
+  - a stomach that holds about as much as one bottle of water
+description: |
+  Grandma says swallowed gum stays inside you for seven years. Leo gulped his by accident, so we tested it. In a cup of sour juice the sugar cube melts away, but the gum blob stays rubbery because gum base cannot be digested. Doctors say it simply rides through and leaves in days, not years. Seven years of one piece a day would be about 2,500 pieces, far more than a stomach holds. Still, spit it in the trash.
+sources:
+  - {title: "Mayo Clinic, Swallowing gum: Is it harmful? (gum can't be digested; it moves relatively intact through the digestive system and passes out in stool)", url: "https://www.mayoclinic.org/diseases-conditions/indigestion/expert-answers/digestive-system/faq-20058446"}
+  - {title: "Scientific American, Fact or Fiction: Chewing Gum Takes Seven Years to Digest (the seven-year idea has little basis in fact; gum base is mostly indigestible and usually passes within about a week)", url: "https://www.scientificamerican.com/article/fact-or-fiction-chewing-gum-takes-seven-years-to-digest/"}
+  - {title: "Nemours KidsHealth, Swallowed Gum (gum is not digested, passes through; large amounts with constipation rarely cause blockages)", url: "https://kidshealth.org/en/parents/swallowed-gum.html"}
+facts:
+  - {claim: "The body cannot digest gum base; swallowed gum moves through the digestive system relatively intact and leaves in stool, usually within days. The seven-year idea is a myth", source: "Mayo Clinic; Scientific American; Nemours"}
+  - {claim: "Own calculation: seven years is 2,555 days; one piece a day means 2,555 pieces; at about 2 mL per chewed piece that is roughly 5 liters, while a stomach holds about 1 liter", check: "own arithmetic", source: "s009 sim/gum.py"}
+  - {claim: "Rare risk: large amounts of swallowed gum together with constipation have blocked children's intestines, so do not swallow gum on purpose or often", source: "Mayo Clinic; Nemours; Pediatrics 1998 case report via Scientific American"}
+beats:
+  - {id: hook, say: "Swallowed gum stays inside you for seven years? Nope!", pad: 0.4, surprise: true}
+  - {id: mia1, say: "Grandma says gum stays seven years! Leo, did you just swallow yours?", voice: mia, pad: 0.3}
+  - {id: leo1, say: "Gulp. Relax. Let's test it in sour juice, like a stomach.", voice: leo, pad: 0.3}
+  - {id: try1, say: "The sugar cube melts away in the sour cup.", pad: 0.3}
+  - {id: try2, say: "But the gum? Still a rubbery blob!", pad: 0.4, surprise: true}
+  - {id: calc1, say: "Gum base can't be digested. It just rides along and slides out.", pad: 0.3}
+  - {id: calc2, say: "Doctors say days, not seven years!", pad: 0.4, surprise: true}
+  - {id: twist1, say: "One piece a day for seven years is about two thousand five hundred pieces.", pad: 0.3}
+  - {id: twist2, say: "That's five liters of gum. A stomach holds about one!", pad: 0.4, surprise: true}
+  - {id: real, say: "So no seven-year gum ball. Still, spit it in the trash.", pad: 0.4}
+  - {id: end1, say: "Phew. Grandma's story was just a story.", voice: leo, pad: 0.3}
+  - {id: end2, say: "She also swears carrots give night vision. Next test?", voice: mia, pad: 0.9}

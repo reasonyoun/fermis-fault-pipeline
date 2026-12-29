@@ -1,0 +1,2 @@
+days 2555 pieces 2555 volume 5.1 L stomach 1.0 L; ratio 5.1x
+real passage: a few days (say 2 days) vs 2555 days -> about 1277x shorter
