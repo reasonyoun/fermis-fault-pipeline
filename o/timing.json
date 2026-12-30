@@ -1,0 +1,88 @@
+{
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Eat eight carrots a day, and your palms turn orange!",
+   "dur": 3.76,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "mia1",
+   "say": "Grandma says carrots give night vision! Leo, you hate carrots.",
+   "dur": 4.846625,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "leo1",
+   "say": "Yep. So paper Leo eats them for twenty-one days.",
+   "dur": 4.52525,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "try1",
+   "say": "Day one, nothing. Day ten, a little glow.",
+   "dur": 3.94,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "try2",
+   "say": "Day twenty-one. Orange palms and nose! But the eyes stay white.",
+   "dur": 5.52,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "calc1",
+   "say": "Each carrot has about four milligrams of orange beta-carotene.",
+   "dur": 3.86,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "calc2",
+   "say": "Thirty a day for weeks tints skin. That's eight carrots!",
+   "dur": 4.92,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "twist1",
+   "say": "It's harmless and fades. But can paper Leo see in the dark?",
+   "dur": 4.5,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "twist2",
+   "say": "Nope! The myth was a wartime story, to hide a radar secret.",
+   "dur": 4.68,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "real",
+   "say": "So a few carrots are great. Eight a day is just orange hands.",
+   "dur": 4.76,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "end1",
+   "say": "I'm sticking with carrot cake.",
+   "dur": 2.15,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "end2",
+   "say": "Grandma just mailed a box. It's heavy, and orange?",
+   "dur": 4.375333,
+   "pad": 0.9,
+   "lead": 0.0
+  }
+ ]
+}
