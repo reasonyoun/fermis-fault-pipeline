@@ -1,13 +1,13 @@
 [
  {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "shorts": [
    {
     "q": "why isn't the ocean explored",
     "sources": [
      "yt_autocomplete"
     ],
-    "ac_hits": 12,
+    "ac_hits": 11,
     "ac_best_rank": 0,
     "field": "earth_science",
     "format": "why",
@@ -17,24 +17,24 @@
     "score": 10.34,
     "comp": {
      "ok": true,
-     "median_views": 767452,
-     "max_views": 4470018,
+     "median_views": 767500,
+     "max_views": 4516837,
      "recent_100k_hits": 0,
      "on_topic_results": 0,
      "top": [
       {
        "title": "The Real Reason Why We Don't Explore The Oceans | Unveiled",
-       "views": 807608,
+       "views": 807652,
        "age_y": 5.0
       },
       {
        "title": "Why We Can't Truly Explore the Antarctic Ocean",
-       "views": 1334792,
+       "views": 1336765,
        "age_y": 5.0
       },
       {
        "title": "Why We Can't Truly Explore The Deep Ocean",
-       "views": 83718,
+       "views": 83907,
        "age_y": 5.0
       }
      ]
@@ -43,7 +43,7 @@
   ]
  },
  {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "shorts": [
    {
     "q": "how big is the fire in canada",
@@ -55,29 +55,29 @@
     "field": "chemistry",
     "format": "explain",
     "kid_fit": 2.1,
-    "demand": 5.8,
+    "demand": 5.91,
     "competition": 0.0,
-    "score": 8.95,
+    "score": 9.06,
     "comp": {
      "ok": true,
-     "median_views": 63023,
-     "max_views": 882573,
+     "median_views": 80557,
+     "max_views": 882636,
      "recent_100k_hits": 0,
      "on_topic_results": 0,
      "top": [
       {
-       "title": "Dramatic video: Man drives through flames and smoke in Canada wildfires",
-       "views": 58908,
+       "title": "Canada On Fire: Fighting the Largest Canadian Wildfire in Recorded History | Foreign Correspondent",
+       "views": 882636,
        "age_y": 5.0
       },
       {
-       "title": "Canadian Wildfires Out Of Control",
-       "views": 69623,
+       "title": "Dramatic video: Man drives through flames and smoke in Canada wildfires",
+       "views": 58935,
        "age_y": 5.0
       },
       {
        "title": "What is causing all the wildfires in Canada?",
-       "views": 168622,
+       "views": 168631,
        "age_y": 5.0
       }
      ]
@@ -86,7 +86,7 @@
   ]
  },
  {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "shorts": [
    {
     "q": "why is the sky smoky",
@@ -99,23 +99,23 @@
     "format": "why",
     "kid_fit": 1.3,
     "demand": 7.62,
-    "competition": 1.2,
-    "score": 8.37,
+    "competition": 0.6,
+    "score": 8.97,
     "comp": {
      "ok": true,
      "median_views": 26117,
-     "max_views": 469968,
+     "max_views": 480438,
      "recent_100k_hits": 0,
-     "on_topic_results": 2,
+     "on_topic_results": 1,
      "top": [
       {
-       "title": "Why Is the Sky Smoky? 🌫️ | Wildfires, Smoke, PM2.5 & Air Quality for Kids | STEM Science Song",
-       "views": 141,
+       "title": "Why the wildfire smoke is DANGEROUS for everyone | Doctor explains",
+       "views": 37760,
        "age_y": 5.0
       },
       {
-       "title": "Smoke In the Sky",
-       "views": 469968,
+       "title": "Why Is the Sky Smoky? 🌫️ | Wildfires, Smoke, PM2.5 & Air Quality for Kids | STEM Science Song",
+       "views": 141,
        "age_y": 5.0
       },
       {
@@ -129,72 +129,10 @@
   ]
  },
  {
-  "date": "2027-01-02",
-  "shorts": [
-   {
-    "q": "what if a quasi star replaced the sun",
-    "sources": [
-     "yt_autocomplete"
-    ],
-    "ac_hits": 1,
-    "ac_best_rank": 0,
-    "field": "astronomy",
-    "format": "what_if",
-    "kid_fit": 2.1,
-    "demand": 4.0,
-    "competition": 0.0,
-    "score": 7.15
-   }
-  ]
- },
- {
   "date": "2027-01-03",
   "shorts": [
    {
-    "q": "why does ice help swelling",
-    "sources": [
-     "yt_autocomplete"
-    ],
-    "ac_hits": 3,
-    "ac_best_rank": 0,
-    "field": "thermodynamics",
-    "format": "why",
-    "kid_fit": 1.3,
-    "demand": 7.57,
-    "competition": 1.2,
-    "score": 8.32,
-    "comp": {
-     "ok": true,
-     "median_views": 36788,
-     "max_views": 543596,
-     "recent_100k_hits": 0,
-     "on_topic_results": 2,
-     "top": [
-      {
-       "title": "How Does Icing an Injury Help?",
-       "views": 543596,
-       "age_y": 5.0
-      },
-      {
-       "title": "Does ice really reduce swelling and speed up healing?",
-       "views": 211,
-       "age_y": 5.0
-      },
-      {
-       "title": "Does Ice Help Inflammation?",
-       "views": 353,
-       "age_y": 5.0
-      }
-     ]
-    }
-   }
-  ]
- },
- {
-  "date": "2027-01-04",
-  "shorts": [
-   {
-    "q": "what if the moon didn't exist",
+    "q": "what if the moon left earth's orbit",
     "sources": [
      "yt_autocomplete"
     ],
@@ -210,45 +148,107 @@
   ]
  },
  {
-  "date": "2027-01-05",
+  "date": "2027-01-04",
   "shorts": [
    {
-    "q": "why does ice expand",
+    "q": "why does ice help swelling",
     "sources": [
      "yt_autocomplete"
     ],
-    "ac_hits": 4,
-    "ac_best_rank": 1,
+    "ac_hits": 3,
+    "ac_best_rank": 0,
     "field": "thermodynamics",
     "format": "why",
     "kid_fit": 1.3,
-    "demand": 8.87,
-    "competition": 2.7,
-    "score": 8.12,
+    "demand": 7.42,
+    "competition": 1.2,
+    "score": 8.17,
     "comp": {
      "ok": true,
-     "median_views": 185104,
-     "max_views": 2521413,
+     "median_views": 26046,
+     "max_views": 543658,
      "recent_100k_hits": 0,
      "on_topic_results": 2,
      "top": [
       {
-       "title": "Freezing water expands. What if you don't let it?",
-       "views": 2521413,
+       "title": "How Does Icing an Injury Help?",
+       "views": 543658,
        "age_y": 5.0
       },
       {
-       "title": "Why does water expand when it freezes? - Naked Science Scrapbook",
-       "views": 249797,
+       "title": "Does Ice Help Inflammation?",
+       "views": 355,
        "age_y": 5.0
       },
       {
-       "title": "Why Ice Expands",
-       "views": 20,
+       "title": "Does ice reduce swelling or not?  Should you ice after an acute injury?",
+       "views": 15294,
        "age_y": 5.0
       }
      ]
     }
+   }
+  ]
+ },
+ {
+  "date": "2027-01-05",
+  "shorts": [
+   {
+    "q": "what happens if you don't brush your teeth",
+    "sources": [
+     "yt_autocomplete"
+    ],
+    "ac_hits": 4,
+    "ac_best_rank": 2,
+    "field": "general",
+    "format": "what_if",
+    "kid_fit": 1.3,
+    "demand": 9.2,
+    "competition": 3.6,
+    "score": 7.55,
+    "comp": {
+     "ok": true,
+     "median_views": 1491626,
+     "max_views": 19042392,
+     "recent_100k_hits": 0,
+     "on_topic_results": 1,
+     "top": [
+      {
+       "title": "What if you didn’t brush your teeth for a year? - Justin Merritt",
+       "views": 1445413,
+       "age_y": 5.0
+      },
+      {
+       "title": "Here's What Happens If You Stopped Brushing Your Teeth",
+       "views": 5521570,
+       "age_y": 5.0
+      },
+      {
+       "title": "What Happens If You Never Brush Your Teeth Again?",
+       "views": 1357508,
+       "age_y": 5.0
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "date": "2027-01-06",
+  "shorts": [
+   {
+    "q": "how do animals fart",
+    "sources": [
+     "yt_autocomplete"
+    ],
+    "ac_hits": 1,
+    "ac_best_rank": 0,
+    "field": "biology",
+    "format": "explain",
+    "kid_fit": 2.1,
+    "demand": 4.0,
+    "competition": 0.0,
+    "score": 7.15
    }
   ]
  }
