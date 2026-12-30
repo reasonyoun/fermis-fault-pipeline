@@ -1,0 +1,34 @@
+id: s010-carrot-orange
+format: short
+field: body + food (carrots, beta-carotene, night vision)
+form: "result-first open (orange palms at 0s, then a rewind to day 0), then kitchen kids, then a paper-Leo 21-day palm color ladder, then a carrots-per-day calculation card, then a night-vision myth card with a radar-secret twist, then a kitchen ending with a mystery box"
+title: "What If You Eat 8 Carrots a Day? Your Hands Turn ORANGE 🥕"
+core_message: "Eight carrots a day for weeks can tint skin orange, but carrots will not give you night vision."
+scenario: Grandma swears carrots give night vision. Leo hates carrots, so paper Leo eats them for 21 days while Mia tracks his palms. The color changes, the night vision does not.
+everyday_comparisons:
+  - eight carrots a day for three weeks is about 168 carrots, roughly ten kilograms, more than a big bag of rice
+  - two carrots as a normal snack is only about a quarter of the daily amount that tints skin
+  - orange palms but white eyes, the way a harmless color change looks different from jaundice
+description: |
+  Grandma swears carrots give night vision. Leo hates carrots, so paper Leo ate them for us. Each carrot has about 4 mg of orange beta-carotene, and roughly 30 mg a day (about 8 carrots) for weeks can tint palms and the nose. It is harmless and fades, and the eye whites stay white. Night vision? No: Britain used the carrot story in WWII to hide a radar secret.
+sources:
+  - {title: "StatPearls (NCBI), Carotenemia (more than 30 mg/day of carotene for a prolonged period; palms, soles, nose and forehead first; spares the whites of the eyes; benign)", url: "https://www.ncbi.nlm.nih.gov/books/NBK534878/"}
+  - {title: "Cleveland Clinic, Can eating too many carrots turn your skin orange? (about 4 mg beta-carotene per medium carrot; harmless; fades in weeks to months)", url: "https://health.clevelandclinic.org/can-eating-too-many-carrots-turn-your-skin-orange"}
+  - {title: "Smithsonian Magazine, Carrots can't help you see in the dark (WWII propaganda myth; vitamin A fixes deficiency but does not strengthen healthy eyesight)", url: "https://www.smithsonianmag.com/history/carrots-cant-help-you-see-in-the-dark-heres-how-a-world-war-ii-propaganda-campaign-popularized-the-myth-28812484/"}
+facts:
+  - {claim: "Carotenemia: more than 30 mg a day of carotene for a prolonged period can tint skin yellow-orange, first on palms, soles, nose and forehead; harmless, spares the whites of the eyes, fades over weeks to months", source: "StatPearls; Cleveland Clinic"}
+  - {claim: "Own calculation: 30 mg / 4 mg per carrot = 7.5, so about 8 carrots a day; 8 x 21 days = 168 carrots, about 10 kg at 61 g each; two carrots a day is about 27 percent of the 30 mg line", check: "own arithmetic", source: "s010 sim/carrot.py"}
+  - {claim: "Vitamin A deficiency causes night blindness, but extra carrots do not improve vision in healthy people. The myth was popularised in WWII by the UK Ministry of Information to hide airborne interception radar", source: "Smithsonian Magazine"}
+beats:
+  - {id: hook, say: "Eat eight carrots a day, and your palms turn orange!", pad: 0.4, surprise: true}
+  - {id: mia1, say: "Grandma says carrots give night vision! Leo, you hate carrots.", voice: mia, pad: 0.3}
+  - {id: leo1, say: "Yep. So paper Leo eats them for twenty-one days.", voice: leo, pad: 0.3}
+  - {id: try1, say: "Day one, nothing. Day ten, a little glow.", pad: 0.3}
+  - {id: try2, say: "Day twenty-one. Orange palms and nose! But the eyes stay white.", pad: 0.4, surprise: true}
+  - {id: calc1, say: "Each carrot has about four milligrams of orange beta-carotene.", pad: 0.3}
+  - {id: calc2, say: "Thirty a day for weeks tints skin. That's eight carrots!", pad: 0.4, surprise: true}
+  - {id: twist1, say: "It's harmless and fades. But can paper Leo see in the dark?", pad: 0.3}
+  - {id: twist2, say: "Nope! The myth was a wartime story, to hide a radar secret.", pad: 0.4, surprise: true}
+  - {id: real, say: "So a few carrots are great. Eight a day is just orange hands.", pad: 0.4}
+  - {id: end1, say: "I'm sticking with carrot cake.", voice: leo, pad: 0.3}
+  - {id: end2, say: "Grandma just mailed a box. It's heavy, and orange?", voice: mia, pad: 0.9}
