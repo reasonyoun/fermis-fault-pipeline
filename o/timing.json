@@ -1,0 +1,88 @@
+{
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Never cut your hair? It still stops before one meter!",
+   "dur": 4.16,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "mia1",
+   "say": "Grandma says never cut it, and it grows like Rapunzel's!",
+   "dur": 3.432292,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "leo1",
+   "say": "So paper Leo grows a yarn wig. One centimeter a month!",
+   "dur": 4.956417,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "try1",
+   "say": "Year one, twelve centimeters. Year three, past his shoulders.",
+   "dur": 5.1,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "try2",
+   "say": "Year seven, as long as a baseball bat! Then, stop.",
+   "dur": 4.4,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "calc1",
+   "say": "Every hair has its own timer. It grows two to seven years.",
+   "dur": 4.22,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "calc2",
+   "say": "Then it rests and falls out. A hundred hairs, every day!",
+   "dur": 5.2,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "twist1",
+   "say": "So even uncut hair tops out under about a meter.",
+   "dur": 3.86,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "twist2",
+   "say": "And each empty spot already has a new hair growing!",
+   "dur": 3.68,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "real",
+   "say": "Grow, rest, fall, repeat. Your hair resets, so it never runs away.",
+   "dur": 5.56,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "end1",
+   "say": "I'm keeping mine short. Shampoo is cheaper.",
+   "dur": 3.036333,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "end2",
+   "say": "Grandma's box came! Oranges, and an orange ribbon for me.",
+   "dur": 5.013583,
+   "pad": 0.9,
+   "lead": 0.0
+  }
+ ]
+}
