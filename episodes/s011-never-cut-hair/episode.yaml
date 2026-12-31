@@ -1,0 +1,34 @@
+id: s011-never-cut-hair
+format: short
+field: body (hair growth cycle)
+form: "hook with a hair-length ruler hitting a STOP line, then kitchen kids, then a 3-step stacked ladder (1/3 growth rate, 2/3 each-hair timer, 3/3 the cap and the reset), then a grow-rest-fall-renew wheel, then a kitchen ending that opens Grandma's box"
+title: "What If You Never Cut Your Hair? It STOPS Before 1 Meter 💇"
+core_message: "Even if you never cut it, hair stops growing at some length, because every hair has its own growth timer."
+scenario: Grandma says never cut your hair and it grows like Rapunzel's. Mia wants it, so paper Leo grows a yarn wig. Hair grows about one centimeter a month, but each hair stops after a few years and falls out, so the length tops out.
+everyday_comparisons:
+  - one centimeter a month is about twelve centimeters in a year, roughly a pencil's length
+  - seven years of growth is about eighty-four centimeters, about as long as a baseball bat
+  - up to a hundred hairs falling a day is like a small handful, and new ones are already growing
+description: |
+  Grandma says never cut your hair and it grows like Rapunzel's. Mia wants it, so paper Leo grows a yarn wig. Scalp hair grows about 1 cm a month, but every hair has its own timer: it grows for roughly 2 to 7 years, rests, then falls out while a new one starts. So even uncut hair stops somewhere under about a meter (for most people, much less). Normal shedding is up to about 100 hairs a day.
+sources:
+  - {title: "Wikipedia, Human hair growth (about 1 cm a month; growth phase 3 to 5 years; 85 to 90 percent of scalp hairs growing; 50 to 100 hairs shed a day)", url: "https://en.wikipedia.org/wiki/Human_hair_growth"}
+  - {title: "US Trichology, Hair growth cycle stages (growth phase 2 to 7 years, about 1 cm per month, shedding 50 to 100 hairs a day citing the American Academy of Dermatology)", url: "https://www.ustrichology.org/blog/hair-growth-cycle-stages"}
+  - {title: "Cleveland Clinic, Telogen effluvium (growth phase up to about 4 years; 80 to 90 percent of hairs growing; normal shedding up to 100 strands a day)", url: "https://my.clevelandclinic.org/health/diseases/24486-telogen-effluvium"}
+facts:
+  - {claim: "Scalp hair grows about 1 cm a month; each hair grows for roughly 2 to 7 years (sources vary: up to about 4 to 7), then rests and falls out while a new hair starts", source: "Wikipedia; US Trichology; Cleveland Clinic"}
+  - {claim: "Own calculation: 1 cm x 12 months x 7 years = 84 cm as an upper bound (about a baseball bat); a typical 3 to 5 years gives about 36 to 60 cm", check: "own arithmetic", source: "s011 sim/hair.py"}
+  - {claim: "Normal shedding is up to about 100 hairs a day, and most scalp hairs (80 to 90 percent) are in the growth phase at any time", source: "Cleveland Clinic; Wikipedia"}
+beats:
+  - {id: hook, say: "Never cut your hair? It still stops before one meter!", pad: 0.4, surprise: true}
+  - {id: mia1, say: "Grandma says never cut it, and it grows like Rapunzel's!", voice: mia, pad: 0.3}
+  - {id: leo1, say: "So paper Leo grows a yarn wig. One centimeter a month!", voice: leo, pad: 0.3}
+  - {id: try1, say: "Year one, twelve centimeters. Year three, past his shoulders.", pad: 0.3}
+  - {id: try2, say: "Year seven, as long as a baseball bat! Then, stop.", pad: 0.4, surprise: true}
+  - {id: calc1, say: "Every hair has its own timer. It grows two to seven years.", pad: 0.3}
+  - {id: calc2, say: "Then it rests and falls out. A hundred hairs, every day!", pad: 0.4, surprise: true}
+  - {id: twist1, say: "So even uncut hair tops out under about a meter.", pad: 0.3}
+  - {id: twist2, say: "And each empty spot already has a new hair growing!", pad: 0.4, surprise: true}
+  - {id: real, say: "Grow, rest, fall, repeat. Your hair resets, so it never runs away.", pad: 0.4}
+  - {id: end1, say: "I'm keeping mine short. Shampoo is cheaper.", voice: leo, pad: 0.3}
+  - {id: end2, say: "Grandma's box came! Oranges, and an orange ribbon for me.", voice: mia, pad: 0.9}
