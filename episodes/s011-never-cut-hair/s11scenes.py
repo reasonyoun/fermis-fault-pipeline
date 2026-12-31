@@ -157,7 +157,7 @@ def grow(c, t, X):
         text(c, "WIG LENGTH", 0, -34, 36, "#E8503A"); text(c, f"{int(cur)} cm", 0, 62, 92, "#1F2A5C")
     if t > a2[0] + 1.2:
         e = eout(prog(t, a2[0] + 1.2, a2[0] + 1.8))
-        label(c, "= a baseball bat!", 400, 1640, 54, a=int(255 * e))
+        label(c, "= a baseball bat!", 400, 1420, 54, a=int(255 * e))
 
 
 # ---------------------------------------------------------------- 4 STEP 2/3: each hair has its own timer, then falls
@@ -185,10 +185,10 @@ def timer(c, t, X):
         for q in range(14):
             ph = ((t - c2[0]) * .55 + q * .13) % 1.0
             x_ = 160 + (q * 61) % 760
-            y_ = 960 + ph * 520
+            y_ = 960 + ph * 330
             with T(c, x_, y_, 1.0, rot=70 + q * 9):
                 rpaper(c, -3, -42, 6, 84, 3, HAIR, depth=0, shadow=False, alpha=int(230 * e * (1 - ph * .7)))
-        with T(c, 540, 1500, .9 + .1 * e):
+        with T(c, 540, 1360, .9 + .1 * e):
             rpaper(c, -300, -66, 600, 132, 24, "#E8503A", depth=12, alpha=int(255 * e))
             text(c, "up to 100 / day", 0, 24, 70, "#FFF6E0", a=int(255 * e))
 
