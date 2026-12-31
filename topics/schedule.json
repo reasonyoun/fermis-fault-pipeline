@@ -1,13 +1,13 @@
 [
  {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "shorts": [
    {
     "q": "why isn't the ocean explored",
     "sources": [
      "yt_autocomplete"
     ],
-    "ac_hits": 11,
+    "ac_hits": 15,
     "ac_best_rank": 0,
     "field": "earth_science",
     "format": "why",
@@ -17,67 +17,24 @@
     "score": 10.34,
     "comp": {
      "ok": true,
-     "median_views": 767500,
-     "max_views": 4516837,
+     "median_views": 767527,
+     "max_views": 4552925,
      "recent_100k_hits": 0,
      "on_topic_results": 0,
      "top": [
       {
        "title": "The Real Reason Why We Don't Explore The Oceans | Unveiled",
-       "views": 807652,
+       "views": 807678,
        "age_y": 5.0
       },
       {
        "title": "Why We Can't Truly Explore the Antarctic Ocean",
-       "views": 1336765,
+       "views": 1338312,
        "age_y": 5.0
       },
       {
        "title": "Why We Can't Truly Explore The Deep Ocean",
-       "views": 83907,
-       "age_y": 5.0
-      }
-     ]
-    }
-   }
-  ]
- },
- {
-  "date": "2027-01-01",
-  "shorts": [
-   {
-    "q": "how big is the fire in canada",
-    "sources": [
-     "yt_autocomplete"
-    ],
-    "ac_hits": 1,
-    "ac_best_rank": 0,
-    "field": "chemistry",
-    "format": "explain",
-    "kid_fit": 2.1,
-    "demand": 5.91,
-    "competition": 0.0,
-    "score": 9.06,
-    "comp": {
-     "ok": true,
-     "median_views": 80557,
-     "max_views": 882636,
-     "recent_100k_hits": 0,
-     "on_topic_results": 0,
-     "top": [
-      {
-       "title": "Canada On Fire: Fighting the Largest Canadian Wildfire in Recorded History | Foreign Correspondent",
-       "views": 882636,
-       "age_y": 5.0
-      },
-      {
-       "title": "Dramatic video: Man drives through flames and smoke in Canada wildfires",
-       "views": 58935,
-       "age_y": 5.0
-      },
-      {
-       "title": "What is causing all the wildfires in Canada?",
-       "views": 168631,
+       "views": 84065,
        "age_y": 5.0
       }
      ]
@@ -89,33 +46,142 @@
   "date": "2027-01-02",
   "shorts": [
    {
+    "q": "what happens if you eat poop",
+    "sources": [
+     "yt_autocomplete"
+    ],
+    "ac_hits": 1,
+    "ac_best_rank": 0,
+    "field": "biology",
+    "format": "what_if",
+    "kid_fit": 2.1,
+    "demand": 6.15,
+    "competition": 0.6,
+    "score": 8.7,
+    "comp": {
+     "ok": true,
+     "median_views": 140570,
+     "max_views": 140570,
+     "recent_100k_hits": 0,
+     "on_topic_results": 1,
+     "top": [
+      {
+       "title": "Why Do People Eat Human Poop?",
+       "views": 140570,
+       "age_y": 5.0
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "date": "2027-01-03",
+  "shorts": [
+   {
+    "q": "why do birds tuck paper",
+    "sources": [
+     "yt_autocomplete"
+    ],
+    "ac_hits": 2,
+    "ac_best_rank": 2,
+    "field": "materials",
+    "format": "why",
+    "kid_fit": 2.1,
+    "demand": 6.22,
+    "competition": 0.0,
+    "score": 9.37,
+    "comp": {
+     "ok": true,
+     "median_views": 103553,
+     "max_views": 103553,
+     "recent_100k_hits": 0,
+     "on_topic_results": 0,
+     "top": [
+      {
+       "title": "Lovebird Makes Pretty Paper Tail || ViralHog",
+       "views": 103553,
+       "age_y": 5.0
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "date": "2027-01-04",
+  "shorts": [
+   {
+    "q": "how hot and cold water faucet works",
+    "sources": [
+     "yt_autocomplete"
+    ],
+    "ac_hits": 1,
+    "ac_best_rank": 0,
+    "field": "thermodynamics",
+    "format": "number",
+    "kid_fit": 2.5,
+    "demand": 5.87,
+    "competition": 1.8,
+    "score": 7.82,
+    "comp": {
+     "ok": true,
+     "median_views": 74638,
+     "max_views": 1359559,
+     "recent_100k_hits": 0,
+     "on_topic_results": 3,
+     "top": [
+      {
+       "title": "How a Thermostatic Mixing Valve Works (And Why You Need One)",
+       "views": 88636,
+       "age_y": 5.0
+      },
+      {
+       "title": "Fix shower faucet that is only hot or cold. Valve cartridge replacement.",
+       "views": 1359559,
+       "age_y": 5.0
+      },
+      {
+       "title": "How does the faucet switch between hot and cold water",
+       "views": 2371,
+       "age_y": 5.0
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "date": "2027-01-05",
+  "shorts": [
+   {
     "q": "why is the sky smoky",
     "sources": [
      "yt_autocomplete"
     ],
     "ac_hits": 5,
-    "ac_best_rank": 2,
+    "ac_best_rank": 0,
     "field": "general",
     "format": "why",
     "kid_fit": 1.3,
-    "demand": 7.62,
-    "competition": 0.6,
-    "score": 8.97,
+    "demand": 8.17,
+    "competition": 1.2,
+    "score": 8.92,
     "comp": {
      "ok": true,
-     "median_views": 26117,
-     "max_views": 480438,
+     "median_views": 14763,
+     "max_views": 490703,
      "recent_100k_hits": 0,
-     "on_topic_results": 1,
+     "on_topic_results": 2,
      "top": [
-      {
-       "title": "Why the wildfire smoke is DANGEROUS for everyone | Doctor explains",
-       "views": 37760,
-       "age_y": 5.0
-      },
       {
        "title": "Why Is the Sky Smoky? 🌫️ | Wildfires, Smoke, PM2.5 & Air Quality for Kids | STEM Science Song",
        "views": 141,
+       "age_y": 5.0
+      },
+      {
+       "title": "Smoke In the Sky",
+       "views": 490703,
        "age_y": 5.0
       },
       {
@@ -129,26 +195,26 @@
   ]
  },
  {
-  "date": "2027-01-03",
+  "date": "2027-01-06",
   "shorts": [
    {
-    "q": "what if the moon left earth's orbit",
+    "q": "how big is the fire in canada",
     "sources": [
      "yt_autocomplete"
     ],
-    "ac_hits": 3,
-    "ac_best_rank": 2,
-    "field": "astronomy",
-    "format": "what_if",
-    "kid_fit": 1.3,
-    "demand": 5.2,
+    "ac_hits": 1,
+    "ac_best_rank": 0,
+    "field": "chemistry",
+    "format": "explain",
+    "kid_fit": 2.1,
+    "demand": 4.0,
     "competition": 0.0,
     "score": 7.15
    }
   ]
  },
  {
-  "date": "2027-01-04",
+  "date": "2027-01-07",
   "shorts": [
    {
     "q": "why does ice help swelling",
@@ -160,95 +226,33 @@
     "field": "thermodynamics",
     "format": "why",
     "kid_fit": 1.3,
-    "demand": 7.42,
+    "demand": 7.57,
     "competition": 1.2,
-    "score": 8.17,
+    "score": 8.32,
     "comp": {
      "ok": true,
-     "median_views": 26046,
-     "max_views": 543658,
+     "median_views": 36814,
+     "max_views": 543724,
      "recent_100k_hits": 0,
      "on_topic_results": 2,
      "top": [
       {
        "title": "How Does Icing an Injury Help?",
-       "views": 543658,
+       "views": 543724,
        "age_y": 5.0
       },
       {
        "title": "Does Ice Help Inflammation?",
-       "views": 355,
+       "views": 356,
        "age_y": 5.0
       },
       {
-       "title": "Does ice reduce swelling or not?  Should you ice after an acute injury?",
-       "views": 15294,
+       "title": "Does ice really reduce swelling and speed up healing?",
+       "views": 211,
        "age_y": 5.0
       }
      ]
     }
-   }
-  ]
- },
- {
-  "date": "2027-01-05",
-  "shorts": [
-   {
-    "q": "what happens if you don't brush your teeth",
-    "sources": [
-     "yt_autocomplete"
-    ],
-    "ac_hits": 4,
-    "ac_best_rank": 2,
-    "field": "general",
-    "format": "what_if",
-    "kid_fit": 1.3,
-    "demand": 9.2,
-    "competition": 3.6,
-    "score": 7.55,
-    "comp": {
-     "ok": true,
-     "median_views": 1491626,
-     "max_views": 19042392,
-     "recent_100k_hits": 0,
-     "on_topic_results": 1,
-     "top": [
-      {
-       "title": "What if you didn’t brush your teeth for a year? - Justin Merritt",
-       "views": 1445413,
-       "age_y": 5.0
-      },
-      {
-       "title": "Here's What Happens If You Stopped Brushing Your Teeth",
-       "views": 5521570,
-       "age_y": 5.0
-      },
-      {
-       "title": "What Happens If You Never Brush Your Teeth Again?",
-       "views": 1357508,
-       "age_y": 5.0
-      }
-     ]
-    }
-   }
-  ]
- },
- {
-  "date": "2027-01-06",
-  "shorts": [
-   {
-    "q": "how do animals fart",
-    "sources": [
-     "yt_autocomplete"
-    ],
-    "ac_hits": 1,
-    "ac_best_rank": 0,
-    "field": "biology",
-    "format": "explain",
-    "kid_fit": 2.1,
-    "demand": 4.0,
-    "competition": 0.0,
-    "score": 7.15
    }
   ]
  }
