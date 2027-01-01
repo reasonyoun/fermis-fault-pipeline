@@ -62,7 +62,7 @@ if mode == "full":
         for k, t in enumerate(tl):
             g.paste(t.resize((w, h)), ((k % 2) * w, (k // 2) * h))
         g.resize((w, h)).save(os.path.join(tmp, f"g_{i:04d}.png"))
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "1", "-framerate", "24", "-i", os.path.join(tmp, "g_%04d.png"),
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "24", "-i", os.path.join(tmp, "g_%04d.png"),
                     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", os.path.join(out, "looks4_compare.mp4")], check=True)
     for f in glob.glob(os.path.join(tmp, "*")):
         os.remove(f)
