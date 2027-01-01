@@ -1,0 +1,88 @@
+{
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Stay up seventeen hours and your brain gets fifty percent slower!",
+   "dur": 4.32,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "mia1",
+   "say": "It's New Year's! I'm staying up all night to see the first sunrise!",
+   "dur": 3.999417,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "leo1",
+   "say": "I'm asleep by nine. So paper Leo stays up instead!",
+   "dur": 4.005875,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "try1",
+   "say": "Hours later he's bouncing. Then the yawns start.",
+   "dur": 4.26,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "try2",
+   "say": "By midnight, he drops his cup. Slow hands, slow brain!",
+   "dur": 4.64,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "calc1",
+   "say": "Scientists tested people awake that long. Their reactions were up to half as fast!",
+   "dur": 5.94,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "calc2",
+   "say": "Worse, a tired brain takes tiny naps with your eyes open. Microsleeps!",
+   "dur": 5.56,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "twist1",
+   "say": "Four seconds of microsleep in a fast car is a whole football field, blind.",
+   "dur": 5.38,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "twist2",
+   "say": "That's why sleepy grown-ups shouldn't drive. Their brain blinks!",
+   "dur": 4.96,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "real",
+   "say": "Sleep is your brain's reset button. Skip it and everything runs slow.",
+   "dur": 5.0,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "end1",
+   "say": "Told you. Bed at nine. Best plan.",
+   "dur": 3.763375,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "end2",
+   "say": "Okay, a nap first. Grandma's rule. Wake me for the sunrise!",
+   "dur": 5.352667,
+   "pad": 0.9,
+   "lead": 0.0
+  }
+ ]
+}
