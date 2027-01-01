@@ -6,10 +6,8 @@ from PIL import Image, ImageDraw, ImageFont
 src, out, mode = sys.argv[1], sys.argv[2], sys.argv[3]
 os.makedirs(out, exist_ok=True)
 LOOKS = [("felt", "A  Wool felt"), ("toon", "B  Anime cel"), ("acrylic", "C  Glowing acrylic"), ("clay", "D  Clay stop-motion")]
-try:
-    FONT = ImageFont.truetype("/usr/share/fonts/truetype/inter/Inter-Bold.ttf", 44)
-except Exception:
-    FONT = ImageFont.load_default()
+_f = sorted(glob.glob("/usr/share/fonts/**/Inter*Bold*.*", recursive=True)) + sorted(glob.glob("/usr/share/fonts/**/DejaVuSans-Bold.ttf", recursive=True))
+FONT = ImageFont.truetype(_f[0], 44) if _f else ImageFont.load_default()
 
 
 def label(im, text):
@@ -31,7 +29,7 @@ for st, name in LOOKS:
     if not fs:
         continue
     pick = [f for f in fs if f.endswith("0036.png")] or [fs[len(fs) // 2]]
-    im = Image.open(pick[0]).convert("RGB")
+    im = Image.open(pick[0]).convert("RGB").resize((1080, 1920), Image.LANCZOS)
     tiles.append(label(im.copy(), name))
     im.save(os.path.join(out, f"{st}_still.jpg"), quality=92)
 if tiles:
@@ -47,7 +45,7 @@ if mode == "full":
         if len(fs) < 2:
             continue
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "24", "-pattern_type", "glob", "-i",
-                        os.path.join(src, f"{st}_*.png"), "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18",
+                        os.path.join(src, f"{st}_*.png"), "-vf", "scale=1080:1920:flags=lanczos", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18",
                         "-preset", "slow", os.path.join(out, f"look_{st}.mp4")], check=True)
     # 2x2 comparison, each tile labelled, looped twice
     tmp = os.path.join(out, "_grid"); os.makedirs(tmp, exist_ok=True)
@@ -56,7 +54,7 @@ if mode == "full":
         tl = []
         for st, name in LOOKS:
             fs = frames_of(st)
-            tl.append(label(Image.open(fs[min(i, len(fs) - 1)]).convert("RGB"), name) if fs else Image.new("RGB", (1080, 1920)))
+            tl.append(label(Image.open(fs[min(i, len(fs) - 1)]).convert("RGB").resize((1080, 1920), Image.LANCZOS), name) if fs else Image.new("RGB", (1080, 1920)))
         w, h = tl[0].size
         g = Image.new("RGB", (w * 2, h * 2))
         for k, t in enumerate(tl):

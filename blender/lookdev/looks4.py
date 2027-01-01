@@ -535,7 +535,7 @@ elif STYLE == "acrylic":
     K.area("Front", (0.5, -3.5, 2.0), (0, 0.8, 1.2), 140, 3.0, K.hexc("#9DB6FF"))
     vol = bpy.data.materials.new("Haze"); vol.use_nodes = True
     vnt = vol.node_tree; vnt.nodes.remove(vnt.nodes["Principled BSDF"])
-    pv = vnt.nodes.new("ShaderNodeVolumePrincipled"); pv.inputs["Density"].default_value = 0.045
+    pv = vnt.nodes.new("ShaderNodeVolumePrincipled"); pv.inputs["Density"].default_value = 0.022
     vnt.links.new(pv.outputs[0], vnt.nodes["Material Output"].inputs["Volume"])
     bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0.6, 1.6)); hz = bpy.context.active_object
     hz.scale = (6, 5.0, 5); hz.data.materials.append(vol); hz.visible_camera = True
@@ -557,7 +557,7 @@ elif STYLE == "acrylic":
     sob = nt.nodes.new("CompositorNodeFilter"); sob.filter_type = "SOBEL"
     gain = nt.nodes.new("CompositorNodeMixRGB"); gain.blend_type = "MULTIPLY"; gain.inputs[2].default_value = (2.2, 2.2, 2.6, 1)
     glow = nt.nodes.new("CompositorNodeGlare"); glow.glare_type = "FOG_GLOW"; glow.threshold = 0.25; glow.size = 6; glow.mix = 0.2
-    add = nt.nodes.new("CompositorNodeMixRGB"); add.blend_type = "ADD"; add.inputs[0].default_value = 0.55
+    add = nt.nodes.new("CompositorNodeMixRGB"); add.blend_type = "ADD"; add.inputs[0].default_value = 0.42
     g2 = nt.nodes.new("CompositorNodeGlare"); g2.glare_type = "FOG_GLOW"; g2.threshold = 0.85; g2.size = 8; g2.mix = 0.0
     nt.links.new(rl.outputs["Image"], sob.inputs["Image"]); nt.links.new(sob.outputs[0], gain.inputs[1])
     nt.links.new(gain.outputs[0], glow.inputs["Image"])

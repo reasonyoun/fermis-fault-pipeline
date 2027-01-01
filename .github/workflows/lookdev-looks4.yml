@@ -40,6 +40,7 @@ jobs:
           mkdir -p out
           ST=${{ matrix.style }}; C=${{ matrix.chunk }}
           ENG=CYCLES; [ "$ST" = "toon" ] && ENG=BLENDER_EEVEE
+          export FF_SAMPLES=32; [ "$ST" = "acrylic" ] && export FF_SAMPLES=40
           if [ "${{ github.event.inputs.mode }}" = "stills" ]; then
             export FF_STILLS=36
             xvfb-run -a blender-4.0.2-linux-x64/blender -b -P blender/lookdev/looks4.py -- out ${{ github.event.inputs.width }} ${{ github.event.inputs.height }} 72 $ENG $ST 2>&1 | grep -E "Saved|Error|Traceback|File \"" || true
