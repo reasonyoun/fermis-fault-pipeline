@@ -1,0 +1,8 @@
+microsleep 1 s at 100 km/h -> 28 m
+microsleep 2 s at 100 km/h -> 56 m
+microsleep 4 s at 100 km/h -> 111 m
+football field (American, end zone to end zone) = 109.7 m; soccer pitch 100-110 m -> 4 s is about one whole field
+awake since 7:00 -> 17 h later is 00:00 (next day after midnight)
+awake since 7:00 -> 19 h later is 02:00 (next day after midnight)
+Williamson & Feyer 2000: 17-19 h awake -> performance as bad as BAC 0.05%; reaction up to 50%% slower
+rested reaction 0.30 s -> 50% slower = 0.45 s (illustrative)

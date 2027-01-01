@@ -1,0 +1,35 @@
+id: s012-stay-up-all-night
+format: short
+field: body (sleep loss)
+form: "hook with a reaction-speed meter dropping to half at a midnight clock, then kitchen kids, then a paper-Leo hour-by-hour timeline with a dropped cup, then a reaction-time bar comparison and a microsleep eye, then a car-on-road distance against a football field, then a reset-button wheel, then a kitchen ending with a nap"
+title: "What If You Stay Up All Night? Your Brain Gets 50% Slower 🥱"
+core_message: "Staying awake a whole day makes your brain react up to half as fast, so sleep is your reset button."
+scenario: It is New Year's Day. Mia wants to stay up all night to see the first sunrise. Leo sleeps at nine, so paper Leo stays up instead. Hours pass, he gets slow, clumsy and drops a cup. Tests show that after seventeen to nineteen hours awake, people react up to half as fast, and the brain takes tiny naps called microsleeps.
+everyday_comparisons:
+  - seventeen hours after waking at seven in the morning is midnight
+  - a four second microsleep at highway speed is about one football field of driving blind
+  - half as fast means a quick catch turns into a fumble
+description: |
+  Mia wants to stay up all night, so paper Leo does it for her. A study of 39 people found that after 17 to 19 hours awake, reactions were up to 50% slower, as bad as 0.05% blood alcohol on some tests. Tired brains also slip into microsleeps. Our math: 4 seconds at 100 km/h is about 111 meters. Kids need roughly 9 to 12 hours of sleep.
+sources:
+  - {title: "Williamson and Feyer 2000, Moderate sleep deprivation produces impairments in cognitive and motor performance equivalent to legally prescribed levels of alcohol intoxication, Occupational and Environmental Medicine (17 to 19 hours awake matched or was worse than 0.05% BAC; responses up to 50% slower; 39 participants)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC1739867/"}
+  - {title: "Wikipedia, Sleep deprivation (driving after 17 to 19 hours awake performed worse than 0.05% blood alcohol; performance degrades after about 16 hours awake)", url: "https://en.wikipedia.org/wiki/Sleep_deprivation"}
+  - {title: "Wikipedia, Microsleep (a sudden temporary episode of sleep that may last for a few seconds, frequent with sleep deprivation)", url: "https://en.wikipedia.org/wiki/Microsleep"}
+  - {title: "CDC, About sleep (recommended sleep: school age 9 to 12 hours, teens 8 to 10 hours)", url: "https://www.cdc.gov/sleep/about/index.html"}
+facts:
+  - {claim: "After 17 to 19 hours awake, performance on some tests matched or was worse than at 0.05% blood alcohol, and response speeds were up to 50% slower on some tests", source: "Williamson and Feyer 2000 (PMC1739867); Wikipedia Sleep deprivation"}
+  - {claim: "Own calculation: 7 am wake-up plus 17 hours is midnight; 4 seconds at 100 km/h is 100/3.6 x 4 = 111 meters, about one whole football field", check: "own arithmetic", source: "s012 sim/sleep.py"}
+  - {claim: "A microsleep is a sudden, temporary episode of sleep that may last a few seconds and is frequent in sleep-deprived people", source: "Wikipedia Microsleep"}
+beats:
+  - {id: hook, say: "Stay up seventeen hours and your brain gets fifty percent slower!", pad: 0.4, surprise: true}
+  - {id: mia1, say: "It's New Year's! I'm staying up all night to see the first sunrise!", voice: mia, pad: 0.3}
+  - {id: leo1, say: "I'm asleep by nine. So paper Leo stays up instead!", voice: leo, pad: 0.3}
+  - {id: try1, say: "Hours later he's bouncing. Then the yawns start.", pad: 0.3}
+  - {id: try2, say: "By midnight, he drops his cup. Slow hands, slow brain!", pad: 0.4, surprise: true}
+  - {id: calc1, say: "Scientists tested people awake that long. Their reactions were up to half as fast!", pad: 0.3}
+  - {id: calc2, say: "Worse, a tired brain takes tiny naps with your eyes open. Microsleeps!", pad: 0.4, surprise: true}
+  - {id: twist1, say: "Four seconds of microsleep in a fast car is a whole football field, blind.", pad: 0.3}
+  - {id: twist2, say: "That's why sleepy grown-ups shouldn't drive. Their brain blinks!", pad: 0.4, surprise: true}
+  - {id: real, say: "Sleep is your brain's reset button. Skip it and everything runs slow.", pad: 0.4}
+  - {id: end1, say: "Told you. Bed at nine. Best plan.", voice: leo, pad: 0.3}
+  - {id: end2, say: "Okay, a nap first. Grandma's rule. Wake me for the sunrise!", voice: mia, pad: 0.9}
