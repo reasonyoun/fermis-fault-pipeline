@@ -1,0 +1,84 @@
+name: lookdev07-film
+# Design lab 07: film-style 3D set + light VFX, three cuts of one set (consistency test).
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {description: "stills (frame 36 only) or full (72 frames)", required: true, default: "stills"}
+      width: {description: "render width", required: false, default: "720"}
+      height: {description: "render height", required: false, default: "1280"}
+      branch: {description: "output branch", required: false, default: "outputs-lookdev07"}
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        cut: [1, 2, 3]
+        chunk: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skip extra chunks for stills
+        id: gate
+        run: |
+          if [ "${{ github.event.inputs.mode }}" = "stills" ] && [ "${{ matrix.chunk }}" != "1" ]; then echo "skip=1" >> $GITHUB_OUTPUT; else echo "skip=0" >> $GITHUB_OUTPUT; fi
+      - uses: actions/cache@v4
+        if: steps.gate.outputs.skip == '0'
+        with: {path: blender-4.0.2-linux-x64, key: blender-4.0.2-linux-x64}
+      - name: Blender 4.0.2 (official build, has OpenImageDenoise)
+        if: steps.gate.outputs.skip == '0'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 > /dev/null
+          if [ ! -x blender-4.0.2-linux-x64/blender ]; then
+            curl -sL https://download.blender.org/release/Blender4.0/blender-4.0.2-linux-x64.tar.xz | tar xJ
+          fi
+          blender-4.0.2-linux-x64/blender --version | head -1
+      - name: Render
+        if: steps.gate.outputs.skip == '0'
+        run: |
+          mkdir -p out
+          ST=e_magic; C=${{ matrix.chunk }}; ENG=CYCLES
+          export FF_SAMPLES=64 FF_CUT=${{ matrix.cut }}
+          if [ "${{ github.event.inputs.mode }}" = "stills" ]; then
+            export FF_STILLS=60
+            xvfb-run -a blender-4.0.2-linux-x64/blender -b -P blender/lookdev2/$ST.py -- out ${{ github.event.inputs.width }} ${{ github.event.inputs.height }} 72 $ENG 2>&1 | grep -E "Saved|Error|Traceback|File \"" || true
+          else
+            F0=$(( (C-1)*12 + 1 )); F1=$(( C*12 ))
+            xvfb-run -a blender-4.0.2-linux-x64/blender -b -P blender/lookdev2/$ST.py -- out ${{ github.event.inputs.width }} ${{ github.event.inputs.height }} 72 $ENG $F0 $F1 2>&1 | grep -E "Saved|Error|Traceback|File \"" || true
+          fi
+          ls out
+      - uses: actions/upload-artifact@v4
+        if: steps.gate.outputs.skip == '0'
+        with: {name: "frames-${{ matrix.cut }}-${{ matrix.chunk }}", path: out/*.png, retention-days: 7}
+  assemble:
+    needs: render
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter > /dev/null
+      - uses: actions/download-artifact@v4
+        with: {pattern: "frames-*", merge-multiple: true, path: frames}
+      - name: Encode
+        run: |
+          mkdir -p o; ls frames | head -80
+          for c in 1 2 3; do
+            ls frames/film${c}_*.png >/dev/null 2>&1 || continue
+            ffmpeg -loglevel error -y -framerate 24 -pattern_type glob -i "frames/film${c}_*.png" -vf "scale=1080:1920:flags=lanczos,format=yuv420p" -c:v libx264 -crf 17 o/cut${c}.mp4
+            cp $(ls frames/film${c}_*.png | tail -1) o/cut${c}_still.png
+          done
+          ls o/cut*.mp4 | sed "s/^o\//file '/; s/$/'/" > o/list.txt
+          ffmpeg -loglevel error -y -f concat -safe 0 -i o/list.txt -c copy o/film_3cuts.mp4 || true
+          rm -f o/list.txt; ls -la o
+      - uses: actions/upload-artifact@v4
+        with: {name: lookdev07, path: o/*, retention-days: 14}
+      - name: Push outputs branch
+        run: |
+          git config user.name "render-bot"; git config user.email "render-bot@users.noreply.github.com"
+          BR=${{ github.event.inputs.branch }}-${{ github.event.inputs.mode }}
+          git checkout --orphan $BR
+          git rm -rf . -q
+          git add -f o && git commit -qm "lookdev07 ${{ github.event.inputs.mode }}" && git push -f origin $BR
