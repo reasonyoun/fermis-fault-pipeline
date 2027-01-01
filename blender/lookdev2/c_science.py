@@ -9,6 +9,7 @@ Run: xvfb-run -a blender -b -P blender/lookdev2/c_science.py -- OUT W H FRAMES B
 import sys, os, math, random
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
+sys.path.insert(0, HERE)
 import bpy
 from mathutils import Vector
 import ff3d as K
@@ -178,10 +179,39 @@ cam.data.dof.use_dof = True; cam.data.dof.focus_object = tgt; cam.data.dof.apert
 K.key_loc(cam, 1, (3.2, -7.0, 4.4)); K.key_loc(cam, T, (1.4, -6.2, 3.6))
 K.ease_all()
 
+KIDS = os.environ.get("FF_KIDS", "")
+if KIDS:
+    import paper3d as P, anime_kid as AK
+    cam.animation_data_clear()
+    cam.data.lens = 32
+    K.key_loc(cam, 1, (1.6, -10.0, 3.6)); K.key_loc(cam, T, (0.6, -9.0, 3.3))
+    tgt.location = (0, -0.6, 1.35)
+    cam.data.dof.aperture_fstop = 4.0
+    K.ease_all()
+if KIDS == "2d":
+    import kids2d as G
+    P.cut = G.gp_cut
+    G.TARGET["cur"] = G.gp_object("Mia", ink="#2A1A22", width_scale=1.0)
+    AK.build("mia", -1.25, y=-2.0, s=1.5, mood="o", arm_l=20, arm_r=150)
+    G.TARGET["cur"] = G.gp_object("Leo", ink="#2A1A22", width_scale=1.0)
+    AK.build("leo", 1.35, y=-2.0, s=1.6, mood="grin", arm_l=25, arm_r=140)
+elif KIDS == "3d":
+    import kids3d as C3
+    for (x, who) in ((-1.25, "mia"), (1.35, "leo")):
+        before = set(bpy.data.objects)
+        C3.chibi(0, 0, (0.15 if x < 0 else -0.2, -0.98), who)
+        new = [o for o in bpy.data.objects if o not in before]
+        rig = bpy.data.objects.new("rig" + who, None); bpy.context.collection.objects.link(rig)
+        bpy.context.view_layer.update()
+        for o in new:
+            mw = o.matrix_world.copy(); o.parent = rig; o.matrix_world = mw
+        rig.scale = (1.7, 1.7, 1.7); rig.location = (x, -2.0, -0.55 * 1.7 + 0.0)
+        # seated chibis stand on the floor here: lift nothing, add a small stool
+    K.area("KidKey", (0, -5, 4), (0, 0.5, 1.2), 400, 4.0, hx("#FFE6CC"))
 sc.render.filepath = f"{out}/sci_"
 st = os.environ.get("FF_STILLS")
 if st:
     for f in [int(x) for x in st.split(",")]:
-        sc.frame_set(f); sc.render.filepath = f"{out}/sci_{f:04d}.png"; bpy.ops.render.render(write_still=True)
+        sc.frame_set(f); sc.render.filepath = f"{out}/sci{os.environ.get("FF_KIDS","")}_{f:04d}.png"; bpy.ops.render.render(write_still=True)
 else:
     bpy.ops.render.render(animation=True)
