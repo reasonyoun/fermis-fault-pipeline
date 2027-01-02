@@ -94,7 +94,7 @@ def kids(c, t, X):
     vkitchen(c, t, X, shelf=False)
     ma, la = X.b["mia1"], X.b["leo1"]
     k = eout(prog(t, ma[0] + .2, ma[0] + .7))
-    with T(c, 300, 820, .85, rot=-3):
+    with T(c, 440, 720, .6, rot=-3):
         pizza_a = int(255 * k)
         cpaper(c, 0, 0, 150, "#F2C46A", depth=10, alpha=pizza_a)
         for (px, py) in ((-50, -30), (40, -50), (20, 50), (-60, 50)):
@@ -272,8 +272,8 @@ def end(c, t, X):
     kid(c, 880, 1560, 1.3, "leo", "smile", arm_l=(100, 1) if t > e1[0] else (20, 0), arm_r=(20, 0), look=(-.4, -.2))
     if t > e1[0]:
         k = eout(prog(t, e1[0], e1[0] + .5))
-        bar(c, 820, 1000, .5 * k + .01, a=int(255 * k))
-        label(c, "snacks change history", 800, 1090, 40, a=int(255 * k))
+        bar(c, 820, 880, .5 * k + .01, a=int(255 * k))
+        label(c, "snacks change history", 800, 960, 40, a=int(255 * k))
     if t > e2[0] + .1:
         k = eout(prog(t, e2[0] + .1, e2[0] + .7))
         with T(c, 420, 880, .9 * k + .05):
