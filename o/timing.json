@@ -1,0 +1,95 @@
+{
+ "beats": [
+  {
+   "id": "hook",
+   "say": "One melted candy bar built a 750 pound oven. How?",
+   "dur": 5.600042,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "mia1",
+   "say": "Ugh, my pizza is cold again!",
+   "dur": 2.933708,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "leo1",
+   "say": "Long ago, you'd wait for the stove!",
+   "dur": 2.950833,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "story1",
+   "say": "As the story goes, engineer Percy Spencer stood by a radar. The candy bar in his pocket melted!",
+   "dur": 7.042708,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "story2",
+   "say": "He tried popcorn next. Pop pop pop! Then an egg. Boom!",
+   "dur": 5.480042,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "why1",
+   "say": "That radar tube makes invisible waves. They shake the water inside food.",
+   "dur": 5.546375,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "why2",
+   "say": "Shaking makes heat. No fire needed!",
+   "dur": 3.173042,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "calc1",
+   "say": "Leo's paper candy bar melts in dots, six centimeters apart.",
+   "dur": 4.4505,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "calc2",
+   "say": "Double that gap, times two point four five billion waves a second? The speed of light!",
+   "dur": 5.333292,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "twist1",
+   "say": "Their first oven was nearly door-tall and heavy as a piano.",
+   "dur": 4.196333,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "twist2",
+   "say": "Twenty years later, a home one cost 495 dollars and fit on a counter.",
+   "dur": 4.956042,
+   "pad": 0.4,
+   "lead": 0.0
+  },
+  {
+   "id": "end1",
+   "say": "Told you. Snacks change history.",
+   "dur": 3.61725,
+   "pad": 0.3,
+   "lead": 0.0
+  },
+  {
+   "id": "end2",
+   "say": "Grandma still heats rice on the stove. Ha!",
+   "dur": 3.84175,
+   "pad": 0.9,
+   "lead": 0.0
+  }
+ ]
+}
