@@ -1,0 +1,5 @@
+wavelength = c/f = 12.24 cm
+melt spots (standing-wave antinodes) sit half a wavelength apart = 6.12 cm
+measure gap 6.12 cm -> x2 = 12.24 cm -> x 2.45e9 = 2.999e+08 m/s (light = 2.998e+08)
+1947 Radarange ~ 340 kg (750 lb), ~ 1.8 m tall, about $5,000; 1967 Amana countertop $495 -> 10 x cheaper
+1967 countertop about 40 cm tall x 50 cm wide x 30 cm deep (IEEE Spectrum) vs 180 cm tall -> 4.5 x shorter
