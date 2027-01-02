@@ -127,7 +127,7 @@ def story(c, t, X):
     g = eio(prog(t, s1[0] + 1.6, s1[0] + 4.2)) if True else 0
     bar(c, 300, 1250, .38, melt=g, rot=-8)
     e = eout(prog(t, .6, 1.1))
-    label(c, "engineer Percy Spencer", 330, 1640, 40, a=int(255 * e))
+    label(c, "engineer Percy Spencer", 700, 1380, 40, a=int(255 * e))
     if g > .5:
         u = eout(prog(t, s1[0] + 2.6, s1[0] + 3.2))
         label(c, "MELTED!", 330, 1090, 60, a=int(255 * u))
@@ -224,7 +224,7 @@ def calc(c, t, X):
             rpaper(c, -400, -70, 800, 140, 26, col, depth=12, alpha=int(255 * e))
             text(c, s_, 0, 24, 66, "#FFF6E0" if i < 2 else "#FFE08A", a=int(255 * e))
     e = eout(prog(t, c2[0] + 4.0, c2[0] + 4.6))
-    label(c, "300,000 km per second", 540, 1600, 46, a=int(255 * e))
+    label(c, "300,000 km per second", 540, 850, 46, a=int(255 * e))
 
 
 # ------------------------------------------------------------ 6 size + price: 1947 giant vs 1967 countertop
@@ -236,26 +236,26 @@ def size(c, t, X):
     label(c, "1947", 300, 300, 64, a=int(255 * k))
     # giant oven, door-tall, with a door-height bracket
     g = eout(prog(t, .2, 1.0))
-    with T(c, 300, 1500, 1.0):
+    with T(c, 300, 1380, 1.0):
         rpaper(c, -170, -900 * g, 340, 900 * g, 20, "#B7BCC8", depth=16)
         if g > .8:
             rpaper(c, -140, -840, 220, 260, 14, "#1E2230", depth=0, shadow=False)
             cpaper(c, 100, -780, 24, "#E8503A", depth=4, shadow=False)
-    c.drawLine(90, 600, 90, 1500, P("#FFD25A", "stroke", 8, a=int(255 * g)))
-    label(c, "about 1.8 m", 150, 560, 40, a=int(255 * g))
-    label(c, "340 kg", 300, 1600, 44, a=int(255 * g))
+    c.drawLine(90, 480, 90, 1380, P("#FFD25A", "stroke", 8, a=int(255 * g)))
+    label(c, "about 1.8 m", 150, 440, 40, a=int(255 * g))
+    label(c, "340 kg", 300, 1440, 44, a=int(255 * g))
     if t > b2[0]:
         e = eout(prog(t, b2[0], b2[0] + .6))
         label(c, "1967", 790, 300, 64, a=int(255 * e))
-        with T(c, 790, 1500, 1.0):
+        with T(c, 790, 1380, 1.0):
             rpaper(c, -140, -340 * e, 280, 340 * e, 20, "#D9DDE6", depth=14, alpha=int(255 * e))
             rpaper(c, -110, -300 * e, 170, 200 * e, 12, "#1E2230", depth=0, shadow=False, alpha=int(255 * e))
             cpaper(c, 90, -270 * e, 20, "#E8503A", depth=4, shadow=False, alpha=int(255 * e))
-        rpaper(c, 560, 1500, 460, 30, 8, "#9E6B3F", depth=6, alpha=int(255 * e))
-        with T(c, 790, 1020, .8 + .2 * e, rot=3):
+        rpaper(c, 560, 1380, 460, 30, 8, "#9E6B3F", depth=6, alpha=int(255 * e))
+        with T(c, 790, 900, .8 + .2 * e, rot=3):
             rpaper(c, -240, -80, 480, 160, 26, "#4FAE4C", depth=12, alpha=int(255 * e))
             text(c, "$495", 0, 30, 96, "#FFF6E0", a=int(255 * e))
-        label(c, "on a counter", 790, 1640, 40, a=int(255 * e))
+        label(c, "on a counter", 790, 1440, 40, a=int(255 * e))
     else:
         with T(c, 300, 1000, 1.0, rot=-2):
             pass

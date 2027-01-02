@@ -44,6 +44,7 @@ jobs:
           git config user.name "render-bot"; git config user.email "render-bot@users.noreply.github.com"
           BR=outputs-s013-${{ github.event.inputs.branch_suffix }}
           mkdir -p o
+          mkdir -p o/narr; cp narr/*.wav o/narr/ 2>/dev/null || true
           cp out/*.srt out/*.jpg out/lines.json out/timing.json out/description.txt o/ 2>/dev/null || true
           for f in out/s013*.mp4; do split -b 90M -d "$f" "o/$(basename $f).part"; done
           git checkout --orphan $BR

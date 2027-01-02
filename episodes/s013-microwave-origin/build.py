@@ -75,7 +75,7 @@ def main(key, narr, out, workers=4):
     for b in beats:
         lead, pad = float(b.get("lead", 0.0)), float(b.get("pad", 0.25))
         full = out / f"{b['id']}.full.wav"
-        run("ffmpeg", "-y", "-loglevel", "error", "-i", narr / f"{b['id']}.wav", "-af", f"adelay={int(lead * 1000)}:all=1,apad=pad_dur={pad}", "-ar", "24000", "-ac", "1", full)
+        run("ffmpeg", "-y", "-loglevel", "error", "-i", narr / f"{b['id']}.wav", "-af", f"areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.12,areverse,adelay={int(lead * 1000)}:all=1,apad=pad_dur={pad}", "-ar", "24000", "-ac", "1", full)
         timing.append({"id": b["id"], "say": b["say"].strip(), "dur": dur(full), "pad": pad, "lead": lead}); parts.append(full)
     (out / "list.txt").write_text("".join(f"file '{p.resolve()}'\n" for p in parts))
     run("ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", out / "list.txt", "-c", "copy", out / "narration.wav")
@@ -125,7 +125,7 @@ def main(key, narr, out, workers=4):
     # 5. text outputs
     src = "\n".join(f"{i + 1}. {x['title']}. {x['url']}" for i, x in enumerate(spec_all.get("sources", [])))
     fx = sfx.credit_lines(credits)
-    (out / "description.txt").write_text(f"{spec_all['title']}\n\n{spec_all['description'].strip()}\n\nSources\n{src}\n" + (("\nSound effects:\n" + "\n".join(fx) + "\n") if fx else "") + "\n#shorts #science #whatif\n", encoding="utf-8")
+    (out / "description.txt").write_text(f"{spec_all['title']}\n\n{spec_all['description'].strip()}\n\nSources\n{src}\n" + (("\nSound effects:\n" + "\n".join(fx) + "\n") if fx else "") + "\n#shorts #science #inventions\n", encoding="utf-8")
     run("ffmpeg", "-y", "-loglevel", "error", "-i", final, "-vf", "fps=1/%d,scale=%d:-1,tile=5x4" % (max(2, int(total // 20)), 384 if not vert else 216), "-frames:v", "1", out / f"sheet_{key}.jpg")
     print("DONE", final, round(dur(final), 2), "s", round(final.stat().st_size / 1e6, 1), "MB")
 
