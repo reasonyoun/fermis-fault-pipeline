@@ -29,22 +29,28 @@ def make(name, W, H, bg, pic, texts):
     big.makeImageSnapshot().save(f'/tmp/s13th/{name}.png')
 
 Y, N, K = "#FFC233", "#1F2A5C", "#FFF6E0"
-from s13scenes import doll, hair_len, kid
+from s13scenes import bar, radar, kid
 import math
 
 def e1(c, W, H):
-    doll(c, 360, 1050, 1.1, 0.0); hair_len(c, 360, 1050, 1.1, 60)
-make('short_1', 720, 1280, "#4A2A66", e1, [(360,190,640,200,-2,N,"NEVER CUT IT?",118,Y),(360,370,600,110,-2,"#E8503A","IT STILL STOPS",80,K)])
+    bar(c, 360, 760, 1.6, melt=.9)
+    with T(c, 360, 1240, .8):
+        rpaper(c, -250, -420, 500, 420, 24, "#B7BCC8", depth=16)
+        rpaper(c, -210, -380, 300, 240, 18, "#1E2230", depth=0, shadow=False)
+        cpaper(c, 150, -360, 26, "#E8503A", depth=4, shadow=False)
+make('short_1', 720, 1280, "#3A2A5C", e1, [(360,190,640,200,-2,N,"MELTED CANDY",108,Y),(360,1120,620,120,-2,"#E8503A","= MICROWAVE?",84,K)])
 
 def e2(c, W, H):
-    doll(c, 190, 1050, .8, 0.0); hair_len(c, 190, 1050, .8, 6)
-    doll(c, 540, 1050, .8, 0.0); hair_len(c, 540, 1050, .8, 84)
-make('short_2', 720, 1280, "#2A3A66", e2, [(360,170,640,170,-2,N,"1 MONTH vs 7 YEARS",92,Y),(360,1180,560,110,-2,N,"84 CM!",96,Y)])
+    bar(c, 360, 780, 1.7, melt=.0)
+    for dx in (130, 360, 590):
+        cpaper(c, dx, 690, 34, "#FFB02E", depth=0, shadow=False, edge=False)
+make('short_2', 720, 1280, "#4A2A66", e2, [(360,180,640,170,-2,N,"6.1 cm = LIGHT?",96,Y),(360,1060,620,120,-2,"#E8503A","CANDY MATH",90,K)])
 
 def e3(c, W, H):
-    doll(c, 360, 1240, 1.35, 0.0); hair_len(c, 360, 1240, 1.35, 40)
-make('short_3', 720, 1280, "#1F3A4A", e3, [(360,170,640,170,-2,N,"PAPER LEO",110,Y),(360,330,600,110,-2,"#E8503A","RAPUNZEL WIG",74,K)])
+    kid(c, 360, 1220, 1.5, "mia", "big", arm_l=(160, 1), arm_r=(20, 0))
+make('short_3', 720, 1280, "#2A3A66", e3, [(360,190,640,200,-2,N,"COLD PIZZA?",118,Y),(360,420,600,110,-2,"#E8503A","THANK A CANDY BAR",72,K)])
 
 def e4(c, W, H):
-    kid(c, 190, 1200, 1.15, "mia", "big", arm_l=(160, 1), arm_r=(160, 1)); kid(c, 520, 1200, 1.05, "leo", "big", arm_l=(40, .3), arm_r=(150, 1), sweat=True)
-make('short_4', 720, 1280, "#6A2A5E", e4, [(360,170,640,170,-2,N,"HAIR TIMER",100,Y),(360,1090,560,120,-2,"#E8503A","100 FALL / DAY",84,K)])
+    radar(c, 420, 640, 1.0, 0.0)
+    bar(c, 260, 1130, 1.0, melt=1.0)
+make('short_4', 720, 1280, "#3A2A5C", e4, [(360,170,640,170,-2,N,"RADAR + SNACK",100,Y),(360,1100,560,120,-2,"#E8503A","= OVEN!",90,K)])
