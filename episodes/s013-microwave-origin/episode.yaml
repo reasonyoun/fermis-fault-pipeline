@@ -22,7 +22,7 @@ facts:
   - {claim: "Own calculation: 2.45 GHz gives wavelength c/f = 12.24 cm, melt spots half a wavelength apart = 6.12 cm, and 6.12 cm x 2 x 2.45 billion = about 300 million m/s, the speed of light", check: "own arithmetic", source: "s013 sim/microwave.py"}
   - {claim: "First Radarange about 1.8 m tall and 340 kg (750 lb), roughly 5,000 dollars; 1967 countertop model 495 dollars, about 10 times cheaper", source: "Wikipedia Microwave oven; Percy Spencer; IEEE Spectrum"}
 beats:
-  - {id: hook, say: "One melted candy bar built a 750 pound oven. How?", pad: 0.4, surprise: true}
+  - {id: hook, say: "A melted candy bar built a 750 pound oven. How?", pad: 0.4, surprise: true}
   - {id: mia1, say: "Ugh, my pizza is cold again!", voice: mia, pad: 0.3}
   - {id: leo1, say: "Long ago, you'd wait for the stove!", voice: leo, pad: 0.3}
   - {id: story1, say: "As the story goes, engineer Percy Spencer stood by a radar. The candy bar in his pocket melted!", pad: 0.4, surprise: true}

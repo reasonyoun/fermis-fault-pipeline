@@ -89,7 +89,17 @@ def main(key, narr, out, workers=4):
         t0 = starts[b["id"]]
         try:
             heard = captions.whisper_words_np(out / f"{b['id']}.full.wav", CFG["captions"]["short_whisper_model"], t0)
-            words += captions.align_script(b["say"], heard, t0 + b["lead"], t0 + b["dur"] - b["pad"])
+            ws_ = captions.align_script(b["say"], heard, t0 + b["lead"], t0 + b["dur"] - b["pad"])
+            # fix: if the aligner ended far before the voiced audio ends, stretch the words to the voiced end
+            import numpy as _np, soundfile as _sf
+            _x, _sr = _sf.read(str(out / f"{b['id']}.full.wav")); _x = _x.mean(1) if _x.ndim > 1 else _x
+            _h = int(_sr * .04); _r = _np.array([float(_np.sqrt((_x[i:i + _h] ** 2).mean())) for i in range(0, len(_x) - _h, _h)])
+            _v = _np.nonzero(_r > .04)[0]; vend = t0 + (_v[-1] + 1) * _h / _sr if len(_v) else None
+            if vend and ws_ and vend - ws_[-1]["e"] > .9:
+                s0 = ws_[0]["s"]; k_ = (vend - s0) / (ws_[-1]["e"] - s0)
+                ws_ = [dict(w, s=s0 + (w["s"] - s0) * k_, e=s0 + (w["e"] - s0) * k_) for w in ws_]
+                print("stretched words", b["id"], round(k_, 2), flush=True)
+            words += ws_
         except Exception as e:  # noqa: BLE001
             print("whisper failed", b["id"], repr(e)[:200])
             w = captions.proportional_words([{"say": b["say"], "dur": b["dur"] - b["lead"], "pad": b["pad"]}])
